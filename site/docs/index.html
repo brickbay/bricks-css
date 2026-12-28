@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started · bricks-css</title>
-<meta name="description" content="How to load bricks-css: file layout, stylesheet order, data-bb-theme light/dark, data-bb-skin themes, and canonical .bb-* example markup.">
+<meta name="description" content="How to load bricks-css: file layout, stylesheet order, data-bb-mode light/dark, data-bb-theme themes, and canonical .bb-* example markup.">
 <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
 <link rel="stylesheet" href="../bricks-css/tokens/tokens.css">
 <link rel="stylesheet" href="../bricks-css/base/base.css">
@@ -12,6 +12,12 @@
 <link rel="stylesheet" href="../bricks-css/themes/shadcn.css">
 <link rel="stylesheet" href="../bricks-css/themes/material.css">
 <link rel="stylesheet" href="../bricks-css/themes/bootstrap.css">
+  <link rel="stylesheet" href="../bricks-css/themes/between.css">
+  <link rel="stylesheet" href="../bricks-css/themes/botanical.css">
+  <link rel="stylesheet" href="../bricks-css/themes/brutalist.css">
+  <link rel="stylesheet" href="../bricks-css/themes/terminal.css">
+  <link rel="stylesheet" href="../bricks-css/themes/pastel.css">
+  <link rel="stylesheet" href="../bricks-css/themes/newspaper.css">
 <link rel="stylesheet" href="../bricks-css/components/button.css">
 <link rel="stylesheet" href="../bricks-css/components/badge.css">
 <link rel="stylesheet" href="../bricks-css/components/panel.css">
@@ -30,18 +36,24 @@
       <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
     </nav>
     <div class="tools">
-      <label class="skin-picker"><span>skin</span>
-        <select data-skin-select aria-label="Skin">
+      <label class="theme-picker"><span>theme</span>
+        <select data-theme-select aria-label="Theme">
           <option value="bricks">bricks</option>
           <option value="shadcn">shadcn</option>
           <option value="material">material</option>
           <option value="bootstrap">bootstrap</option>
+          <option value="between">between</option>
+          <option value="botanical">botanical</option>
+          <option value="brutalist">brutalist</option>
+          <option value="terminal">terminal</option>
+          <option value="pastel">pastel</option>
+          <option value="newspaper">newspaper</option>
         </select>
       </label>
       <div class="theme-toggle" role="group" aria-label="Color scheme">
-        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       </div>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -58,7 +70,7 @@
       <div class="nav-group">
         <div class="group">foundations</div>
         <a href="color/index.html">Color</a>
-        <a href="themes/index.html">Themes &amp; skins</a>
+        <a href="themes/index.html">Themes &amp; themes</a>
         <a href="typography/index.html">Typography</a>
         <a href="spacing/index.html">Spacing &amp; effects</a>
         <a href="base/index.html">Base reset</a>
@@ -70,7 +82,7 @@
       </div>
       <div class="nav-group">
         <div class="group">guides</div>
-        <a href="customize/index.html">Customize a skin</a>
+        <a href="customize/index.html">Customize a theme</a>
       </div>
       <div class="nav-group">
         <div class="group">sites</div>
@@ -87,19 +99,25 @@
       <h1>Getting started</h1>
       <p class="lead">
         <code>bricks-css</code> is a shared CSS foundation, not a brick: it ships tokens, an opt-in
-        base reset, four skins, component stylesheets, and icons — no runtime code, no
+        base reset, ten themes, component stylesheets, and icons — no runtime code, no
         <code>brick.json</code>.
       </p>
 
       <h2 id="layout">File layout</h2>
       <p>Every file you need is in the repo root and copied into the <code>bricks-css/</code> folder of this site.</p>
       <div class="code"><span class="lang">text</span><button class="copy" type="button">copy</button><pre><code>bricks-css/
-  tokens/tokens.css            # 49 --bb-* tokens on :root + data-bb-theme rules
+  tokens/tokens.css            # 51 --bb-* tokens on :root + data-bb-mode rules
   base/base.css                # opt-in .bb-base reset, focus ring, .bb-visually-hidden
-  themes/bricks.css            # default bricks skin (same values as tokens.css)
-  themes/shadcn.css            # shadcn/ui neutral zinc skin
-  themes/material.css          # Material 3 baseline skin
-  themes/bootstrap.css         # Bootstrap 5 skin
+  themes/bricks.css            # default bricks theme (same values as tokens.css)
+  themes/shadcn.css            # shadcn/ui neutral zinc theme
+  themes/material.css          # Material 3 baseline theme
+  themes/bootstrap.css         # Bootstrap 5 theme
+  themes/between.css         # Editorial theme
+  themes/botanical.css       # Botanical theme
+  themes/brutalist.css       # Brutalist theme
+  themes/terminal.css        # Terminal theme
+  themes/pastel.css          # Pastel theme
+  themes/newspaper.css       # Newspaper theme
   components/&lt;brick&gt;.css       # 36 scoped stylesheets, one per brick
   icons/&lt;name&gt;.svg            # 18 raw 24x24 stroke icons
   icons/icons.svg              # sprite with &lt;symbol id="bb-icon-&lt;name&gt;"&gt;
@@ -107,9 +125,9 @@
       <div class="table-wrap">
         <table>
           <tr><th>File</th><th>What it does</th><th>Download</th></tr>
-          <tr><td><code>tokens/tokens.css</code></td><td>Declares every <code>--bb-*</code> token, <code>color-scheme: light dark</code>, and the <code>data-bb-theme</code> overrides.</td><td><a href="../bricks-css/tokens/tokens.css">tokens.css</a></td></tr>
+          <tr><td><code>tokens/tokens.css</code></td><td>Declares every <code>--bb-*</code> token, <code>color-scheme: light dark</code>, and the <code>data-bb-mode</code> overrides.</td><td><a href="../bricks-css/tokens/tokens.css">tokens.css</a></td></tr>
           <tr><td><code>base/base.css</code></td><td>Scoped to <code>.bb-base</code>; opt-in reset, focus-visible ring, visually-hidden helper, reduced motion.</td><td><a href="../bricks-css/base/base.css">base.css</a></td></tr>
-          <tr><td><code>themes/*.css</code></td><td>Each skin redefines the full 49-token set under <code>:root[data-bb-skin="&lt;name&gt;"]</code>.</td><td><a href="../bricks-css/themes/bricks.css">bricks</a> · <a href="../bricks-css/themes/shadcn.css">shadcn</a> · <a href="../bricks-css/themes/material.css">material</a> · <a href="../bricks-css/themes/bootstrap.css">bootstrap</a></td></tr>
+          <tr><td><code>themes/*.css</code></td><td>Each theme redefines the full 51-token set under <code>:root[data-bb-theme="&lt;name&gt;"]</code>.</td><td><a href="../bricks-css/themes/bricks.css">bricks</a> · <a href="../bricks-css/themes/shadcn.css">shadcn</a> · <a href="../bricks-css/themes/material.css">material</a> · <a href="../bricks-css/themes/bootstrap.css">bootstrap</a> · <a href="../bricks-css/themes/between.css">between</a> · <a href="../bricks-css/themes/botanical.css">botanical</a> · <a href="../bricks-css/themes/brutalist.css">brutalist</a> · <a href="../bricks-css/themes/terminal.css">terminal</a> · <a href="../bricks-css/themes/pastel.css">pastel</a> · <a href="../bricks-css/themes/newspaper.css">newspaper</a></td></tr>
           <tr><td><code>components/*.css</code></td><td>One scoped stylesheet per brick, using only <code>.bb-*</code> selectors and tokens.</td><td><a href="../bricks-css/components/button.css">button.css</a> … <a href="components/index.html">all 36</a></td></tr>
           <tr><td><code>icons/</code></td><td>18 raw icons plus the sprite with <code>bb-icon-&lt;name&gt;</code> symbols.</td><td><a href="../bricks-css/icons/icons.svg">icons.svg</a></td></tr>
         </table>
@@ -117,7 +135,7 @@
 
       <h2 id="loading">How to load the CSS</h2>
       <p>Load <code>tokens.css</code> first, then <code>base.css</code>, at most one theme file, and only the component stylesheets you render. Put <code>class="bb-base"</code> on <code>&lt;html&gt;</code> (or a wrapper) to activate the reset.</p>
-      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;html class="bb-base" data-bb-skin="shadcn" data-bb-theme="dark"&gt;
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;html class="bb-base" data-bb-theme="shadcn" data-bb-mode="dark"&gt;
   &lt;head&gt;
     &lt;link rel="stylesheet" href="bricks-css/tokens/tokens.css"&gt;
     &lt;link rel="stylesheet" href="bricks-css/base/base.css"&gt;
@@ -131,33 +149,40 @@
 &lt;/html&gt;</code></pre></div>
       <div class="callout tip">
         <b>Order matters</b>
-        <p><code>tokens.css</code> defines the defaults; a theme file loaded after it wins when its skin attribute is present on <code>:root</code>. Component CSS always reads tokens through <code>var(--bb-*)</code>.</p>
+        <p><code>tokens.css</code> defines the defaults; a theme file loaded after it wins when its theme attribute is present on <code>:root</code>. Component CSS always reads tokens through <code>var(--bb-*)</code>.</p>
       </div>
 
-      <h2 id="theme">Light and dark: <code>data-bb-theme</code></h2>
-      <p><code>tokens.css</code> declares <code>color-scheme: light dark</code> and gives every color token a <code>light-dark()</code> value, so with no attribute the UI follows the operating system. Force a scheme on the root element with <code>data-bb-theme</code>:</p>
-      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;html class="bb-base" data-bb-theme="light"&gt; … &lt;/html&gt;
-&lt;html class="bb-base" data-bb-theme="dark"&gt; … &lt;/html&gt;</code></pre></div>
-      <div class="code"><span class="lang">js</span><button class="copy" type="button">copy</button><pre><code>document.documentElement.dataset.bbTheme = "dark"; // "light" | "dark"
-delete document.documentElement.dataset.bbTheme;   // back to the OS preference</code></pre></div>
-      <p>Theme files never set <code>color-scheme</code> themselves, so <code>data-bb-theme</code> keeps working with every skin.</p>
+      <h2 id="theme">Light and dark: <code>data-bb-mode</code></h2>
+      <p><code>tokens.css</code> declares <code>color-scheme: light dark</code> and gives every color token a <code>light-dark()</code> value, so with no attribute the UI follows the operating system. Force a scheme on the root element with <code>data-bb-mode</code>:</p>
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;html class="bb-base" data-bb-mode="light"&gt; … &lt;/html&gt;
+&lt;html class="bb-base" data-bb-mode="dark"&gt; … &lt;/html&gt;</code></pre></div>
+      <div class="code"><span class="lang">js</span><button class="copy" type="button">copy</button><pre><code>document.documentElement.dataset.bbMode = "dark"; // "light" | "dark"
+delete document.documentElement.dataset.bbMode;   // back to the OS preference</code></pre></div>
+      <p>Theme files never set <code>color-scheme</code> themselves, so <code>data-bb-mode</code> keeps working with every theme.</p>
 
-      <h2 id="skins">Skins: <code>data-bb-skin</code></h2>
-      <p>Load <code>tokens.css</code> first, then at most one theme file, then select it on the root element with <code>data-bb-skin</code>. Omitting the attribute leaves the <code>tokens.css</code> defaults in place, which match the <code>bricks</code> skin.</p>
+      <h2 id="themes">Themes: <code>data-bb-theme</code></h2>
+      <p>Load <code>tokens.css</code> first, then at most one theme file, then select it on the root element with <code>data-bb-theme</code>. Omitting the attribute leaves the <code>tokens.css</code> defaults in place, which match the <code>bricks</code> theme.</p>
       <div class="table-wrap">
         <table>
-          <tr><th>Skin</th><th>File</th><th>Palette anchors</th></tr>
+          <tr><th>Theme</th><th>File</th><th>Palette anchors</th></tr>
           <tr><td><code>bricks</code> (default)</td><td><a href="../bricks-css/themes/bricks.css">themes/bricks.css</a></td><td>Warm paper neutrals, terracotta primary <code>#b4532a</code> / <code>#e8855f</code>, radius <code>0.5rem</code></td></tr>
           <tr><td><code>shadcn</code></td><td><a href="../bricks-css/themes/shadcn.css">themes/shadcn.css</a></td><td>Neutral zinc <code>#ffffff</code>/<code>#09090b</code>, primary <code>#18181b</code> / <code>#fafafa</code>, destructive <code>#ef4444</code>, radius <code>0.5rem</code></td></tr>
           <tr><td><code>material</code></td><td><a href="../bricks-css/themes/material.css">themes/material.css</a></td><td>Primary <code>#6750a4</code> / <code>#d0bcff</code>, surface <code>#fef7ff</code>, background <code>#141218</code> in dark</td></tr>
           <tr><td><code>bootstrap</code></td><td><a href="../bricks-css/themes/bootstrap.css">themes/bootstrap.css</a></td><td>Primary <code>#0d6efd</code>, background <code>#ffffff</code>/<code>#212529</code>, border <code>#dee2e6</code>, radius <code>0.375rem</code></td></tr>
+          <tr><td><code>between</code></td><td><a href="../bricks-css/themes/between.css">themes/between.css</a></td><td>Paper cream, pine primary, coral focus, Fraunces display, soft radii, primary <code>#144b48</code>, background <code>#f3efe6</code>, radius <code>18px</code></td></tr>
+          <tr><td><code>botanical</code></td><td><a href="../bricks-css/themes/botanical.css">themes/botanical.css</a></td><td>Sage and moss greens with clay focus, serif display, pill buttons, primary <code>#3f6b46</code>, background <code>#eef2e4</code>, radius <code>12px</code></td></tr>
+          <tr><td><code>brutalist</code></td><td><a href="../bricks-css/themes/brutalist.css">themes/brutalist.css</a></td><td>Stark black and white with electric yellow, square corners, hard shadows, primary <code>#111111</code>, background <code>#ffffff</code>, radius <code>0px</code></td></tr>
+          <tr><td><code>terminal</code></td><td><a href="../bricks-css/themes/terminal.css">themes/terminal.css</a></td><td>Monospace phosphor green on near-black, dashed rules, prompt titles, primary <code>#1f9d55</code>, background <code>#060e0a</code>, radius <code>2px</code></td></tr>
+          <tr><td><code>pastel</code></td><td><a href="../bricks-css/themes/pastel.css">themes/pastel.css</a></td><td>Lavender and candy pinks, rounded type, pill controls, dreamy shadows, primary <code>#8b5cf6</code>, background <code>#fdf7ff</code>, radius <code>9999px</code></td></tr>
+          <tr><td><code>newspaper</code></td><td><a href="../bricks-css/themes/newspaper.css">themes/newspaper.css</a></td><td>Newsprint paper, ink black, red accent, serif type, double rules, primary <code>#16130e</code>, background <code>#f6f1e4</code>, radius <code>2px</code></td></tr>
         </table>
       </div>
-      <div class="code"><span class="lang">js</span><button class="copy" type="button">copy</button><pre><code>document.documentElement.dataset.bbSkin = "material";
-// "bricks" | "shadcn" | "material" | "bootstrap" — delete to use tokens.css defaults</code></pre></div>
+      <div class="code"><span class="lang">js</span><button class="copy" type="button">copy</button><pre><code>document.documentElement.dataset.bbTheme = "between";
+// "bricks" | "shadcn" | "material" | "bootstrap" | "between" | "botanical" | "brutalist" | "terminal" | "pastel" | "newspaper"
+// delete to use tokens.css defaults</code></pre></div>
 
       <h2 id="markup">Example markup</h2>
-      <p>Markup from <code>bricks-html</code> and <code>bricks-react</code> uses the same classes. Here is a button, badge, and notice; use the skin and light/dark controls in the top bar to see them re-tokenize live.</p>
+      <p>Markup from <code>bricks-html</code> and <code>bricks-react</code> uses the same classes. Here is a button, badge, and notice; use the theme and light/dark controls in the top bar to see them re-tokenize live.</p>
     </div>
 
     <section class="comp">
@@ -170,7 +195,7 @@ delete document.documentElement.dataset.bbTheme;   // back to the OS preference<
         <div class="bb-notice bb-notice--info" role="status" style="margin-top: 14px;">
           <svg class="bb-icon bb-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
           <div class="bb-notice__content">
-            <p class="bb-notice__title">Skin-aware</p>
+            <p class="bb-notice__title">Theme-aware</p>
             <div class="bb-notice__body">Every color in this preview comes from <code>--bb-*</code> tokens.</div>
           </div>
         </div>
@@ -185,11 +210,11 @@ delete document.documentElement.dataset.bbTheme;   // back to the OS preference<
     &lt;circle cx="12" cy="12" r="10"/&gt;&lt;path d="M12 16v-4M12 8h.01"/&gt;
   &lt;/svg&gt;
   &lt;div class="bb-notice__content"&gt;
-    &lt;p class="bb-notice__title"&gt;Skin-aware&lt;/p&gt;
+    &lt;p class="bb-notice__title"&gt;Theme-aware&lt;/p&gt;
     &lt;div class="bb-notice__body"&gt;Every color comes from &lt;code&gt;--bb-*&lt;/code&gt; tokens.&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-      <p>Next: browse every <a href="components/index.html">component</a>, tune the palette in <a href="color/index.html">Color</a>, or learn how to ship your own skin in <a href="customize/index.html">Customize a skin</a>.</p>
+      <p>Next: browse every <a href="components/index.html">component</a>, tune the palette in <a href="color/index.html">Color</a>, or learn how to ship your own theme in <a href="customize/index.html">Customize a theme</a>.</p>
       <div class="pager"><a class="next" href="color/index.html">next: Color</a></div>
     </div>
   </main>
@@ -200,7 +225,7 @@ delete document.documentElement.dataset.bbTheme;   // back to the OS preference<
       <a href="#layout">File layout</a>
       <a href="#loading">How to load the CSS</a>
       <a href="#theme">Light and dark</a>
-      <a href="#skins">Skins</a>
+      <a href="#themes">Themes</a>
       <a href="#markup">Example markup</a>
     </nav>
   </aside>

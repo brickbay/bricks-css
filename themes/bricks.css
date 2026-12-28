@@ -1,8 +1,9 @@
-/* bricks skin: the default theme from tokens/tokens.css, selected explicitly
-   with <html data-bb-skin="bricks">. */
-:root[data-bb-skin="bricks"] {
+/* bricks theme: the default theme from tokens/tokens.css, selected explicitly
+   with <html data-bb-theme="bricks">. */
+:root[data-bb-theme="bricks"] {
   --bb-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-display: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --bb-text-sm: 0.875rem;
   --bb-text-md: 1rem;
@@ -35,6 +36,7 @@
   --bb-color-popover: light-dark(#ffffff, #1c2228);
   --bb-color-input: light-dark(#d0d7de, #3a444e);
   --bb-color-overlay: rgb(0 0 0 / 0.45);
+  --bb-color-bg-dot: light-dark(transparent, transparent);
 
   --bb-color-primary: light-dark(#b4532a, #e8855f);
   --bb-color-primary-hover: light-dark(#9a4421, #f2a478);

@@ -5,10 +5,13 @@
   var doc = document;
   var root = doc.documentElement;
 
-  var SKIN_KEY = "bb-site-skin";
   var THEME_KEY = "bb-site-theme";
-  var SKINS = ["bricks", "shadcn", "material", "bootstrap"];
-  var THEMES = ["system", "light", "dark"];
+  var MODE_KEY = "bb-site-mode";
+  var THEMES = [
+    "bricks", "shadcn", "material", "bootstrap",
+    "between", "botanical", "brutalist", "terminal", "pastel", "newspaper"
+  ];
+  var MODES = ["system", "light", "dark"];
 
   function safeGet(key) {
     try { return window.localStorage.getItem(key); } catch (err) { return null; }
@@ -23,66 +26,90 @@
     return Array.prototype.slice.call(list);
   }
 
-  /* ------------------------------------------------------- skin and theme */
+  /* --------------------------------------------------- theme and color mode */
 
-  function currentSkin() {
-    var value = root.getAttribute("data-bb-skin");
-    return SKINS.indexOf(value) >= 0 ? value : "bricks";
-  }
   function currentTheme() {
     var value = root.getAttribute("data-bb-theme");
-    return THEMES.indexOf(value) >= 0 ? value : "system";
+    return THEMES.indexOf(value) >= 0 ? value : "bricks";
+  }
+  function currentMode() {
+    var value = root.getAttribute("data-bb-mode");
+    return MODES.indexOf(value) >= 0 ? value : "system";
   }
   function syncThemeControls() {
-    var skin = currentSkin();
     var theme = currentTheme();
-    doc.querySelectorAll("[data-skin-select]").forEach(function (select) {
-      select.value = skin;
-    });
-    doc.querySelectorAll("[data-skin-set]").forEach(function (button) {
-      var on = button.getAttribute("data-skin-set") === skin;
-      button.setAttribute("aria-pressed", on ? "true" : "false");
+    var mode = currentMode();
+    doc.querySelectorAll("[data-theme-select]").forEach(function (select) {
+      select.value = theme;
     });
     doc.querySelectorAll("[data-theme-set]").forEach(function (button) {
       var on = button.getAttribute("data-theme-set") === theme;
       button.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    doc.querySelectorAll("[data-mode-set]").forEach(function (button) {
+      var on = button.getAttribute("data-mode-set") === mode;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
-  function applySkin(skin) {
-    if (SKINS.indexOf(skin) < 0) skin = "bricks";
-    root.setAttribute("data-bb-skin", skin);
-    safeSet(SKIN_KEY, skin);
+  function withThemeSwitch(change) {
+    root.classList.add("bb-theme-switching");
+    change();
     syncThemeControls();
+    var clear = function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          root.classList.remove("bb-theme-switching");
+        });
+      });
+    };
+    clear();
   }
   function applyTheme(theme) {
-    if (THEMES.indexOf(theme) < 0) theme = "system";
-    if (theme === "system") root.removeAttribute("data-bb-theme");
-    else root.setAttribute("data-bb-theme", theme);
-    safeSet(THEME_KEY, theme);
-    syncThemeControls();
+    if (THEMES.indexOf(theme) < 0) theme = "bricks";
+    withThemeSwitch(function () {
+      root.setAttribute("data-bb-theme", theme);
+      safeSet(THEME_KEY, theme);
+    });
+  }
+  function applyMode(mode) {
+    if (MODES.indexOf(mode) < 0) mode = "system";
+    withThemeSwitch(function () {
+      if (mode === "system") root.removeAttribute("data-bb-mode");
+      else root.setAttribute("data-bb-mode", mode);
+      safeSet(MODE_KEY, mode);
+    });
+  }
+  function preloadThemeFonts() {
+    if (!doc.fonts || !doc.fonts.load) return;
+    ["Fraunces", "Manrope", "IBM Plex Mono", "Cormorant Garamond", "Karla",
+      "Archivo Black", "Space Grotesk", "Space Mono", "Nunito", "Playfair Display", "Lora"
+    ].forEach(function (family) {
+      try { doc.fonts.load('16px "' + family + '"'); } catch (err) { /* ignore */ }
+    });
   }
   function initTheme() {
-    var storedSkin = safeGet(SKIN_KEY);
-    if (storedSkin && SKINS.indexOf(storedSkin) >= 0) root.setAttribute("data-bb-skin", storedSkin);
+    preloadThemeFonts();
     var storedTheme = safeGet(THEME_KEY);
-    if (storedTheme === "light" || storedTheme === "dark") root.setAttribute("data-bb-theme", storedTheme);
-    else if (storedTheme === "system") root.removeAttribute("data-bb-theme");
+    if (storedTheme && THEMES.indexOf(storedTheme) >= 0) root.setAttribute("data-bb-theme", storedTheme);
+    var storedMode = safeGet(MODE_KEY);
+    if (storedMode === "light" || storedMode === "dark") root.setAttribute("data-bb-mode", storedMode);
+    else if (storedMode === "system") root.removeAttribute("data-bb-mode");
     syncThemeControls();
   }
 
   doc.addEventListener("change", function (event) {
-    var select = event.target.closest ? event.target.closest("[data-skin-select]") : null;
-    if (select) applySkin(select.value);
+    var select = event.target.closest ? event.target.closest("[data-theme-select]") : null;
+    if (select) applyTheme(select.value);
   });
   doc.addEventListener("click", function (event) {
     if (!event.target.closest) return;
-    var skinButton = event.target.closest("[data-skin-set]");
-    if (skinButton) {
-      applySkin(skinButton.getAttribute("data-skin-set"));
+    var themeButton = event.target.closest("[data-theme-set]");
+    if (themeButton) {
+      applyTheme(themeButton.getAttribute("data-theme-set"));
       return;
     }
-    var themeButton = event.target.closest("[data-theme-set]");
-    if (themeButton) applyTheme(themeButton.getAttribute("data-theme-set"));
+    var modeButton = event.target.closest("[data-mode-set]");
+    if (modeButton) applyMode(modeButton.getAttribute("data-mode-set"));
   });
 
   /* --------------------------------------------------------------- copying */
@@ -553,12 +580,12 @@
       .replace(/"/g, "&quot;");
   }
   function initThemeTables() {
-    var containers = toArray(doc.querySelectorAll("[data-skin-table]"));
+    var containers = toArray(doc.querySelectorAll("[data-theme-table]"));
     var data = window.BB_THEME_DATA;
-    if (!containers.length || !data || !data.skins) return;
+    if (!containers.length || !data || !data.themes) return;
     containers.forEach(function (container) {
-      var skin = container.getAttribute("data-skin-table");
-      var tokens = data.skins[skin];
+      var theme = container.getAttribute("data-theme-table");
+      var tokens = data.themes[theme];
       if (!tokens) return;
       var names = Object.keys(tokens);
       var rows = names.map(function (name) {
@@ -573,7 +600,7 @@
       });
       container.innerHTML =
         '<div class="table-wrap"><table class="token-table">' +
-        "<caption><b>" + escapeHtml(skin) + "</b> — " + names.length + " tokens (themes/" + escapeHtml(skin) + ".css)</caption>" +
+        "<caption><b>" + escapeHtml(theme) + "</b> — " + names.length + " tokens (themes/" + escapeHtml(theme) + ".css)</caption>" +
         "<thead><tr><th>Token</th><th>Light</th><th>Dark</th></tr></thead>" +
         "<tbody>" + rows.join("") + "</tbody></table></div>";
     });

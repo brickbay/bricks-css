@@ -8,7 +8,7 @@
 ![typescript](assets/badge-typescript.svg)
 ![node version](assets/badge-node.svg)
 
-Shared styling layer for the Brickbay UI bricks: semantic `--bb-*` tokens, an opt-in `.bb-base` reset, four theme presets (skins), scoped component CSS for all 36 bricks, and raw SVG icons. Every UI repo (`bricks-html`, `bricks-react`) copies or pins this repo so the same `.bb-*` class names, tokens, and themes style every brick.
+Shared styling layer for the Brickbay UI bricks: semantic `--bb-*` tokens, an opt-in `.bb-base` reset, ten theme presets (themes), scoped component CSS for all 36 bricks, and raw SVG icons. Every UI repo (`bricks-html`, `bricks-react`) copies or pins this repo so the same `.bb-*` class names, tokens, and themes style every brick.
 
 **This repo is not a brick.** It has no `brick.json`, no manifest, and no runtime code; it is a plain CSS/SVG asset repo with a test suite. It is copied or pinned as-is by `bricks-html` (`bricks/<brick>/`) and `bricks-react` (`packages/<brick>/`); apps copy the CSS files they need into their static assets or load them from the pinned path.
 
@@ -16,12 +16,18 @@ Shared styling layer for the Brickbay UI bricks: semantic `--bb-*` tokens, an op
 
 | Path | What it is |
 | --- | --- |
-| [`tokens/tokens.css`](tokens/tokens.css) | Default ("bricks") theme: every `--bb-*` token on `:root` with `color-scheme: light dark` and `light-dark()` values, plus `data-bb-theme` light/dark overrides |
+| [`tokens/tokens.css`](tokens/tokens.css) | Default ("bricks") theme: every `--bb-*` token on `:root` with `color-scheme: light dark` and `light-dark()` values, plus `data-bb-mode` light/dark overrides |
 | [`base/base.css`](base/base.css) | Opt-in `.bb-base` reset, focus-visible ring, `.bb-visually-hidden`, reduced-motion handling |
-| [`themes/shadcn.css`](themes/shadcn.css) | shadcn/ui skin (neutral zinc palette, radius `0.5rem`, destructive red) under `:root[data-bb-skin="shadcn"]` |
-| [`themes/bricks.css`](themes/bricks.css) | Default bricks skin under `:root[data-bb-skin="bricks"]` (identical values to `tokens.css`) |
-| [`themes/material.css`](themes/material.css) | Material 3 baseline skin (purple `#6750a4`, dark primary `#d0bcff`, surface `#fef7ff`, dark background `#141218`) |
-| [`themes/bootstrap.css`](themes/bootstrap.css) | Bootstrap 5 skin (`#0d6efd` primary, `#ffffff` background, `#212529` foreground, `#dee2e6` border, radius `0.375rem`) |
+| [`themes/shadcn.css`](themes/shadcn.css) | shadcn/ui theme (neutral zinc palette, radius `0.5rem`, destructive red) under `:root[data-bb-theme="shadcn"]` |
+| [`themes/bricks.css`](themes/bricks.css) | Default bricks theme under `:root[data-bb-theme="bricks"]` (identical values to `tokens.css`) |
+| [`themes/material.css`](themes/material.css) | Material 3 baseline theme (purple `#6750a4`, dark primary `#d0bcff`, surface `#fef7ff`, dark background `#141218`) |
+| [`themes/bootstrap.css`](themes/bootstrap.css) | Bootstrap 5 theme (`#0d6efd` primary, `#ffffff` background, `#212529` foreground, `#dee2e6` border, radius `0.375rem`) |
+| [`themes/between.css`](themes/between.css) | Editorial theme from the Between family-plan site (embedded Fraunces, Manrope, IBM Plex Mono): paper cream, pine primary `#144b48`, coral focus `#d3593a`, Fraunces display over Manrope, radii `10/18/26px`, pill buttons, dot-grid paper |
+| [`themes/botanical.css`](themes/botanical.css) | Sage and moss greens with clay focus `#b0673a`, serif display headings, pill buttons, soft green paper grid |
+| [`themes/brutalist.css`](themes/brutalist.css) | Stark black/white with electric yellow `#ffe600`, square corners, 2px borders, hard offset shadows, uppercase controls |
+| [`themes/terminal.css`](themes/terminal.css) | Monospace theme: phosphor green, near-black dark background `#060e0a`, square corners, dashed panel rules, prompt titles |
+| [`themes/pastel.css`](themes/pastel.css) | Lavender and candy pinks, rounded type, pill controls, violet/pink shadows |
+| [`themes/newspaper.css`](themes/newspaper.css) | Broadsheet: newsprint paper `#f6f1e4`, ink black, red accent `#9b2226`, serif type, double rules |
 | [`components/<brick>.css`](components/) | One scoped stylesheet per brick for all 36 bricks |
 | [`icons/<name>.svg`](icons/) + [`icons/icons.svg`](icons/icons.svg) | 18 raw 24x24 stroke icons and an SVG sprite with `<symbol id="bb-icon-<name>">` |
 | [`site/`](site/) + [`scripts/build-site.mjs`](scripts/build-site.mjs) | Static docs site source and the zero-dependency build script that assembles `_site/` |
@@ -45,34 +51,34 @@ Install from npm (`npm install @brickbay/bricks-css`) and reference the styleshe
 </html>
 ```
 
-### Color theme: `data-bb-theme`
+### Color theme: `data-bb-mode`
 
 `tokens/tokens.css` declares `color-scheme: light dark` and uses `light-dark()` for every color token, so without any attribute the UI follows the operating-system preference. Force a scheme on the root element:
 
 ```html
-<html class="bb-base" data-bb-theme="light">
+<html class="bb-base" data-bb-mode="light">
   ...
 </html>
 ```
 
 ```html
-<html class="bb-base" data-bb-theme="dark">
+<html class="bb-base" data-bb-mode="dark">
   ...
 </html>
 ```
 
 ```js
-document.documentElement.dataset.bbTheme = "dark"; // or "light"; delete to follow the OS
+document.documentElement.dataset.bbMode = "dark"; // or "light"; delete to follow the OS
 ```
 
-Theme preset files never set `color-scheme` themselves, so `data-bb-theme` keeps working with every skin.
+Theme preset files never set `color-scheme` themselves, so `data-bb-mode` keeps working with every theme.
 
-### Skin preset: `data-bb-skin`
+### Theme preset: `data-bb-theme`
 
-Load `tokens/tokens.css` first, then at most one theme file from `themes/`, and select it on the root element with `data-bb-skin`:
+Load `tokens/tokens.css` first, then at most one theme file from `themes/`, and select it on the root element with `data-bb-theme`:
 
 ```html
-<html class="bb-base" data-bb-skin="shadcn" data-bb-theme="dark">
+<html class="bb-base" data-bb-theme="shadcn" data-bb-mode="dark">
   <head>
     <link rel="stylesheet" href="bricks-css/tokens/tokens.css" />
     <link rel="stylesheet" href="bricks-css/themes/shadcn.css" />
@@ -83,31 +89,37 @@ Load `tokens/tokens.css` first, then at most one theme file from `themes/`, and 
 ```
 
 ```js
-document.documentElement.dataset.bbSkin = "material"; // "shadcn" | "bricks" | "material" | "bootstrap"
+document.documentElement.dataset.bbTheme = "between"; // "bricks" | "shadcn" | "material" | "bootstrap" | "between" | "botanical" | "brutalist" | "terminal" | "pastel" | "newspaper"
 ```
 
-| Skin | File | Notes |
+| Theme | File | Notes |
 | --- | --- | --- |
 | `bricks` (default) | `themes/bricks.css` | Warm paper neutrals and terracotta primary; same values as `tokens.css`, selected explicitly |
 | `shadcn` | `themes/shadcn.css` | shadcn/ui default neutral zinc palette converted from HSL variables to hex (`#ffffff` / `#09090b` light, `#09090b` / `#fafafa` dark), primary `#18181b` inverted to `#fafafa` in dark, border `#e4e4e7`, muted `#f4f4f5`, radius `0.5rem`, destructive red `#ef4444` |
 | `material` | `themes/material.css` | Material 3 baseline: primary `#6750a4` (dark `#d0bcff`), on-accent `#ffffff` (dark `#381e72`), surface `#fef7ff`, dark background `#141218`, M3 tonal status colors |
-| `bootstrap` | `themes/bootstrap.css` | Bootstrap 5: primary `#0d6efd`, background `#ffffff`, foreground `#212529`, border `#dee2e6`, radius `0.375rem`, dark background `#212529` |
+| `bootstrap` | `themes/bootstrap.css` | Bootstrap 5: primary `#0d6efd` (dark `#6ea8fe`), background `#ffffff`, foreground `#212529`, border `#dee2e6`, radius `0.375rem`, dark background `#212529` |
+| `between` | `themes/between.css` | Editorial: paper `#f3efe6`, pine primary `#144b48`, coral focus `#d3593a`, gold accents, Fraunces/Manrope/IBM Plex Mono, radii `10/18/26px`, soft shadows, dot texture, serif titles, pill buttons |
+| `botanical` | `themes/botanical.css` | Sage/moss palette, clay focus `#b0673a`, serif display, pill buttons, soft green dot texture |
+| `brutalist` | `themes/brutalist.css` | Black/white + electric yellow `#ffe600`, 0px radii, 2px borders, offset 3/6/10px shadows, uppercase controls |
+| `terminal` | `themes/terminal.css` | Monospace everywhere, phosphor green, dark background `#060e0a`, dashed header rules, `$` prompt on page titles |
+| `pastel` | `themes/pastel.css` | Lavender `#8b5cf6` primary, pink focus `#ec4899`, rounded type, `9999px` pill radius, 24px panels, dreamy shadows |
+| `newspaper` | `themes/newspaper.css` | Newsprint `#f6f1e4`, ink `#16130e`, red `#9b2226`, serif type, 2px radius, double rules on panels and intros |
 
-Each theme file redefines the **full** token set (fonts, type scale, spacing, radii, colors, shadows, transition) under `:root[data-bb-skin="<name>"]` using `light-dark()`. Omitting `data-bb-skin` leaves the `tokens.css` defaults in place.
+Each theme file redefines the **full** 51-token set (fonts, type scale, spacing, radii, colors, shadows, transition) under `:root[data-bb-theme="<name>"]` using `light-dark()`, and may add scoped `:root[data-bb-theme="<name>"] .bb-* { … }` override rules to restyle bricks (display headings, pill buttons, hard shadows, rules). Override rules must stay scoped to the theme selector and target `.bb-*` classes only, and must remain token-driven/`light-dark()`-safe. Omitting `data-bb-theme` leaves the `tokens.css` defaults in place.
 
 ### Base reset
 
-`base/base.css` is opt-in: nothing is styled until the `.bb-base` class is on `<html>` (or a wrapper). It sets `box-sizing`, background/foreground, font family and line height, removes default margins on headings and spacing elements, makes form controls inherit fonts, adds a `:focus-visible` outline using `--bb-color-focus`, exposes `.bb-visually-hidden`, and dampens animations/transitions under `prefers-reduced-motion: reduce`.
+`base/base.css` is opt-in: nothing is styled until the `.bb-base` class is on `<html>` (or a wrapper). It sets `box-sizing`, background/foreground (plus the optional `--bb-color-bg-dot` dot-grid texture), body and heading font families and line height, removes default margins on headings and spacing elements, makes form controls inherit fonts, adds a `:focus-visible` outline using `--bb-color-focus`, exposes `.bb-visually-hidden`, and dampens animations/transitions under `prefers-reduced-motion: reduce`.
 
 ## Tokens
 
-The full list of 49 tokens lives in `tokens/tokens.css` and in every theme file.
+The full list of 51 tokens lives in `tokens/tokens.css` and in every theme file.
 
-- **Fonts:** `--bb-font-sans`, `--bb-font-mono`
+- **Fonts:** `--bb-font-sans`, `--bb-font-mono`, `--bb-font-display`
 - **Type scale:** `--bb-text-sm`, `--bb-text-md`, `--bb-text-lg`, `--bb-text-xl`, `--bb-text-2xl`, `--bb-leading`
 - **Spacing:** `--bb-space-1` … `--bb-space-6` (`0.25rem`, `0.5rem`, `0.75rem`, `1rem`, `1.5rem`, `2rem`)
 - **Radii:** `--bb-radius-sm`, `--bb-radius-md`, `--bb-radius-lg`, `--bb-radius-full`
-- **Surfaces and text:** `--bb-color-bg`, `--bb-color-surface`, `--bb-color-surface-muted`, `--bb-color-fg`, `--bb-color-fg-muted`, `--bb-color-border`, `--bb-color-border-strong`, `--bb-color-focus`, `--bb-color-accent`, `--bb-color-popover`, `--bb-color-input`, `--bb-color-overlay`
+- **Surfaces and text:** `--bb-color-bg`, `--bb-color-surface`, `--bb-color-surface-muted`, `--bb-color-fg`, `--bb-color-fg-muted`, `--bb-color-border`, `--bb-color-border-strong`, `--bb-color-focus`, `--bb-color-accent`, `--bb-color-popover`, `--bb-color-input`, `--bb-color-overlay`, `--bb-color-bg-dot`
 - **Brand:** `--bb-color-primary`, `--bb-color-primary-hover`, `--bb-color-on-accent`
 - **Status:** `--bb-color-danger`, `--bb-color-danger-bg`, `--bb-color-danger-fg`, `--bb-color-success`, `--bb-color-success-bg`, `--bb-color-success-fg`, `--bb-color-warning`, `--bb-color-warning-bg`, `--bb-color-warning-fg`, `--bb-color-info`, `--bb-color-info-bg`, `--bb-color-info-fg`
 - **Misc:** `--bb-shadow-sm`, `--bb-shadow-md`, `--bb-shadow-lg`, `--bb-transition`
@@ -121,6 +133,8 @@ Semantics of the tokens added for the interactive components:
 | `--bb-color-input` | Form-control border |
 | `--bb-color-overlay` | Modal/backdrop scrim (used by `dialog` backdrops and the drawer `::backdrop`) |
 | `--bb-shadow-lg` | Floating layer elevation (popover, dropdown menu, drawer, tooltip) |
+| `--bb-font-display` | Heading font stack inside `.bb-base` (h1-h6); defaults to the sans stack, themes may set a serif display face |
+| `--bb-color-bg-dot` | Subtle dot-grid paper texture color painted behind `.bb-base`; `transparent` by default |
 
 Component and base CSS files never define tokens; they only reference `var(--bb-*)` from `tokens.css`. The test suite enforces this.
 
@@ -212,7 +226,7 @@ make site-build             # same as npm run build:site
 make site-serve             # build, then serve _site/ on http://localhost:8080
 ```
 
-Pages: landing (`index.html`), getting started (`docs/index.html`), color swatches + live Customize panel (`docs/color/`), themes & skins with live switcher and per-skin token tables (`docs/themes/`), typography (`docs/typography/`), spacing/radii/shadows (`docs/spacing/`), the 36-component gallery with live demos (`docs/components/`), base reset (`docs/base/`), icons (`docs/icons/`), and a custom-skin guide (`docs/customize/`).
+Pages: landing (`index.html`), getting started (`docs/index.html`), color swatches + live Customize panel (`docs/color/`), live theme switcher and per-theme token tables (`docs/themes/`), typography (`docs/typography/`), spacing/radii/shadows (`docs/spacing/`), the 36-component gallery with live demos (`docs/components/`), base reset (`docs/base/`), icons (`docs/icons/`), and a custom-theme guide (`docs/customize/`).
 
 `.github/workflows/pages.yml` builds with Node 24 (`npm install`, `npm run build:site`) and deploys `_site/` to GitHub Pages on pushes to `main` touching the site, the workflow, `scripts/`, `Makefile`, or `package.json`, plus manual dispatch.
 
@@ -230,9 +244,9 @@ make check        # same as npm run check
 
 Test coverage (`tests/`):
 
-- `tests/css.test.ts` — every token from the shared contract is defined once in `tokens/tokens.css`; `color-scheme: light dark`, `light-dark()` values, and `data-bb-theme` rules exist; each theme defines the full token set under `:root[data-bb-skin="<name>"]` with `light-dark()`; the bricks theme matches `tokens.css` exactly; theme palette anchors match the contract; every `var(--bb-*)` reference resolves against `tokens.css`; only `tokens.css` and theme presets define tokens; all 36 component CSS files exist and use only `.bb-*` selectors; `base/base.css` uses only `.bb-*`; the 7 new components cover every contract class and state hook and hardcode no colors; no `brick.json` exists.
+- `tests/css.test.ts` — every token from the shared contract is defined once in `tokens/tokens.css`; `color-scheme: light dark`, `light-dark()` values, and `data-bb-mode` rules exist; each theme defines the full token set under `:root[data-bb-theme="<name>"]` with `light-dark()`; the bricks theme matches `tokens.css` exactly; theme palette anchors match the contract; every `var(--bb-*)` reference resolves against `tokens.css`; only `tokens.css` and theme presets define tokens; all 36 component CSS files exist and use only `.bb-*` selectors; `base/base.css` uses only `.bb-*`; the 7 new components cover every contract class and state hook and hardcode no colors; no `brick.json` exists.
 - `tests/icons.test.ts` — 18 raw SVGs plus the sprite exist, raw SVGs are 24x24 `currentColor` stroke icons, existing path data matches `bricks-ui`, and the sprite has a `bb-icon-<name>` symbol for every icon.
-- `tests/site.test.ts` — runs `scripts/build-site.mjs --out <temp dir>` and checks the built pages and copied CSS/icons/assets exist, the generated theme data has all 4 skins × 49 tokens, every component has a gallery section and stylesheet, every internal link/asset/anchor resolves, `site/assets/skins-preview.css` mirrors the theme files token-for-token, and the docs pages make no external `http(s)` asset requests.
+- `tests/site.test.ts` — runs `scripts/build-site.mjs --out <temp dir>` and checks the built pages and copied CSS/icons/assets exist, the generated theme data has all 10 themes × 51 tokens, every component has a gallery section and stylesheet, every internal link/asset/anchor resolves, `site/assets/themes-preview.css` mirrors the theme files token-for-token, the six richer themes embed their webfonts as inline woff2 data URIs (SIL Open Font License), and the docs pages make no external `http(s)` asset requests.
 
 CI (`.github/workflows/ci.yml`) runs on Node 24: `npm install`, `npm run typecheck`, and `node --test` on Ubuntu, macOS, and Windows. The Pages workflow (`.github/workflows/pages.yml`) builds and deploys the docs site.
 

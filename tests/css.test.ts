@@ -13,7 +13,7 @@ import {
   walk,
 } from "./helpers.ts";
 
-const FONT_TOKENS = ["--bb-font-sans", "--bb-font-mono"] as const;
+const FONT_TOKENS = ["--bb-font-sans", "--bb-font-mono", "--bb-font-display"] as const;
 
 const SIZE_TOKENS = [
   "--bb-text-sm",
@@ -68,6 +68,7 @@ const COLOR_TOKENS = [
   "--bb-color-popover",
   "--bb-color-input",
   "--bb-color-overlay",
+  "--bb-color-bg-dot",
 ] as const;
 
 const MISC_TOKENS = [
@@ -86,7 +87,18 @@ const CORE_TOKENS: readonly string[] = [
   ...MISC_TOKENS,
 ];
 
-const THEMES = ["shadcn", "bricks", "material", "bootstrap"] as const;
+const THEMES = [
+  "shadcn",
+  "bricks",
+  "material",
+  "bootstrap",
+  "between",
+  "botanical",
+  "brutalist",
+  "terminal",
+  "pastel",
+  "newspaper",
+] as const;
 
 const COMPONENTS = [
   "accordion",
@@ -144,11 +156,11 @@ test("tokens.css defines every token from UI contract section 2", () => {
   }
 });
 
-test("tokens.css uses color-scheme light dark with light-dark() values and data-bb-theme overrides", () => {
+test("tokens.css uses color-scheme light dark with light-dark() values and data-bb-mode overrides", () => {
   const css = tokensCss();
   assert.match(css, /color-scheme:\s*light dark;/);
-  assert.match(css, /:root\[data-bb-theme="light"\]\s*\{\s*color-scheme:\s*light;\s*\}/);
-  assert.match(css, /:root\[data-bb-theme="dark"\]\s*\{\s*color-scheme:\s*dark;\s*\}/);
+  assert.match(css, /:root\[data-bb-mode="light"\]\s*\{\s*color-scheme:\s*light;\s*\}/);
+  assert.match(css, /:root\[data-bb-mode="dark"\]\s*\{\s*color-scheme:\s*dark;\s*\}/);
 
   const tokens = definedTokens(css);
   for (const token of COLOR_TOKENS) {
@@ -160,15 +172,15 @@ test("tokens.css uses color-scheme light dark with light-dark() values and data-
   assert.match(tokens.get("--bb-color-overlay") ?? "", /^rgb\(0 0 0 \/ 0\.\d+\)$/);
 });
 
-test("every theme file defines the full token set under its data-bb-skin selector", () => {
+test("every theme file defines the full token set under its data-bb-theme selector", () => {
   const baseTokens = definedTokens(tokensCss());
   for (const theme of THEMES) {
     const file = path.join("themes", `${theme}.css`);
     assert.ok(existsSync(path.join(REPO_ROOT, file)), `missing theme file ${file}`);
     const css = read("themes", `${theme}.css`);
     assert.ok(
-      css.includes(`:root[data-bb-skin="${theme}"]`),
-      `${file} must scope tokens to :root[data-bb-skin="${theme}"]`,
+      css.includes(`:root[data-bb-theme="${theme}"]`),
+      `${file} must scope tokens to :root[data-bb-theme="${theme}"]`,
     );
 
     const themeTokens = definedTokens(css);
@@ -188,8 +200,8 @@ test("every theme file defines the full token set under its data-bb-skin selecto
       if (token === "--bb-color-on-accent" || token === "--bb-color-overlay") continue;
       assert.ok(/light-dark\(/.test(themeTokens.get(token) ?? ""), `${file} ${token} must use light-dark()`);
     }
-    // data-bb-theme must keep working: theme files never set color-scheme themselves.
-    assert.ok(!/color-scheme\s*:/.test(css), `${file} must not set color-scheme (data-bb-theme owns it)`);
+    // data-bb-mode must keep working: theme files never set color-scheme themselves.
+    assert.ok(!/color-scheme\s*:/.test(css), `${file} must not set color-scheme (data-bb-mode owns it)`);
   }
 });
 
@@ -199,6 +211,12 @@ test("theme files carry the contract palette anchors", () => {
     bricks: ["#f8f5f2", "#14181c", "#b4532a", "#e8855f", "0.5rem"],
     material: ["#6750a4", "#d0bcff", "#fef7ff", "#141218", "#ffffff"],
     bootstrap: ["#0d6efd", "#ffffff", "#212529", "#dee2e6", "0.375rem", "#212529"],
+    between: ["#f3efe6", "#144b48", "#d3593a", "#fdfbf7", "Manrope", "Fraunces", "18px"],
+    botanical: ["#eef2e4", "#3f6b46", "#b0673a", "Iowan Old Style", "12px"],
+    brutalist: ["#ffffff", "#111111", "#ffe600", "0px", "3px 3px 0"],
+    terminal: ["#060e0a", "#4ade80", "IBM Plex Mono", "0px", "monospace"],
+    pastel: ["#fdf7ff", "#6d3ff2", "#d61f83", "9999px", "24px"],
+    newspaper: ["#f6f1e4", "#16130e", "#9b2226", "Georgia", "2px"],
   };
   for (const theme of THEMES) {
     const css = read("themes", `${theme}.css`);
@@ -214,7 +232,7 @@ test("theme files carry the contract palette anchors", () => {
 
   const bootstrap = definedTokens(read("themes", "bootstrap.css"));
   assert.equal(bootstrap.get("--bb-radius-md"), "0.375rem");
-  assert.equal(bootstrap.get("--bb-color-primary"), "light-dark(#0d6efd, #0d6efd)");
+  assert.equal(bootstrap.get("--bb-color-primary"), "light-dark(#0d6efd, #6ea8fe)");
   assert.equal(bootstrap.get("--bb-color-bg"), "light-dark(#ffffff, #212529)");
   assert.equal(bootstrap.get("--bb-color-border"), "light-dark(#dee2e6, #495057)");
 
@@ -223,6 +241,88 @@ test("theme files carry the contract palette anchors", () => {
   assert.equal(material.get("--bb-color-on-accent"), "light-dark(#ffffff, #381e72)");
   assert.equal(material.get("--bb-color-surface"), "light-dark(#fef7ff, #1d1b20)");
   assert.equal(material.get("--bb-color-bg"), "light-dark(#fef7ff, #141218)");
+});
+
+test("newer themes keep readable text contrast in light and dark modes", () => {
+  const newer = ["between", "botanical", "brutalist", "terminal", "pastel", "newspaper"];
+  const pairs: Array<[string, string]> = [
+    ["--bb-color-fg", "--bb-color-bg"],
+    ["--bb-color-fg-muted", "--bb-color-bg"],
+    ["--bb-color-fg-muted", "--bb-color-surface"],
+    ["--bb-color-fg-muted", "--bb-color-surface-muted"],
+    ["--bb-color-primary", "--bb-color-bg"],
+    ["--bb-color-on-accent", "--bb-color-primary"],
+  ];
+  function luminance(hex: string): number {
+    const raw = hex.trim().replace(/^#/, "");
+    const full = raw.length === 3 ? [...raw].map((c) => c + c).join("") : raw;
+    const channels = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255);
+    const linear = channels.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * (linear[0] ?? 0) + 0.7152 * (linear[1] ?? 0) + 0.0722 * (linear[2] ?? 0);
+  }
+  function contrast(a: string, b: string): number {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  for (const theme of newer) {
+    const tokens = definedTokens(read("themes", `${theme}.css`));
+    for (const [fg, bg] of pairs) {
+      const fgValue = tokens.get(fg) ?? "";
+      const bgValue = tokens.get(bg) ?? "";
+      const fgMatch = /light-dark\((#[0-9a-fA-F]{6}), (#[0-9a-fA-F]{6})\)/.exec(fgValue);
+      const bgMatch = /light-dark\((#[0-9a-fA-F]{6}), (#[0-9a-fA-F]{6})\)/.exec(bgValue);
+      assert.ok(fgMatch && bgMatch, `${theme}: ${fg} / ${bg} must be hex light-dark pairs`);
+      const lightRatio = contrast(fgMatch[1]!, bgMatch[1]!);
+      const darkRatio = contrast(fgMatch[2]!, bgMatch[2]!);
+      assert.ok(lightRatio >= 4.5, `${theme} light ${fg} on ${bg} is ${lightRatio.toFixed(2)}:1`);
+      assert.ok(darkRatio >= 4.5, `${theme} dark ${fg} on ${bg} is ${darkRatio.toFixed(2)}:1`);
+    }
+  }
+});
+
+test("status badge foregrounds stay readable on their tinted fills in every theme", () => {
+  function luminance(hex: string): number {
+    const raw = hex.trim().replace(/^#/, "");
+    const full = raw.length === 3 ? [...raw].map((c) => c + c).join("") : raw;
+    const channels = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255);
+    const linear = channels.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * (linear[0] ?? 0) + 0.7152 * (linear[1] ?? 0) + 0.0722 * (linear[2] ?? 0);
+  }
+  function contrast(a: string, b: string): number {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  for (const theme of THEMES) {
+    const tokens = definedTokens(read("themes", `${theme}.css`));
+    for (const status of ["danger", "success", "warning", "info"]) {
+      const fg = /light-dark\((#[0-9a-fA-F]{6}), (#[0-9a-fA-F]{6})\)/.exec(tokens.get(`--bb-color-${status}-fg`) ?? "");
+      const bg = /light-dark\((#[0-9a-fA-F]{6}), (#[0-9a-fA-F]{6})\)/.exec(tokens.get(`--bb-color-${status}-bg`) ?? "");
+      assert.ok(fg && bg, `${theme} ${status} badge tokens must be hex light-dark pairs`);
+      const lightRatio = contrast(fg[1]!, bg[1]!);
+      const darkRatio = contrast(fg[2]!, bg[2]!);
+      assert.ok(lightRatio >= 4.5, `${theme} light ${status} badge is ${lightRatio.toFixed(2)}:1`);
+      assert.ok(darkRatio >= 4.5, `${theme} dark ${status} badge is ${darkRatio.toFixed(2)}:1`);
+    }
+  }
+});
+
+test("theme override rules are scoped to the theme selector and target .bb-* classes only", () => {
+  for (const theme of THEMES) {
+    const css = read("themes", `${theme}.css`);
+    const rootSelector = `:root[data-bb-theme="${theme}"]`;
+    for (const selector of selectors(css)) {
+      if (selector === rootSelector) continue;
+      assert.ok(
+        selector.startsWith(`${rootSelector} `),
+        `themes/${theme}.css selector "${selector}" must be scoped under ${rootSelector}`,
+      );
+      assert.match(
+        selector,
+        /\.bb-[a-z0-9]/,
+        `themes/${theme}.css selector "${selector}" must target a .bb-* class`,
+      );
+    }
+  }
 });
 
 test("the bricks theme is the tokens.css default set, explicitly selected", () => {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Color · bricks-css</title>
-<meta name="description" content="bricks-css color tokens: every --bb-color-* token with light/dark swatches, a live Customize panel that writes :root overrides, and a four-skin preview row.">
+<meta name="description" content="bricks-css color tokens: every --bb-color-* token with light/dark swatches, a live Customize panel that writes :root overrides, and a ten-theme preview row.">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
 <link rel="stylesheet" href="../../bricks-css/base/base.css">
@@ -12,6 +12,12 @@
 <link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
 <link rel="stylesheet" href="../../bricks-css/themes/material.css">
 <link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/between.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/botanical.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/brutalist.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/terminal.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/pastel.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/newspaper.css">
 <link rel="stylesheet" href="../../bricks-css/components/button.css">
 <link rel="stylesheet" href="../../bricks-css/components/badge.css">
 <link rel="stylesheet" href="../../bricks-css/components/field.css">
@@ -21,7 +27,7 @@
 <link rel="stylesheet" href="../../bricks-css/components/notice.css">
 <link rel="stylesheet" href="../../bricks-css/components/progress.css">
 <link rel="stylesheet" href="../../bricks-css/components/switch.css">
-<link rel="stylesheet" href="../../assets/skins-preview.css">
+<link rel="stylesheet" href="../../assets/themes-preview.css">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -36,18 +42,24 @@
       <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
     </nav>
     <div class="tools">
-      <label class="skin-picker"><span>skin</span>
-        <select data-skin-select aria-label="Skin">
+      <label class="theme-picker"><span>theme</span>
+        <select data-theme-select aria-label="Theme">
           <option value="bricks">bricks</option>
           <option value="shadcn">shadcn</option>
           <option value="material">material</option>
           <option value="bootstrap">bootstrap</option>
+          <option value="between">between</option>
+          <option value="botanical">botanical</option>
+          <option value="brutalist">brutalist</option>
+          <option value="terminal">terminal</option>
+          <option value="pastel">pastel</option>
+          <option value="newspaper">newspaper</option>
         </select>
       </label>
       <div class="theme-toggle" role="group" aria-label="Color scheme">
-        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       </div>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -64,7 +76,7 @@
       <div class="nav-group">
         <div class="group">foundations</div>
         <a class="active" aria-current="page" href="index.html">Color</a>
-        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../themes/index.html">Themes</a>
         <a href="../typography/index.html">Typography</a>
         <a href="../spacing/index.html">Spacing &amp; effects</a>
         <a href="../base/index.html">Base reset</a>
@@ -76,7 +88,7 @@
       </div>
       <div class="nav-group">
         <div class="group">guides</div>
-        <a href="../customize/index.html">Customize a skin</a>
+        <a href="../customize/index.html">Customize a theme</a>
       </div>
       <div class="nav-group">
         <div class="group">sites</div>
@@ -94,8 +106,8 @@
       <p class="lead">
         Every color in bricks-css is a semantic token on <code>:root</code>. Defaults are
         declared with <code>light-dark()</code>, so the same token resolves to a light or dark
-        value depending on <code>color-scheme</code>; skins replace the whole palette by
-        redefining the tokens under <code>:root[data-bb-skin]</code>.
+        value depending on <code>color-scheme</code>; themes replace the whole palette by
+        redefining the tokens under <code>:root[data-bb-theme]</code>.
       </p>
       <p>
         Each swatch below shows the bricks-default light and dark values and copies
@@ -329,13 +341,13 @@
       <h2 id="customize">Customize</h2>
       <p>
         Change any token below and the live preview updates immediately: the panel writes inline
-        CSS variables on <code>:root</code> (so they win over every skin) and generates the
+        CSS variables on <code>:root</code> (so they win over every theme) and generates the
         matching <code>:root { … }</code> block. Copy the CSS into your app, then press
         <strong>reset</strong> to return to the stylesheet values.
       </p>
       <div class="callout">
         <b>Light values</b>
-        <p>Color pickers edit a single hex value; the defaults prefilled here are the light-scheme bricks values. For dual light/dark overrides use <code>light-dark(light, dark)</code> in your own stylesheet, as shown in <a href="../customize/index.html">Customize a skin</a>.</p>
+        <p>Color pickers edit a single hex value; the defaults prefilled here are the light-scheme bricks values. For dual light/dark overrides use <code>light-dark(light, dark)</code> in your own stylesheet, as shown in <a href="../customize/index.html">Customize a theme</a>.</p>
       </div>
     </div>
 
@@ -420,55 +432,103 @@
     </div>
 
     <div class="prose">
-      <h2 id="skins-preview">Skins preview</h2>
+      <h2 id="themes-preview">Themes preview</h2>
       <p>
-        The same component sample under all four skins. Each card is a nested wrapper carrying
-        <code>data-bb-skin</code>; <code>site/assets/skins-preview.css</code> mirrors the
-        <code>:root[data-bb-skin="…"]</code> selectors from <code>themes/*.css</code> onto plain
-        <code>[data-bb-skin="…"]</code> wrappers so scoped cards work. In an app, set
-        <code>data-bb-skin</code> on <code>&lt;html&gt;</code> instead — that preview mirror is
+        The same component sample under all ten themes. Each card is a nested wrapper carrying
+        <code>data-bb-theme</code>; <code>site/assets/themes-preview.css</code> mirrors the
+        <code>:root[data-bb-theme="…"]</code> selectors from <code>themes/*.css</code> onto plain
+        <code>[data-bb-theme="…"]</code> wrappers so scoped cards work. In an app, set
+        <code>data-bb-theme</code> on <code>&lt;html&gt;</code> instead — that preview mirror is
         not part of bricks-css.
       </p>
     </div>
 
-    <div class="skins-row">
-      <div class="skin-card">
-        <div class="skin-head"><b>bricks</b><code>data-bb-skin="bricks"</code></div>
-        <div class="skin-demo bb-base" data-bb-skin="bricks">
+    <div class="themes-row">
+      <div class="theme-card">
+        <div class="theme-head"><b>bricks</b><code>data-bb-theme="bricks"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="bricks">
           <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
           <span class="bb-badge bb-badge--success">Ready</span>
           <input class="bb-input" type="text" value="bricks input" aria-label="bricks input sample">
         </div>
       </div>
-      <div class="skin-card">
-        <div class="skin-head"><b>shadcn</b><code>data-bb-skin="shadcn"</code></div>
-        <div class="skin-demo bb-base" data-bb-skin="shadcn">
+      <div class="theme-card">
+        <div class="theme-head"><b>shadcn</b><code>data-bb-theme="shadcn"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="shadcn">
           <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
           <span class="bb-badge bb-badge--success">Ready</span>
           <input class="bb-input" type="text" value="shadcn input" aria-label="shadcn input sample">
         </div>
       </div>
-      <div class="skin-card">
-        <div class="skin-head"><b>material</b><code>data-bb-skin="material"</code></div>
-        <div class="skin-demo bb-base" data-bb-skin="material">
+      <div class="theme-card">
+        <div class="theme-head"><b>material</b><code>data-bb-theme="material"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="material">
           <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
           <span class="bb-badge bb-badge--success">Ready</span>
           <input class="bb-input" type="text" value="material input" aria-label="material input sample">
         </div>
       </div>
-      <div class="skin-card">
-        <div class="skin-head"><b>bootstrap</b><code>data-bb-skin="bootstrap"</code></div>
-        <div class="skin-demo bb-base" data-bb-skin="bootstrap">
+      <div class="theme-card">
+        <div class="theme-head"><b>bootstrap</b><code>data-bb-theme="bootstrap"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="bootstrap">
           <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
           <span class="bb-badge bb-badge--success">Ready</span>
           <input class="bb-input" type="text" value="bootstrap input" aria-label="bootstrap input sample">
         </div>
       </div>
+      <div class="theme-card">
+        <div class="theme-head"><b>between</b><code>data-bb-theme="between"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="between">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="between input" aria-label="between input sample">
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-head"><b>botanical</b><code>data-bb-theme="botanical"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="botanical">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="botanical input" aria-label="botanical input sample">
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-head"><b>brutalist</b><code>data-bb-theme="brutalist"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="brutalist">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="brutalist input" aria-label="brutalist input sample">
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-head"><b>terminal</b><code>data-bb-theme="terminal"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="terminal">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="terminal input" aria-label="terminal input sample">
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-head"><b>pastel</b><code>data-bb-theme="pastel"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="pastel">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="pastel input" aria-label="pastel input sample">
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-head"><b>newspaper</b><code>data-bb-theme="newspaper"</code></div>
+        <div class="theme-demo bb-base" data-bb-theme="newspaper">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="newspaper input" aria-label="newspaper input sample">
+        </div>
+      </div>
     </div>
 
     <div class="prose">
-      <p>See <a href="../themes/index.html">Themes &amp; skins</a> for the full per-skin token tables and switcher controls, or <a href="../customize/index.html">Customize a skin</a> to ship your own palette.</p>
-      <div class="pager"><a class="next" href="../themes/index.html"><span class="dir">next</span> Themes &amp; skins</a></div>
+      <p>See <a href="../themes/index.html">Themes</a> for the full per-theme token tables and switcher controls, or <a href="../customize/index.html">Customize a theme</a> to ship your own palette.</p>
+      <div class="pager"><a class="next" href="../themes/index.html"><span class="dir">next</span> Themes</a></div>
     </div>
   </main>
 
@@ -481,7 +541,7 @@
       <a href="#accent">Accent &amp; brand</a>
       <a href="#status">Status</a>
       <a href="#customize">Customize</a>
-      <a href="#skins-preview">Skins preview</a>
+      <a href="#themes-preview">Themes preview</a>
     </nav>
   </aside>
 </div>

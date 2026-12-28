@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Typography · bricks-css</title>
-<meta name="description" content="bricks-css typography tokens: --bb-font-sans and --bb-font-mono stacks, the --bb-text-* scale, and --bb-leading, with live samples and per-skin defaults.">
+<meta name="description" content="bricks-css typography tokens: --bb-font-sans, --bb-font-mono, and --bb-font-display stacks, the --bb-text-* scale, and --bb-leading, with live samples and per-theme defaults.">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
 <link rel="stylesheet" href="../../bricks-css/base/base.css">
@@ -12,6 +12,12 @@
 <link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
 <link rel="stylesheet" href="../../bricks-css/themes/material.css">
 <link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/between.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/botanical.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/brutalist.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/terminal.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/pastel.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/newspaper.css">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -26,18 +32,24 @@
       <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
     </nav>
     <div class="tools">
-      <label class="skin-picker"><span>skin</span>
-        <select data-skin-select aria-label="Skin">
+      <label class="theme-picker"><span>theme</span>
+        <select data-theme-select aria-label="Theme">
           <option value="bricks">bricks</option>
           <option value="shadcn">shadcn</option>
           <option value="material">material</option>
           <option value="bootstrap">bootstrap</option>
+          <option value="between">between</option>
+          <option value="botanical">botanical</option>
+          <option value="brutalist">brutalist</option>
+          <option value="terminal">terminal</option>
+          <option value="pastel">pastel</option>
+          <option value="newspaper">newspaper</option>
         </select>
       </label>
       <div class="theme-toggle" role="group" aria-label="Color scheme">
-        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       </div>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -54,7 +66,7 @@
       <div class="nav-group">
         <div class="group">foundations</div>
         <a href="../color/index.html">Color</a>
-        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../themes/index.html">Themes &amp; themes</a>
         <a class="active" aria-current="page" href="index.html">Typography</a>
         <a href="../spacing/index.html">Spacing &amp; effects</a>
         <a href="../base/index.html">Base reset</a>
@@ -66,7 +78,7 @@
       </div>
       <div class="nav-group">
         <div class="group">guides</div>
-        <a href="../customize/index.html">Customize a skin</a>
+        <a href="../customize/index.html">Customize a theme</a>
       </div>
       <div class="nav-group">
         <div class="group">sites</div>
@@ -87,8 +99,8 @@
         and the <code>--bb-text-*</code> steps instead of hardcoding sizes.
       </p>
       <p>
-        The samples below use the tokens directly, so switching skins in the top bar changes
-        them where a skin overrides a value (for example <code>material</code> asks for Roboto
+        The samples below use the tokens directly, so switching themes in the top bar changes
+        them where a theme overrides a value (for example <code>material</code> asks for Roboto
         and <code>shadcn</code> uses <code>1.125rem</code> for <code>--bb-text-lg</code>).
       </p>
 
@@ -98,6 +110,7 @@
           <tr><th>Token</th><th>Default value (tokens.css / bricks)</th><th>Used by</th></tr>
           <tr><td><code>--bb-font-sans</code></td><td><code>system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif</code></td><td>Body text, buttons, inputs, badges, labels</td></tr>
           <tr><td><code>--bb-font-mono</code></td><td><code>ui-monospace, SFMono-Regular, Menlo, Consolas, monospace</code></td><td>Keyboard keys (<code>.bb-kbd</code>), code, tabular data</td></tr>
+          <tr><td><code>--bb-font-display</code></td><td><code>system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif</code></td><td>Heading elements inside <code>.bb-base</code> (h1–h6); themes may set a serif display face</td></tr>
         </table>
       </div>
     </div>
@@ -109,21 +122,31 @@
       </div>
       <div class="type-row">
         <code>--bb-font-mono</code>
-        <span class="type-text" style="font-family: var(--bb-font-mono); font-size: 1rem;">const tokens = 49; /* monospace 0O 1lI */</span>
+        <span class="type-text" style="font-family: var(--bb-font-mono); font-size: 1rem;">const tokens = 51; /* monospace 0O 1lI */</span>
+      </div>
+      <div class="type-row">
+        <code>--bb-font-display</code>
+        <span class="type-text" style="font-family: var(--bb-font-display); font-size: 1.5rem;">Headings follow the display stack</span>
       </div>
     </div>
 
     <div class="prose">
       <p>
-        No web fonts are loaded: every stack starts with system fonts. Per-skin stacks:
+        The default stacks use system fonts; the six richer themes embed woff2 subsets inline as data URIs (SIL Open Font License). Per-theme stacks:
       </p>
       <div class="table-wrap">
         <table>
-          <tr><th>Skin</th><th><code>--bb-font-sans</code></th></tr>
+          <tr><th>Theme</th><th><code>--bb-font-sans</code></th></tr>
           <tr><td><code>bricks</code> (default)</td><td><code>system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif</code></td></tr>
           <tr><td><code>shadcn</code></td><td><code>ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif</code></td></tr>
           <tr><td><code>material</code></td><td><code>Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif</code></td></tr>
           <tr><td><code>bootstrap</code></td><td><code>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif</code></td></tr>
+          <tr><td><code>between</code></td><td><code>"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif</code> (display: <code>Fraunces</code>; mono: <code>IBM Plex Mono</code>)</td></tr>
+          <tr><td><code>botanical</code></td><td><code>"Karla", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif</code> (display: <code>Cormorant Garamond</code>)</td></tr>
+          <tr><td><code>brutalist</code></td><td><code>"Space Grotesk", Arial, Helvetica, sans-serif</code> (display: <code>Archivo Black</code>; mono: <code>Space Mono</code>)</td></tr>
+          <tr><td><code>terminal</code></td><td><code>"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace</code></td></tr>
+          <tr><td><code>pastel</code></td><td><code>"Nunito", ui-rounded, "Avenir Next Rounded", "Quicksand", system-ui, sans-serif</code></td></tr>
+          <tr><td><code>newspaper</code></td><td><code>"Lora", Georgia, "Times New Roman", Times, serif</code> (display: <code>Playfair Display</code>; mono: <code>IBM Plex Mono</code>)</td></tr>
         </table>
       </div>
 
@@ -171,7 +194,7 @@
     <div class="prose">
       <div class="callout">
         <b>Overriding type</b>
-        <p>Set the tokens on <code>:root</code> (or inside a skin file) to retheme type without touching component CSS. For example <code>:root { --bb-text-2xl: 2.5rem; }</code>. See <a href="../customize/index.html">Customize a skin</a>.</p>
+        <p>Set the tokens on <code>:root</code> (or inside a theme file) to retheme type without touching component CSS. For example <code>:root { --bb-text-2xl: 2.5rem; }</code>. See <a href="../customize/index.html">Customize a theme</a>.</p>
       </div>
       <div class="pager"><a class="next" href="../spacing/index.html"><span class="dir">next</span> Spacing &amp; effects</a></div>
     </div>

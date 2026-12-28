@@ -1,9 +1,10 @@
-/* Material 3 baseline skin: purple primary #6750a4 (dark #d0bcff),
+/* Material 3 baseline theme: purple primary #6750a4 (dark #d0bcff),
    surface #fef7ff, dark background #141218.
-   Select with <html data-bb-skin="material" data-bb-theme="light|dark">. */
-:root[data-bb-skin="material"] {
+   Select with <html data-bb-theme="material" data-bb-mode="light|dark">. */
+:root[data-bb-theme="material"] {
   --bb-font-sans: Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-display: Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 
   --bb-text-sm: 0.875rem;
   --bb-text-md: 1rem;
@@ -36,6 +37,7 @@
   --bb-color-popover: light-dark(#fef7ff, #2b2930);
   --bb-color-input: light-dark(#79747e, #938f99);
   --bb-color-overlay: light-dark(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.5));
+  --bb-color-bg-dot: light-dark(transparent, transparent);
 
   --bb-color-primary: light-dark(#6750a4, #d0bcff);
   --bb-color-primary-hover: light-dark(#4f378b, #eaddff);

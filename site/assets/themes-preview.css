@@ -1,0 +1,868 @@
+/* Preview-only theme mirror for scoped docs demos (site/assets/themes-preview.css).
+
+   bricks-css defines every theme under `:root[data-bb-theme="<name>"]` so a theme
+   applies to the whole document. The docs site also renders small scoped
+   preview cards that need a theme on a nested wrapper, so this file mirrors
+   each theme file onto a plain `[data-bb-theme="<name>"]` selector. Tokens are
+   inherited by the wrapper subtree, letting a card carry its own theme while
+   the page root keeps another.
+
+   This file is NOT part of bricks-css and must not be copied into apps. It is
+   generated from themes/*.css; tests/site.test.ts asserts it stays in sync
+   with those files. */
+
+/* bricks theme: the default theme from tokens/tokens.css, selected explicitly
+   with <html data-bb-theme="bricks">. */
+[data-bb-theme="bricks"] {
+  --bb-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-display: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.5;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0.25rem;
+  --bb-radius-md: 0.5rem;
+  --bb-radius-lg: 0.75rem;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#f8f5f2, #14181c);
+  --bb-color-surface: light-dark(#ffffff, #1c2228);
+  --bb-color-surface-muted: light-dark(#f1ece7, #252c33);
+  --bb-color-fg: light-dark(#1f2328, #e6edf3);
+  --bb-color-fg-muted: light-dark(#57606a, #9aa7b2);
+  --bb-color-border: light-dark(#d0d7de, #3a444e);
+  --bb-color-border-strong: light-dark(#8c959f, #5a6672);
+  --bb-color-focus: light-dark(#2f81f7, #6cb6ff);
+  --bb-color-accent: light-dark(#ece5de, #2c353d);
+  --bb-color-popover: light-dark(#ffffff, #1c2228);
+  --bb-color-input: light-dark(#d0d7de, #3a444e);
+  --bb-color-overlay: rgb(0 0 0 / 0.45);
+  --bb-color-bg-dot: light-dark(transparent, transparent);
+
+  --bb-color-primary: light-dark(#b4532a, #e8855f);
+  --bb-color-primary-hover: light-dark(#9a4421, #f2a478);
+  --bb-color-on-accent: #ffffff;
+
+  --bb-color-danger: light-dark(#b42318, #ff7b72);
+  --bb-color-danger-bg: light-dark(#fef3f2, #3a1d1a);
+  --bb-color-danger-fg: light-dark(#7a271a, #ffb4ab);
+
+  --bb-color-success: light-dark(#1a7f37, #56d364);
+  --bb-color-success-bg: light-dark(#effaf2, #17301f);
+  --bb-color-success-fg: light-dark(#0f5323, #7ee787);
+
+  --bb-color-warning: light-dark(#9a6700, #e3b341);
+  --bb-color-warning-bg: light-dark(#fff8e1, #33290f);
+  --bb-color-warning-fg: light-dark(#6b4a00, #f2cc60);
+
+  --bb-color-info: light-dark(#0969da, #79c0ff);
+  --bb-color-info-bg: light-dark(#eef6ff, #0f2740);
+  --bb-color-info-fg: light-dark(#0a4a99, #a5d6ff);
+
+  --bb-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --bb-shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+  --bb-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.18);
+  --bb-transition: 120ms ease;
+}
+
+/* shadcn/ui theme: neutral zinc palette converted from shadcn's default HSL
+   CSS variables to hex, --radius 0.5rem, destructive red.
+   Select with <html data-bb-theme="shadcn" data-bb-mode="light|dark">. */
+[data-bb-theme="shadcn"] {
+  --bb-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --bb-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.125rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.5;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0.25rem;
+  --bb-radius-md: 0.5rem;
+  --bb-radius-lg: 0.75rem;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#ffffff, #09090b);
+  --bb-color-surface: light-dark(#ffffff, #09090b);
+  --bb-color-surface-muted: light-dark(#f4f4f5, #27272a);
+  --bb-color-fg: light-dark(#09090b, #fafafa);
+  --bb-color-fg-muted: light-dark(#71717a, #a1a1aa);
+  --bb-color-border: light-dark(#e4e4e7, #27272a);
+  --bb-color-border-strong: light-dark(#d4d4d8, #52525b);
+  --bb-color-focus: light-dark(#a1a1aa, #d4d4d8);
+  --bb-color-accent: light-dark(#f4f4f5, #27272a);
+  --bb-color-popover: light-dark(#ffffff, #09090b);
+  --bb-color-input: light-dark(#e4e4e7, #27272a);
+  --bb-color-overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.6));
+  --bb-color-bg-dot: light-dark(transparent, transparent);
+
+  --bb-color-primary: light-dark(#18181b, #fafafa);
+  --bb-color-primary-hover: light-dark(#27272a, #e4e4e7);
+  --bb-color-on-accent: light-dark(#fafafa, #18181b);
+
+  --bb-color-danger: light-dark(#ef4444, #7f1d1d);
+  --bb-color-danger-bg: light-dark(#fef2f2, #450a0a);
+  --bb-color-danger-fg: light-dark(#991b1b, #fca5a5);
+
+  --bb-color-success: light-dark(#16a34a, #4ade80);
+  --bb-color-success-bg: light-dark(#f0fdf4, #052e16);
+  --bb-color-success-fg: light-dark(#166534, #86efac);
+
+  --bb-color-warning: light-dark(#d97706, #fbbf24);
+  --bb-color-warning-bg: light-dark(#fffbeb, #451a03);
+  --bb-color-warning-fg: light-dark(#92400e, #fcd34d);
+
+  --bb-color-info: light-dark(#2563eb, #60a5fa);
+  --bb-color-info-bg: light-dark(#eff6ff, #172554);
+  --bb-color-info-fg: light-dark(#1e40af, #93c5fd);
+
+  --bb-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --bb-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --bb-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --bb-transition: 150ms ease;
+}
+
+/* Material 3 baseline theme: purple primary #6750a4 (dark #d0bcff),
+   surface #fef7ff, dark background #141218.
+   Select with <html data-bb-theme="material" data-bb-mode="light|dark">. */
+[data-bb-theme="material"] {
+  --bb-font-sans: Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-display: Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.375rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.5;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0.5rem;
+  --bb-radius-md: 0.75rem;
+  --bb-radius-lg: 1rem;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#fef7ff, #141218);
+  --bb-color-surface: light-dark(#fef7ff, #1d1b20);
+  --bb-color-surface-muted: light-dark(#e7e0ec, #2b2930);
+  --bb-color-fg: light-dark(#1d1b20, #e6e0e9);
+  --bb-color-fg-muted: light-dark(#49454f, #cac4d0);
+  --bb-color-border: light-dark(#cac4d0, #49454f);
+  --bb-color-border-strong: light-dark(#79747e, #938f99);
+  --bb-color-focus: light-dark(#6750a4, #d0bcff);
+  --bb-color-accent: light-dark(#e8def8, #4a4458);
+  --bb-color-popover: light-dark(#fef7ff, #2b2930);
+  --bb-color-input: light-dark(#79747e, #938f99);
+  --bb-color-overlay: light-dark(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.5));
+  --bb-color-bg-dot: light-dark(transparent, transparent);
+
+  --bb-color-primary: light-dark(#6750a4, #d0bcff);
+  --bb-color-primary-hover: light-dark(#4f378b, #eaddff);
+  --bb-color-on-accent: light-dark(#ffffff, #381e72);
+
+  --bb-color-danger: light-dark(#b3261e, #f2b8b5);
+  --bb-color-danger-bg: light-dark(#f9dedc, #8c1d18);
+  --bb-color-danger-fg: light-dark(#410e0b, #f9dedc);
+
+  --bb-color-success: light-dark(#386a20, #a6d388);
+  --bb-color-success-bg: light-dark(#b7f397, #1f3a10);
+  --bb-color-success-fg: light-dark(#042100, #c6f0b4);
+
+  --bb-color-warning: light-dark(#7d5700, #f0bd5c);
+  --bb-color-warning-bg: light-dark(#ffdea6, #4a3600);
+  --bb-color-warning-fg: light-dark(#271900, #ffe0a3);
+
+  --bb-color-info: light-dark(#0061a4, #9ecaff);
+  --bb-color-info-bg: light-dark(#cde5ff, #00497d);
+  --bb-color-info-fg: light-dark(#001d35, #d1e4ff);
+
+  --bb-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.15), 0 1px 3px 1px rgb(0 0 0 / 0.06);
+  --bb-shadow-md: 0 1px 2px rgb(0 0 0 / 0.15), 0 2px 6px 2px rgb(0 0 0 / 0.08);
+  --bb-shadow-lg: 0 4px 8px 3px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.15);
+  --bb-transition: 150ms ease;
+}
+
+/* Bootstrap 5 theme: primary #0d6efd, background #ffffff, foreground #212529,
+   border #dee2e6, radius 0.375rem, dark background #212529.
+   Select with <html data-bb-theme="bootstrap" data-bb-mode="light|dark">. */
+[data-bb-theme="bootstrap"] {
+  --bb-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  --bb-font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --bb-font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.5;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0.25rem;
+  --bb-radius-md: 0.375rem;
+  --bb-radius-lg: 0.5rem;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#ffffff, #212529);
+  --bb-color-surface: light-dark(#ffffff, #2b3035);
+  --bb-color-surface-muted: light-dark(#f8f9fa, #343a40);
+  --bb-color-fg: light-dark(#212529, #dee2e6);
+  --bb-color-fg-muted: light-dark(#6c757d, #adb5bd);
+  --bb-color-border: light-dark(#dee2e6, #495057);
+  --bb-color-border-strong: light-dark(#ced4da, #6c757d);
+  --bb-color-focus: light-dark(#0d6efd, #6ea8fe);
+  --bb-color-accent: light-dark(#e9ecef, #343a40);
+  --bb-color-popover: light-dark(#ffffff, #2b3035);
+  --bb-color-input: light-dark(#ced4da, #495057);
+  --bb-color-overlay: light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.7));
+  --bb-color-bg-dot: light-dark(transparent, transparent);
+
+  --bb-color-primary: light-dark(#0d6efd, #6ea8fe);
+  --bb-color-primary-hover: light-dark(#0b5ed7, #9ecbff);
+  --bb-color-on-accent: light-dark(#ffffff, #0b1020);
+
+  --bb-color-danger: light-dark(#dc3545, #ff6b6b);
+  --bb-color-danger-bg: light-dark(#f8d7da, #4a1216);
+  --bb-color-danger-fg: light-dark(#58151c, #ffb3b8);
+
+  --bb-color-success: light-dark(#198754, #3ddc84);
+  --bb-color-success-bg: light-dark(#d1e7dd, #0b3320);
+  --bb-color-success-fg: light-dark(#0a3622, #8fe3b4);
+
+  --bb-color-warning: light-dark(#ffc107, #ffc107);
+  --bb-color-warning-bg: light-dark(#fff3cd, #332701);
+  --bb-color-warning-fg: light-dark(#664d03, #ffda6a);
+
+  --bb-color-info: light-dark(#0dcaf0, #0dcaf0);
+  --bb-color-info-bg: light-dark(#cff4fc, #032830);
+  --bb-color-info-fg: light-dark(#055160, #6edff6);
+
+  --bb-shadow-sm: 0 0.125rem 0.25rem rgb(0 0 0 / 0.075);
+  --bb-shadow-md: 0 0.5rem 1rem rgb(0 0 0 / 0.15);
+  --bb-shadow-lg: 0 1rem 3rem rgb(0 0 0 / 0.175);
+  --bb-transition: 150ms ease-in-out;
+}
+
+/* between: warm editorial theme mapped from the /tmp/parents family-plan site.
+   Paper cream surfaces, pine primary, coral focus, gold accents, Fraunces
+   display type over Manrope body copy, soft radii and pine-tinted shadows.
+   Select with <html data-bb-theme="between" data-bb-mode="light|dark">. */
+
+/* Embedded woff2 subsets (SIL Open Font License), inlined as data URIs so themes are single files. */
+[data-bb-theme="between"] {
+  --bb-font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bb-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --bb-font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.65;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 10px;
+  --bb-radius-md: 18px;
+  --bb-radius-lg: 26px;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#f3efe6, #102224);
+  --bb-color-surface: light-dark(#fdfbf7, #162e30);
+  --bb-color-surface-muted: light-dark(#e9e3d6, #1d383a);
+  --bb-color-fg: light-dark(#152a2c, #eef0e8);
+  --bb-color-fg-muted: light-dark(#55625e, #b3c6c1);
+  --bb-color-border: light-dark(#d9d3c5, #2b4749);
+  --bb-color-border-strong: light-dark(#b6b0a2, #456567);
+  --bb-color-focus: light-dark(#d3593a, #e8855f);
+  --bb-color-accent: light-dark(#f5e7c9, #24403c);
+  --bb-color-popover: light-dark(#fdfbf7, #162e30);
+  --bb-color-input: light-dark(#cfc9bb, #3a5658);
+  --bb-color-overlay: rgb(21 42 44 / 0.45);
+  --bb-color-bg-dot: light-dark(rgb(21 42 44 / 0.12), rgb(238 240 232 / 0.1));
+
+  --bb-color-primary: light-dark(#144b48, #7cc3b8);
+  --bb-color-primary-hover: light-dark(#0d3634, #9dd6cc);
+  --bb-color-on-accent: light-dark(#fdfbf7, #0d2422);
+
+  --bb-color-danger: light-dark(#b44332, #e88a76);
+  --bb-color-danger-bg: light-dark(#fbede7, #3b211c);
+  --bb-color-danger-fg: light-dark(#8a2f21, #f3b3a3);
+
+  --bb-color-success: light-dark(#2f7d5b, #6cc59b);
+  --bb-color-success-bg: light-dark(#e7f0ea, #17332a);
+  --bb-color-success-fg: light-dark(#1f5a40, #9ad9bb);
+
+  --bb-color-warning: light-dark(#b06a1e, #e0b25c);
+  --bb-color-warning-bg: light-dark(#f5e7c9, #3a2e15);
+  --bb-color-warning-fg: light-dark(#7d4c13, #f0cf96);
+
+  --bb-color-info: light-dark(#2e6f7a, #7cc0cc);
+  --bb-color-info-bg: light-dark(#deecee, #16323a);
+  --bb-color-info-fg: light-dark(#1d4e57, #a6dbe3);
+
+  --bb-shadow-sm: 0 8px 24px -18px rgb(21 42 44 / 0.45);
+  --bb-shadow-md: 0 18px 46px -28px rgb(21 42 44 / 0.5);
+  --bb-shadow-lg: 0 28px 70px -40px rgb(21 42 44 / 0.45);
+  --bb-transition: 180ms ease;
+}
+
+[data-bb-theme="between"] :where(.bb-button, .bb-badge) {
+  border-radius: var(--bb-radius-full);
+}
+
+[data-bb-theme="between"] .bb-button {
+  font-weight: 700;
+}
+
+[data-bb-theme="between"] :where(.bb-page-intro__title, .bb-section-heading__title, .bb-panel__title) {
+  font-family: var(--bb-font-display);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+
+[data-bb-theme="between"] .bb-page-intro__title {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 0.98;
+}
+
+[data-bb-theme="between"] .bb-section-heading__eyebrow {
+  font-family: var(--bb-font-mono);
+  letter-spacing: 0.14em;
+  color: var(--bb-color-focus);
+}
+
+[data-bb-theme="between"] .bb-panel {
+  box-shadow: var(--bb-shadow-sm);
+}
+
+[data-bb-theme="between"] .bb-notice {
+  border-left: 3px solid var(--bb-color-primary);
+}
+
+/* botanical: sage and moss theme with clay accents, serif display headings,
+   pill buttons, and a soft green paper grid.
+   Select with <html data-bb-theme="botanical" data-bb-mode="light|dark">. */
+
+/* Embedded woff2 subsets (SIL Open Font License), inlined as data URIs so themes are single files. */
+[data-bb-theme="botanical"] {
+  --bb-font-sans: "Karla", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.6;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 8px;
+  --bb-radius-md: 12px;
+  --bb-radius-lg: 18px;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#eef2e4, #0f1a12);
+  --bb-color-surface: light-dark(#fbfdf7, #16251a);
+  --bb-color-surface-muted: light-dark(#e2e9d6, #1e3223);
+  --bb-color-fg: light-dark(#1c2a1e, #e6efe3);
+  --bb-color-fg-muted: light-dark(#5b6b58, #b7c9b4);
+  --bb-color-border: light-dark(#ccd8c2, #2c4632);
+  --bb-color-border-strong: light-dark(#a3b69a, #44664c);
+  --bb-color-focus: light-dark(#b0673a, #e0a273);
+  --bb-color-accent: light-dark(#e7d9b8, #2d3a24);
+  --bb-color-popover: light-dark(#fbfdf7, #16251a);
+  --bb-color-input: light-dark(#b9c9ae, #3a5742);
+  --bb-color-overlay: rgb(15 26 18 / 0.45);
+  --bb-color-bg-dot: light-dark(rgb(63 107 70 / 0.14), rgb(143 199 154 / 0.1));
+
+  --bb-color-primary: light-dark(#3f6b46, #8fc79a);
+  --bb-color-primary-hover: light-dark(#325738, #a9d8b2);
+  --bb-color-on-accent: light-dark(#fbfdf7, #0d1f16);
+
+  --bb-color-danger: light-dark(#993a26, #f0a48d);
+  --bb-color-danger-bg: light-dark(#f2d8cc, #4b2418);
+  --bb-color-danger-fg: light-dark(#6f2817, #ffc7b8);
+
+  --bb-color-success: light-dark(#2f6b3e, #8fdaa3);
+  --bb-color-success-bg: light-dark(#d4e9d2, #1b4228);
+  --bb-color-success-fg: light-dark(#20482b, #c2f0cd);
+
+  --bb-color-warning: light-dark(#9a6a1e, #dfb25c);
+  --bb-color-warning-bg: light-dark(#f3e7c8, #3a2d13);
+  --bb-color-warning-fg: light-dark(#6e4a12, #eed09a);
+
+  --bb-color-info: light-dark(#2a6570, #93d2dd);
+  --bb-color-info-bg: light-dark(#cfe5e6, #1a4651);
+  --bb-color-info-fg: light-dark(#1b454e, #c4edf3);
+
+  --bb-shadow-sm: 0 6px 18px -14px rgb(31 58 36 / 0.4);
+  --bb-shadow-md: 0 16px 36px -22px rgb(31 58 36 / 0.45);
+  --bb-shadow-lg: 0 26px 58px -32px rgb(31 58 36 / 0.5);
+  --bb-transition: 160ms ease;
+}
+
+[data-bb-theme="botanical"] .bb-button {
+  border-radius: var(--bb-radius-full);
+  font-weight: 700;
+}
+
+[data-bb-theme="botanical"] :where(.bb-page-intro__title, .bb-section-heading__title, .bb-panel__title) {
+  font-family: var(--bb-font-display);
+  letter-spacing: -0.015em;
+}
+
+[data-bb-theme="botanical"] .bb-section-heading__eyebrow {
+  font-family: var(--bb-font-display);
+  font-size: 0.9rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--bb-color-focus);
+}
+
+[data-bb-theme="botanical"] .bb-badge {
+  border-color: transparent;
+}
+
+[data-bb-theme="botanical"] .bb-panel {
+  border-radius: var(--bb-radius-lg);
+}
+
+/* brutalist: stark black-and-white theme with electric yellow highlights,
+   hard borders, square corners, and offset block shadows.
+   Select with <html data-bb-theme="brutalist" data-bb-mode="light|dark">. */
+
+/* Embedded woff2 subsets (SIL Open Font License), inlined as data URIs so themes are single files. */
+[data-bb-theme="brutalist"] {
+  --bb-font-sans: "Space Grotesk", Arial, Helvetica, sans-serif;
+  --bb-font-mono: "Space Mono", "Courier New", ui-monospace, monospace;
+  --bb-font-display: "Archivo Black", "Helvetica Neue", Arial, sans-serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.45;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0px;
+  --bb-radius-md: 0px;
+  --bb-radius-lg: 0px;
+  --bb-radius-full: 0px;
+
+  --bb-color-bg: light-dark(#ffffff, #0c0c0c);
+  --bb-color-surface: light-dark(#ffffff, #141414);
+  --bb-color-surface-muted: light-dark(#f2f2ef, #1f1f1f);
+  --bb-color-fg: light-dark(#111111, #f5f5f0);
+  --bb-color-fg-muted: light-dark(#4a4a46, #b5b5ad);
+  --bb-color-border: light-dark(#111111, #f5f5f0);
+  --bb-color-border-strong: light-dark(#111111, #f5f5f0);
+  --bb-color-focus: light-dark(#1a5cff, #6ea0ff);
+  --bb-color-accent: light-dark(#ffe600, #3a3600);
+  --bb-color-popover: light-dark(#ffffff, #141414);
+  --bb-color-input: light-dark(#111111, #f5f5f0);
+  --bb-color-overlay: rgb(0 0 0 / 0.6);
+  --bb-color-bg-dot: light-dark(transparent, transparent);
+
+  --bb-color-primary: light-dark(#111111, #ffe600);
+  --bb-color-primary-hover: light-dark(#2b2b2b, #fff06b);
+  --bb-color-on-accent: light-dark(#ffe600, #111111);
+
+  --bb-color-danger: light-dark(#d92600, #ff7a5c);
+  --bb-color-danger-bg: light-dark(#ffe1d6, #3d150c);
+  --bb-color-danger-fg: light-dark(#8a1800, #ffb9a8);
+
+  --bb-color-success: light-dark(#007a3d, #4de08a);
+  --bb-color-success-bg: light-dark(#d9ffe8, #0c2e1a);
+  --bb-color-success-fg: light-dark(#005227, #a3f0c2);
+
+  --bb-color-warning: light-dark(#7a5200, #ffd84a);
+  --bb-color-warning-bg: light-dark(#fff1b8, #332a05);
+  --bb-color-warning-fg: light-dark(#4f3500, #ffe89a);
+
+  --bb-color-info: light-dark(#0057ff, #7aa2ff);
+  --bb-color-info-bg: light-dark(#dbe6ff, #0f1e44);
+  --bb-color-info-fg: light-dark(#0033a0, #b8ccff);
+
+  --bb-shadow-sm: 3px 3px 0 #000000;
+  --bb-shadow-md: 6px 6px 0 #000000;
+  --bb-shadow-lg: 10px 10px 0 #000000;
+  --bb-transition: 90ms linear;
+}
+
+[data-bb-theme="brutalist"] .bb-button {
+  border-width: 2px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-bb-theme="brutalist"] .bb-button--primary {
+  box-shadow: var(--bb-shadow-sm);
+}
+
+[data-bb-theme="brutalist"] .bb-badge {
+  border-width: 2px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-bb-theme="brutalist"] :where(.bb-page-intro__title, .bb-section-heading__title) {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+[data-bb-theme="brutalist"] .bb-panel {
+  border-width: 2px;
+  box-shadow: var(--bb-shadow-md);
+}
+
+/* terminal: monospace theme with phosphor green on near-black, square corners,
+   dashed rules, and a prompt marker on page titles.
+   Select with <html data-bb-theme="terminal" data-bb-mode="light|dark">. */
+
+/* Embedded woff2 subsets (SIL Open Font License), inlined as data URIs so themes are single files. */
+[data-bb-theme="terminal"] {
+  --bb-font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-display: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.55;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0px;
+  --bb-radius-md: 2px;
+  --bb-radius-lg: 4px;
+  --bb-radius-full: 2px;
+
+  --bb-color-bg: light-dark(#f2f0e4, #060e0a);
+  --bb-color-surface: light-dark(#fbfaf2, #0b1a11);
+  --bb-color-surface-muted: light-dark(#e4e1d0, #10261a);
+  --bb-color-fg: light-dark(#10231a, #c9f5d6);
+  --bb-color-fg-muted: light-dark(#4c5f55, #9cc8a8);
+  --bb-color-border: light-dark(#b9c4b3, #1c3a28);
+  --bb-color-border-strong: light-dark(#86987f, #2e5941);
+  --bb-color-focus: light-dark(#177a41, #4ade80);
+  --bb-color-accent: light-dark(#dcebd9, #12291b);
+  --bb-color-popover: light-dark(#fbfaf2, #0b1a11);
+  --bb-color-input: light-dark(#93a88c, #2e5941);
+  --bb-color-overlay: rgb(0 0 0 / 0.55);
+  --bb-color-bg-dot: light-dark(rgb(31 157 85 / 0.18), rgb(74 222 128 / 0.14));
+
+  --bb-color-primary: light-dark(#177a41, #4ade80);
+  --bb-color-primary-hover: light-dark(#136838, #86efac);
+  --bb-color-on-accent: light-dark(#fbfaf2, #04140c);
+
+  --bb-color-danger: light-dark(#c93b2c, #ff6b6b);
+  --bb-color-danger-bg: light-dark(#fbe4e0, #3a1310);
+  --bb-color-danger-fg: light-dark(#8a2118, #ffb3ac);
+
+  --bb-color-success: light-dark(#1f9d55, #4ade80);
+  --bb-color-success-bg: light-dark(#e0f1e6, #0c2b1a);
+  --bb-color-success-fg: light-dark(#146437, #9bf0bb);
+
+  --bb-color-warning: light-dark(#9a7a12, #f5d565);
+  --bb-color-warning-bg: light-dark(#f5efc9, #332b0b);
+  --bb-color-warning-fg: light-dark(#6a540a, #f7e6a3);
+
+  --bb-color-info: light-dark(#1f7f9d, #6fd0ef);
+  --bb-color-info-bg: light-dark(#dceff5, #0b2630);
+  --bb-color-info-fg: light-dark(#14566a, #a9e6f7);
+
+  --bb-shadow-sm: 0 0 12px -6px rgb(31 157 85 / 0.4);
+  --bb-shadow-md: 0 0 22px -10px rgb(31 157 85 / 0.45);
+  --bb-shadow-lg: 0 0 36px -14px rgb(31 157 85 / 0.5);
+  --bb-transition: 80ms linear;
+}
+
+[data-bb-theme="terminal"] .bb-button {
+  border-radius: var(--bb-radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-bb-theme="terminal"] .bb-badge {
+  border-radius: var(--bb-radius-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-bb-theme="terminal"] .bb-panel__header {
+  border-bottom-style: dashed;
+}
+
+[data-bb-theme="terminal"] .bb-page-intro__title::before {
+  content: "$ ";
+  color: var(--bb-color-primary);
+}
+
+[data-bb-theme="terminal"] .bb-section-heading__eyebrow {
+  letter-spacing: 0.18em;
+}
+
+[data-bb-theme="terminal"] .bb-table__caption {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* pastel: soft lavender and candy theme with rounded type, pill controls,
+   blush and mint accents, and dreamy violet shadows.
+   Select with <html data-bb-theme="pastel" data-bb-mode="light|dark">. */
+
+/* Embedded woff2 subsets (SIL Open Font License), inlined as data URIs so themes are single files. */
+[data-bb-theme="pastel"] {
+  --bb-font-sans: "Nunito", ui-rounded, "Avenir Next Rounded", "Quicksand", system-ui, sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bb-font-display: "Nunito", ui-rounded, "Avenir Next Rounded", "Quicksand", system-ui, sans-serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.55;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 12px;
+  --bb-radius-md: 9999px;
+  --bb-radius-lg: 24px;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#fdf7ff, #17111f);
+  --bb-color-surface: light-dark(#ffffff, #221a2e);
+  --bb-color-surface-muted: light-dark(#f3e9fb, #2c2139);
+  --bb-color-fg: light-dark(#3a2b4a, #f2e8fa);
+  --bb-color-fg-muted: light-dark(#675877, #b5a4c4);
+  --bb-color-border: light-dark(#d9c5ec, #3c2f4d);
+  --bb-color-border-strong: light-dark(#bfa5d8, #5a476e);
+  --bb-color-focus: light-dark(#d61f83, #f472b6);
+  --bb-color-accent: light-dark(#ffe0ef, #3d2440);
+  --bb-color-popover: light-dark(#ffffff, #221a2e);
+  --bb-color-input: light-dark(#dcc7ea, #4b3a5f);
+  --bb-color-overlay: rgb(58 43 74 / 0.35);
+  --bb-color-bg-dot: light-dark(rgb(236 72 153 / 0.18), rgb(196 181 253 / 0.14));
+
+  --bb-color-primary: light-dark(#6d3ff2, #c4b5fd);
+  --bb-color-primary-hover: light-dark(#5f34d8, #d8ccff);
+  --bb-color-on-accent: light-dark(#ffffff, #1e1233);
+
+  --bb-color-danger: light-dark(#d92d6b, #fb7185);
+  --bb-color-danger-bg: light-dark(#ffe3ec, #5a1734);
+  --bb-color-danger-fg: light-dark(#961643, #ffdbe2);
+
+  --bb-color-success: light-dark(#1f9d7a, #5eead4);
+  --bb-color-success-bg: light-dark(#dcfbf0, #114036);
+  --bb-color-success-fg: light-dark(#0f6a52, #bdf9ee);
+
+  --bb-color-warning: light-dark(#b26a00, #fbbf24);
+  --bb-color-warning-bg: light-dark(#fff1d6, #4f380c);
+  --bb-color-warning-fg: light-dark(#7a4700, #ffedc2);
+
+  --bb-color-info: light-dark(#4f6ef7, #93b4ff);
+  --bb-color-info-bg: light-dark(#e8ecff, #282f6c);
+  --bb-color-info-fg: light-dark(#2f43b8, #d8e2ff);
+
+  --bb-shadow-sm: 0 10px 26px -16px rgb(139 92 246 / 0.55);
+  --bb-shadow-md: 0 18px 40px -22px rgb(139 92 246 / 0.5);
+  --bb-shadow-lg: 0 28px 60px -30px rgb(236 72 153 / 0.45);
+  --bb-transition: 160ms ease;
+}
+
+[data-bb-theme="pastel"] .bb-button {
+  font-weight: 700;
+}
+
+[data-bb-theme="pastel"] .bb-badge {
+  border-color: transparent;
+  font-weight: 700;
+}
+
+[data-bb-theme="pastel"] :where(.bb-page-intro__title, .bb-section-heading__title, .bb-panel__title) {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+[data-bb-theme="pastel"] .bb-panel {
+  border-radius: var(--bb-radius-lg);
+}
+
+[data-bb-theme="pastel"] :where(.bb-tabs__trigger--active, .bb-tabs__trigger[aria-selected="true"]) {
+  border-radius: var(--bb-radius-full);
+}
+
+/* newspaper: broadsheet theme with newsprint paper, ink black text, a red
+   accent, serif type, square corners, and double rules on panels.
+   Select with <html data-bb-theme="newspaper" data-bb-mode="light|dark">. */
+
+/* Embedded woff2 subsets (SIL Open Font License), inlined as data URIs so themes are single files. */
+[data-bb-theme="newspaper"] {
+  --bb-font-sans: "Lora", Georgia, "Times New Roman", Times, serif;
+  --bb-font-mono: "IBM Plex Mono", "Courier New", ui-monospace, monospace;
+  --bb-font-display: "Playfair Display", "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.6;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0px;
+  --bb-radius-md: 2px;
+  --bb-radius-lg: 2px;
+  --bb-radius-full: 2px;
+
+  --bb-color-bg: light-dark(#f6f1e4, #12100b);
+  --bb-color-surface: light-dark(#fbf8ef, #1a1711);
+  --bb-color-surface-muted: light-dark(#ece5d3, #221d15);
+  --bb-color-fg: light-dark(#16130e, #efe9db);
+  --bb-color-fg-muted: light-dark(#6a6153, #b3a995);
+  --bb-color-border: light-dark(#d8cfba, #3a3326);
+  --bb-color-border-strong: light-dark(#a99e86, #5e5442);
+  --bb-color-focus: light-dark(#9b2226, #e07a7c);
+  --bb-color-accent: light-dark(#e6dcc4, #2c2519);
+  --bb-color-popover: light-dark(#fbf8ef, #1a1711);
+  --bb-color-input: light-dark(#b9ae96, #4b4233);
+  --bb-color-overlay: rgb(22 19 14 / 0.5);
+  --bb-color-bg-dot: light-dark(rgb(22 19 14 / 0.14), rgb(239 233 219 / 0.1));
+
+  --bb-color-primary: light-dark(#16130e, #efe9db);
+  --bb-color-primary-hover: light-dark(#3a3328, #ffffff);
+  --bb-color-on-accent: light-dark(#f6f1e4, #12100b);
+
+  --bb-color-danger: light-dark(#9b2226, #e07a7c);
+  --bb-color-danger-bg: light-dark(#f3dcd8, #3a1416);
+  --bb-color-danger-fg: light-dark(#6a1417, #f3b0b1);
+
+  --bb-color-success: light-dark(#2f6b3a, #86c98f);
+  --bb-color-success-bg: light-dark(#dcebdd, #16291a);
+  --bb-color-success-fg: light-dark(#1f4a28, #b3e2b8);
+
+  --bb-color-warning: light-dark(#8a6410, #dcb65c);
+  --bb-color-warning-bg: light-dark(#f1e5c4, #332a13);
+  --bb-color-warning-fg: light-dark(#5e4309, #ecd49c);
+
+  --bb-color-info: light-dark(#284f78, #8fb8dd);
+  --bb-color-info-bg: light-dark(#dbe4ee, #162433);
+  --bb-color-info-fg: light-dark(#1a3654, #b6d2ec);
+
+  --bb-shadow-sm: 0 1px 0 rgb(22 19 14 / 0.2);
+  --bb-shadow-md: 0 2px 0 rgb(22 19 14 / 0.18);
+  --bb-shadow-lg: 0 6px 18px -12px rgb(22 19 14 / 0.4);
+  --bb-transition: 120ms ease;
+}
+
+[data-bb-theme="newspaper"] .bb-button {
+  border-width: 2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-bb-theme="newspaper"] .bb-badge {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-bb-theme="newspaper"] :where(.bb-page-intro__title, .bb-section-heading__title, .bb-panel__title) {
+  font-family: var(--bb-font-display);
+  letter-spacing: -0.01em;
+}
+
+[data-bb-theme="newspaper"] .bb-page-intro {
+  border-bottom: 3px double var(--bb-color-fg);
+}
+
+[data-bb-theme="newspaper"] .bb-panel {
+  border-top: 4px double var(--bb-color-fg);
+}
+
+[data-bb-theme="newspaper"] .bb-section-heading__eyebrow {
+  font-family: var(--bb-font-mono);
+  letter-spacing: 0.16em;
+  color: var(--bb-color-focus);
+}

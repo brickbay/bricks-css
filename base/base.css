@@ -1,6 +1,8 @@
 .bb-base {
   box-sizing: border-box;
-  background: var(--bb-color-bg);
+  background-color: var(--bb-color-bg);
+  background-image: radial-gradient(var(--bb-color-bg-dot) 0.7px, transparent 0.7px);
+  background-size: 7px 7px;
   color: var(--bb-color-fg);
   font-family: var(--bb-font-sans);
   font-size: var(--bb-text-md);
@@ -16,6 +18,10 @@
 
 .bb-base :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, figure, blockquote) {
   margin: 0;
+}
+
+.bb-base :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--bb-font-display);
 }
 
 .bb-base :where(button, input, select, textarea) {

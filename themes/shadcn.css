@@ -1,9 +1,10 @@
-/* shadcn/ui skin: neutral zinc palette converted from shadcn's default HSL
+/* shadcn/ui theme: neutral zinc palette converted from shadcn's default HSL
    CSS variables to hex, --radius 0.5rem, destructive red.
-   Select with <html data-bb-skin="shadcn" data-bb-theme="light|dark">. */
-:root[data-bb-skin="shadcn"] {
+   Select with <html data-bb-theme="shadcn" data-bb-mode="light|dark">. */
+:root[data-bb-theme="shadcn"] {
   --bb-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --bb-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 
   --bb-text-sm: 0.875rem;
   --bb-text-md: 1rem;
@@ -36,6 +37,7 @@
   --bb-color-popover: light-dark(#ffffff, #09090b);
   --bb-color-input: light-dark(#e4e4e7, #27272a);
   --bb-color-overlay: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.6));
+  --bb-color-bg-dot: light-dark(transparent, transparent);
 
   --bb-color-primary: light-dark(#18181b, #fafafa);
   --bb-color-primary-hover: light-dark(#27272a, #e4e4e7);

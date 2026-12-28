@@ -12,6 +12,12 @@
 <link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
 <link rel="stylesheet" href="../../bricks-css/themes/material.css">
 <link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/between.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/botanical.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/brutalist.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/terminal.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/pastel.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/newspaper.css">
 <link rel="stylesheet" href="../../bricks-css/components/accordion.css">
 <link rel="stylesheet" href="../../bricks-css/components/avatar.css">
 <link rel="stylesheet" href="../../bricks-css/components/badge.css">
@@ -62,18 +68,24 @@
       <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
     </nav>
     <div class="tools">
-      <label class="skin-picker"><span>skin</span>
-        <select data-skin-select aria-label="Skin">
+      <label class="theme-picker"><span>theme</span>
+        <select data-theme-select aria-label="Theme">
           <option value="bricks">bricks</option>
           <option value="shadcn">shadcn</option>
           <option value="material">material</option>
           <option value="bootstrap">bootstrap</option>
+          <option value="between">between</option>
+          <option value="botanical">botanical</option>
+          <option value="brutalist">brutalist</option>
+          <option value="terminal">terminal</option>
+          <option value="pastel">pastel</option>
+          <option value="newspaper">newspaper</option>
         </select>
       </label>
       <div class="theme-toggle" role="group" aria-label="Color scheme">
-        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       </div>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -87,7 +99,7 @@
         <div class="group">overview</div>
         <a href="../index.html">Getting started</a>
         <a href="../color/index.html">Color</a>
-        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../themes/index.html">Themes &amp; themes</a>
         <a href="../typography/index.html">Typography</a>
         <a href="../spacing/index.html">Spacing &amp; effects</a>
         <a href="../base/index.html">Base reset</a>
@@ -160,7 +172,7 @@
       </div>
       <div class="nav-group">
         <div class="group">guides</div>
-        <a href="../customize/index.html">Customize a skin</a>
+        <a href="../customize/index.html">Customize a theme</a>
       </div>
       <div class="nav-group">
         <div class="group">sites</div>
@@ -181,7 +193,7 @@
         markup matching what <code>bricks-html</code> and <code>bricks-react</code> render.
       </p>
       <p>
-        Use the filter in the sidebar to find a component, switch skins and light/dark in the top
+        Use the filter in the sidebar to find a component, switch themes and light/dark in the top
         bar to re-tokenize every preview, and try the interactive demos: dialog, drawer, dropdown
         menu, popover, tabs, accordion, tooltip, and toast. The component CSS is cosmetic only —
         the behavior you see here is demo JavaScript in <code>site/assets/site.js</code> bound to
@@ -1015,7 +1027,7 @@
     <div class="prose">
       <div class="cta">
         <a class="bb-button bb-button--primary" href="../color/index.html">Tune the palette</a>
-        <a class="bb-button" href="../customize/index.html">Build a skin</a>
+        <a class="bb-button" href="../customize/index.html">Build a theme</a>
         <a class="bb-button bb-button--ghost" href="../index.html#loading">How to load CSS</a>
       </div>
     </div>

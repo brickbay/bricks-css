@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Themes &amp; skins · bricks-css</title>
-<meta name="description" content="bricks-css skins: switch bricks, shadcn, material, and bootstrap live, toggle light/dark with data-bb-theme, and inspect the full 49-token tables per skin.">
+<title>Themes &amp; themes · bricks-css</title>
+<meta name="description" content="bricks-css themes: switch bricks, shadcn, material, and bootstrap live, toggle light/dark with data-bb-mode, and inspect the full 51-token tables per theme.">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
 <link rel="stylesheet" href="../../bricks-css/base/base.css">
@@ -12,12 +12,18 @@
 <link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
 <link rel="stylesheet" href="../../bricks-css/themes/material.css">
 <link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/between.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/botanical.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/brutalist.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/terminal.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/pastel.css">
+  <link rel="stylesheet" href="../../bricks-css/themes/newspaper.css">
 <link rel="stylesheet" href="../../bricks-css/components/button.css">
 <link rel="stylesheet" href="../../bricks-css/components/badge.css">
 <link rel="stylesheet" href="../../bricks-css/components/input.css">
 <link rel="stylesheet" href="../../bricks-css/components/select.css">
 <link rel="stylesheet" href="../../bricks-css/components/panel.css">
-<link rel="stylesheet" href="../../assets/skins-preview.css">
+<link rel="stylesheet" href="../../assets/themes-preview.css">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -32,18 +38,24 @@
       <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
     </nav>
     <div class="tools">
-      <label class="skin-picker"><span>skin</span>
-        <select data-skin-select aria-label="Skin">
+      <label class="theme-picker"><span>theme</span>
+        <select data-theme-select aria-label="Theme">
           <option value="bricks">bricks</option>
           <option value="shadcn">shadcn</option>
           <option value="material">material</option>
           <option value="bootstrap">bootstrap</option>
+          <option value="between">between</option>
+          <option value="botanical">botanical</option>
+          <option value="brutalist">brutalist</option>
+          <option value="terminal">terminal</option>
+          <option value="pastel">pastel</option>
+          <option value="newspaper">newspaper</option>
         </select>
       </label>
       <div class="theme-toggle" role="group" aria-label="Color scheme">
-        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-mode-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       </div>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -60,7 +72,7 @@
       <div class="nav-group">
         <div class="group">foundations</div>
         <a href="../color/index.html">Color</a>
-        <a class="active" aria-current="page" href="index.html">Themes &amp; skins</a>
+        <a class="active" aria-current="page" href="index.html">Themes &amp; themes</a>
         <a href="../typography/index.html">Typography</a>
         <a href="../spacing/index.html">Spacing &amp; effects</a>
         <a href="../base/index.html">Base reset</a>
@@ -72,7 +84,7 @@
       </div>
       <div class="nav-group">
         <div class="group">guides</div>
-        <a href="../customize/index.html">Customize a skin</a>
+        <a href="../customize/index.html">Customize a theme</a>
       </div>
       <div class="nav-group">
         <div class="group">sites</div>
@@ -86,17 +98,20 @@
   <main id="content">
     <div class="prose">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / themes</nav>
-      <h1>Themes &amp; skins</h1>
+      <h1>Themes</h1>
       <p class="lead">
-        Four skins ship with bricks-css: <code>bricks</code>, <code>shadcn</code>,
-        <code>material</code>, and <code>bootstrap</code>. Each theme file redefines the full
-        49-token set under <code>:root[data-bb-skin="&lt;name&gt;"]</code> using
-        <code>light-dark()</code>, so skins and <code>data-bb-theme</code> compose freely.
+        Ten themes ship with bricks-css: the four originals (<code>bricks</code>,
+        <code>shadcn</code>, <code>material</code>, <code>bootstrap</code>) and six richer
+        themes (<code>between</code>, <code>botanical</code>, <code>brutalist</code>,
+        <code>terminal</code>, <code>pastel</code>, <code>newspaper</code>) that add embedded
+        webfonts and scoped <code>.bb-*</code> overrides on top of the full 51-token set. Each
+        theme file redefines every token under <code>:root[data-bb-theme="&lt;name&gt;"]</code>
+        using <code>light-dark()</code>, so themes and <code>data-bb-mode</code> compose freely.
       </p>
 
       <h2 id="switcher">Live switcher</h2>
       <p>
-        These controls change <code>data-bb-skin</code> and <code>data-bb-theme</code> on this
+        These controls change <code>data-bb-theme</code> and <code>data-bb-mode</code> on this
         page's <code>&lt;html&gt;</code> element, exactly like the compact controls in the top bar.
         The choice persists in <code>localStorage</code> on this docs site so it follows you across
         pages.
@@ -104,20 +119,26 @@
     </div>
 
     <div class="theme-controls">
-      <div class="seg" role="group" aria-label="Skin">
-        <button type="button" class="seg-btn" data-skin-set="bricks" aria-pressed="true">bricks</button>
-        <button type="button" class="seg-btn" data-skin-set="shadcn" aria-pressed="false">shadcn</button>
-        <button type="button" class="seg-btn" data-skin-set="material" aria-pressed="false">material</button>
-        <button type="button" class="seg-btn" data-skin-set="bootstrap" aria-pressed="false">bootstrap</button>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" class="seg-btn" data-theme-set="bricks" aria-pressed="true">bricks</button>
+        <button type="button" class="seg-btn" data-theme-set="shadcn" aria-pressed="false">shadcn</button>
+        <button type="button" class="seg-btn" data-theme-set="material" aria-pressed="false">material</button>
+        <button type="button" class="seg-btn" data-theme-set="bootstrap" aria-pressed="false">bootstrap</button>
+        <button type="button" class="seg-btn" data-theme-set="between" aria-pressed="false">between</button>
+        <button type="button" class="seg-btn" data-theme-set="botanical" aria-pressed="false">botanical</button>
+        <button type="button" class="seg-btn" data-theme-set="brutalist" aria-pressed="false">brutalist</button>
+        <button type="button" class="seg-btn" data-theme-set="terminal" aria-pressed="false">terminal</button>
+        <button type="button" class="seg-btn" data-theme-set="pastel" aria-pressed="false">pastel</button>
+        <button type="button" class="seg-btn" data-theme-set="newspaper" aria-pressed="false">newspaper</button>
       </div>
       <div class="seg" role="group" aria-label="Color scheme">
-        <button type="button" class="seg-btn" data-theme-set="system" aria-pressed="true">system</button>
-        <button type="button" class="seg-btn" data-theme-set="light" aria-pressed="false">light</button>
-        <button type="button" class="seg-btn" data-theme-set="dark" aria-pressed="false">dark</button>
+        <button type="button" class="seg-btn" data-mode-set="system" aria-pressed="true">system</button>
+        <button type="button" class="seg-btn" data-mode-set="light" aria-pressed="false">light</button>
+        <button type="button" class="seg-btn" data-mode-set="dark" aria-pressed="false">dark</button>
       </div>
     </div>
 
-    <div class="preview" aria-label="Skin preview">
+    <div class="preview" aria-label="Theme preview">
       <div class="demo-row">
         <button class="bb-button bb-button--primary" type="button"><span class="bb-button__label">Primary</span></button>
         <button class="bb-button" type="button"><span class="bb-button__label">Secondary</span></button>
@@ -138,9 +159,9 @@
       <h2 id="loading">Loading a theme</h2>
       <p>
         Load <code>tokens/tokens.css</code> first, then the theme file you want (at most one),
-        then select the skin on <code>&lt;html&gt;</code> with <code>data-bb-skin</code>.
+        then select the theme on <code>&lt;html&gt;</code> with <code>data-bb-theme</code>.
       </p>
-      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;html class="bb-base" data-bb-skin="material" data-bb-theme="light"&gt;
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;html class="bb-base" data-bb-theme="material" data-bb-mode="light"&gt;
   &lt;head&gt;
     &lt;link rel="stylesheet" href="bricks-css/tokens/tokens.css"&gt;
     &lt;link rel="stylesheet" href="bricks-css/themes/material.css"&gt;
@@ -148,65 +169,90 @@
     &lt;link rel="stylesheet" href="bricks-css/components/dialog.css"&gt;
   &lt;/head&gt;
 &lt;/html&gt;</code></pre></div>
-      <div class="code"><span class="lang">js</span><button class="copy" type="button">copy</button><pre><code>// skin: "bricks" | "shadcn" | "material" | "bootstrap"
-document.documentElement.dataset.bbSkin = "material";
+      <div class="code"><span class="lang">js</span><button class="copy" type="button">copy</button><pre><code>// theme: "bricks" | "shadcn" | "material" | "bootstrap" | "between"
+//      | "botanical" | "brutalist" | "terminal" | "pastel" | "newspaper"
+document.documentElement.dataset.bbTheme = "between";
 
-// scheme: "light" | "dark"; delete the attribute to follow the OS
-document.documentElement.dataset.bbTheme = "dark";</code></pre></div>
+// mode: "light" | "dark"; delete the attribute to follow the OS
+document.documentElement.dataset.bbMode = "dark";</code></pre></div>
       <div class="table-wrap">
         <table>
-          <tr><th>Skin</th><th>File</th><th>Primary (light / dark)</th><th>Background (light / dark)</th><th>Radius md</th></tr>
+          <tr><th>Theme</th><th>File</th><th>Primary (light / dark)</th><th>Background (light / dark)</th><th>Radius md</th></tr>
           <tr><td><code>bricks</code></td><td><a href="../../bricks-css/themes/bricks.css">themes/bricks.css</a></td><td><code>#b4532a</code> / <code>#e8855f</code></td><td><code>#f8f5f2</code> / <code>#14181c</code></td><td><code>0.5rem</code></td></tr>
           <tr><td><code>shadcn</code></td><td><a href="../../bricks-css/themes/shadcn.css">themes/shadcn.css</a></td><td><code>#18181b</code> / <code>#fafafa</code></td><td><code>#ffffff</code> / <code>#09090b</code></td><td><code>0.5rem</code></td></tr>
           <tr><td><code>material</code></td><td><a href="../../bricks-css/themes/material.css">themes/material.css</a></td><td><code>#6750a4</code> / <code>#d0bcff</code></td><td><code>#fef7ff</code> / <code>#141218</code></td><td><code>0.75rem</code></td></tr>
-          <tr><td><code>bootstrap</code></td><td><a href="../../bricks-css/themes/bootstrap.css">themes/bootstrap.css</a></td><td><code>#0d6efd</code> / <code>#0d6efd</code></td><td><code>#ffffff</code> / <code>#212529</code></td><td><code>0.375rem</code></td></tr>
+          <tr><td><code>bootstrap</code></td><td><a href="../../bricks-css/themes/bootstrap.css">themes/bootstrap.css</a></td><td><code>#0d6efd</code> / <code>#6ea8fe</code></td><td><code>#ffffff</code> / <code>#212529</code></td><td><code>0.375rem</code></td></tr>
+          <tr><td><code>between</code></td><td><a href="../../bricks-css/themes/between.css">themes/between.css</a></td><td><code>#144b48</code> / <code>#7cc3b8</code></td><td><code>#f3efe6</code> / <code>#102224</code></td><td><code>18px</code></td></tr>
+          <tr><td><code>botanical</code></td><td><a href="../../bricks-css/themes/botanical.css">themes/botanical.css</a></td><td><code>#3f6b46</code> / <code>#8fc79a</code></td><td><code>#eef2e4</code> / <code>#0f1a12</code></td><td><code>12px</code></td></tr>
+          <tr><td><code>brutalist</code></td><td><a href="../../bricks-css/themes/brutalist.css">themes/brutalist.css</a></td><td><code>#111111</code> / <code>#ffe600</code></td><td><code>#ffffff</code> / <code>#0c0c0c</code></td><td><code>0px</code></td></tr>
+          <tr><td><code>terminal</code></td><td><a href="../../bricks-css/themes/terminal.css">themes/terminal.css</a></td><td><code>#177a41</code> / <code>#4ade80</code></td><td><code>#f2f0e4</code> / <code>#060e0a</code></td><td><code>2px</code></td></tr>
+          <tr><td><code>pastel</code></td><td><a href="../../bricks-css/themes/pastel.css">themes/pastel.css</a></td><td><code>#6d3ff2</code> / <code>#c4b5fd</code></td><td><code>#fdf7ff</code> / <code>#17111f</code></td><td><code>9999px</code></td></tr>
+          <tr><td><code>newspaper</code></td><td><a href="../../bricks-css/themes/newspaper.css">themes/newspaper.css</a></td><td><code>#16130e</code> / <code>#efe9db</code></td><td><code>#f6f1e4</code> / <code>#12100b</code></td><td><code>2px</code></td></tr>
         </table>
       </div>
       <div class="callout tip">
         <b>Defaults</b>
-        <p>Omitting <code>data-bb-skin</code> leaves the <code>tokens.css</code> values in place; they are identical to <code>themes/bricks.css</code>, which lets the default be selected explicitly. Theme files never set <code>color-scheme</code>, so <code>data-bb-theme</code> always wins.</p>
+        <p>Omitting <code>data-bb-theme</code> leaves the <code>tokens.css</code> values in place; they are identical to <code>themes/bricks.css</code>, which lets the default be selected explicitly. Theme files never set <code>color-scheme</code>, so <code>data-bb-mode</code> always wins.</p>
       </div>
 
       <h2 id="anchors">Palette anchors</h2>
-      <p>Every skin also defines the full type, spacing, radius, shadow, and transition scales; the table above shows the palette anchors. The complete token-by-token comparison is below.</p>
+      <p>Every theme also defines the full type, spacing, radius, shadow, and transition scales, and richer themes may add scoped <code>.bb-*</code> component overrides on top of their tokens. The table above shows the palette anchors; the complete token-by-token comparison is below.</p>
 
-      <h2 id="tokens">Token tables per skin</h2>
-      <p>All 49 tokens from each <code>themes/&lt;skin&gt;.css</code> file, parsed at build time into <code>assets/theme-data.js</code>. Each row shows the decoded light and dark value; color rows include a swatch of the literal value independent of the currently selected skin.</p>
+      <h2 id="tokens">Token tables per theme</h2>
+      <p>All 51 tokens from each <code>themes/&lt;theme&gt;.css</code> file, parsed at build time into <code>assets/theme-data.js</code>. Each row shows the decoded light and dark value; color rows include a swatch of the literal value independent of the currently selected theme.</p>
     </div>
 
     <div class="prose">
-      <div data-skin-table="bricks"></div>
+      <div data-theme-table="bricks"></div>
     </div>
     <div class="prose">
-      <div data-skin-table="shadcn"></div>
+      <div data-theme-table="shadcn"></div>
     </div>
     <div class="prose">
-      <div data-skin-table="material"></div>
+      <div data-theme-table="material"></div>
     </div>
     <div class="prose">
-      <div data-skin-table="bootstrap"></div>
+      <div data-theme-table="bootstrap"></div>
+    </div>
+    <div class="prose">
+      <div data-theme-table="between"></div>
+    </div>
+    <div class="prose">
+      <div data-theme-table="botanical"></div>
+    </div>
+    <div class="prose">
+      <div data-theme-table="brutalist"></div>
+    </div>
+    <div class="prose">
+      <div data-theme-table="terminal"></div>
+    </div>
+    <div class="prose">
+      <div data-theme-table="pastel"></div>
+    </div>
+    <div class="prose">
+      <div data-theme-table="newspaper"></div>
     </div>
 
     <div class="prose">
       <h2 id="runtime">Switching at runtime</h2>
       <p>
-        Skins are just attribute selectors on <code>:root</code>, so switching is a single dataset
+        Themes are just attribute selectors on <code>:root</code>, so switching is a single dataset
         write — no stylesheet swaps and no reload. If you persist a choice, store it under your own
-        key; this docs site uses <code>bb-site-skin</code> and <code>bb-site-theme</code>.
+        key; this docs site uses <code>bb-site-theme</code> and <code>bb-site-mode</code>.
       </p>
       <div class="code"><span class="lang">js</span><button class="copy" type="button">copy</button><pre><code>const root = document.documentElement;
 
-function setSkin(skin) {
-  root.dataset.bbSkin = skin;          // "bricks" | "shadcn" | "material" | "bootstrap"
-  localStorage.setItem("myapp-skin", skin);
+function setTheme(theme) {
+  root.dataset.bbTheme = theme;          // "bricks" | "shadcn" | "material" | "bootstrap" | "between" | ...
+  localStorage.setItem("myapp-theme", theme);
 }
 
-function setTheme(theme) {
-  if (theme === "system") delete root.dataset.bbTheme;
-  else root.dataset.bbTheme = theme;   // "light" | "dark"
-  localStorage.setItem("myapp-theme", theme);
+function setMode(mode) {
+  if (mode === "system") delete root.dataset.bbMode;
+  else root.dataset.bbMode = mode;       // "light" | "dark"
+  localStorage.setItem("myapp-mode", mode);
 }</code></pre></div>
-      <p>Want a fifth skin or an app-specific palette? See <a href="../customize/index.html">Customize a skin</a>.</p>
+      <p>Want a new theme or an app-specific palette? See <a href="../customize/index.html">Customize a theme</a>.</p>
       <div class="pager"><a class="next" href="../typography/index.html"><span class="dir">next</span> Typography</a></div>
     </div>
   </main>
@@ -217,7 +263,7 @@ function setTheme(theme) {
       <a href="#switcher">Live switcher</a>
       <a href="#loading">Loading a theme</a>
       <a href="#anchors">Palette anchors</a>
-      <a href="#tokens">Token tables per skin</a>
+      <a href="#tokens">Token tables per theme</a>
       <a href="#runtime">Switching at runtime</a>
     </nav>
   </aside>
