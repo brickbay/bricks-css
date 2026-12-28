@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography · bricks-css</title>
+<meta name="description" content="bricks-css typography tokens: --bb-font-sans and --bb-font-mono stacks, the --bb-text-* scale, and --bb-leading, with live samples and per-skin defaults.">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="../../bricks-css/base/base.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="../../bricks-css/themes/material.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs navigation">
+      <div class="nav-group">
+        <div class="group">overview</div>
+        <a href="../index.html">Getting started</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">foundations</div>
+        <a href="../color/index.html">Color</a>
+        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a class="active" aria-current="page" href="index.html">Typography</a>
+        <a href="../spacing/index.html">Spacing &amp; effects</a>
+        <a href="../base/index.html">Base reset</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">assets</div>
+        <a href="../components/index.html">Components</a>
+        <a href="../icons/index.html">Icons</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">guides</div>
+        <a href="../customize/index.html">Customize a skin</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">sites</div>
+        <a class="ext" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="ext" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+        <a class="ext" href="https://github.com/brickbay/bricks-css">GitHub</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / typography</nav>
+      <h1>Typography</h1>
+      <p class="lead">
+        Two font tokens and six type-scale tokens drive every text style in bricks-css.
+        Components reference <code>var(--bb-font-sans)</code>, <code>var(--bb-font-mono)</code>,
+        and the <code>--bb-text-*</code> steps instead of hardcoding sizes.
+      </p>
+      <p>
+        The samples below use the tokens directly, so switching skins in the top bar changes
+        them where a skin overrides a value (for example <code>material</code> asks for Roboto
+        and <code>shadcn</code> uses <code>1.125rem</code> for <code>--bb-text-lg</code>).
+      </p>
+
+      <h2 id="fonts">Font families</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Token</th><th>Default value (tokens.css / bricks)</th><th>Used by</th></tr>
+          <tr><td><code>--bb-font-sans</code></td><td><code>system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif</code></td><td>Body text, buttons, inputs, badges, labels</td></tr>
+          <tr><td><code>--bb-font-mono</code></td><td><code>ui-monospace, SFMono-Regular, Menlo, Consolas, monospace</code></td><td>Keyboard keys (<code>.bb-kbd</code>), code, tabular data</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-row">
+        <code>--bb-font-sans</code>
+        <span class="type-text" style="font-family: var(--bb-font-sans); font-size: 1.25rem;">The quick brown fox jumps over the lazy dog — 0123456789</span>
+      </div>
+      <div class="type-row">
+        <code>--bb-font-mono</code>
+        <span class="type-text" style="font-family: var(--bb-font-mono); font-size: 1rem;">const tokens = 49; /* monospace 0O 1lI */</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        No web fonts are loaded: every stack starts with system fonts. Per-skin stacks:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Skin</th><th><code>--bb-font-sans</code></th></tr>
+          <tr><td><code>bricks</code> (default)</td><td><code>system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif</code></td></tr>
+          <tr><td><code>shadcn</code></td><td><code>ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif</code></td></tr>
+          <tr><td><code>material</code></td><td><code>Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif</code></td></tr>
+          <tr><td><code>bootstrap</code></td><td><code>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif</code></td></tr>
+        </table>
+      </div>
+
+      <h2 id="scale">Text scale</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Token</th><th>Default</th><th>Typical use</th></tr>
+          <tr><td><code>--bb-text-sm</code></td><td><code>0.875rem</code></td><td>Buttons, badges, labels, helper text, notices</td></tr>
+          <tr><td><code>--bb-text-md</code></td><td><code>1rem</code></td><td>Body copy, inputs, checkboxes</td></tr>
+          <tr><td><code>--bb-text-lg</code></td><td><code>1.25rem</code></td><td>Panel, dialog, and drawer titles</td></tr>
+          <tr><td><code>--bb-text-xl</code></td><td><code>1.5rem</code></td><td><code>h2</code> section headings</td></tr>
+          <tr><td><code>--bb-text-2xl</code></td><td><code>2rem</code></td><td>Page intro titles</td></tr>
+          <tr><td><code>--bb-leading</code></td><td><code>1.5</code></td><td>Body line height</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-row">
+        <code>--bb-text-sm · 0.875rem</code>
+        <span class="type-text" style="font-size: var(--bb-text-sm);">Small text for compact controls and helper lines.</span>
+      </div>
+      <div class="type-row">
+        <code>--bb-text-md · 1rem</code>
+        <span class="type-text" style="font-size: var(--bb-text-md);">Medium body text, the default reading size.</span>
+      </div>
+      <div class="type-row">
+        <code>--bb-text-lg · 1.25rem</code>
+        <span class="type-text" style="font-size: var(--bb-text-lg);">Large heading for panels and dialogs</span>
+      </div>
+      <div class="type-row">
+        <code>--bb-text-xl · 1.5rem</code>
+        <span class="type-text" style="font-size: var(--bb-text-xl);">Extra-large section heading</span>
+      </div>
+      <div class="type-row">
+        <code>--bb-text-2xl · 2rem</code>
+        <span class="type-text" style="font-size: var(--bb-text-2xl); line-height: 1.2; font-weight: 700;">Page intro title</span>
+      </div>
+      <div class="type-row">
+        <code>--bb-leading · 1.5</code>
+        <span class="type-text" style="line-height: var(--bb-leading); max-width: 46ch;">Line height applies to body copy and multi-line component text, so paragraphs stay comfortable at every size in the scale.</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <div class="callout">
+        <b>Overriding type</b>
+        <p>Set the tokens on <code>:root</code> (or inside a skin file) to retheme type without touching component CSS. For example <code>:root { --bb-text-2xl: 2.5rem; }</code>. See <a href="../customize/index.html">Customize a skin</a>.</p>
+      </div>
+      <div class="pager"><a class="next" href="../spacing/index.html"><span class="dir">next</span> Spacing &amp; effects</a></div>
+    </div>
+  </main>
+
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <div class="group">on this page</div>
+      <a href="#fonts">Font families</a>
+      <a href="#scale">Text scale</a>
+    </nav>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="../../index.html">home</a>
+      <a href="../index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

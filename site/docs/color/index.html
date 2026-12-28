@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color · bricks-css</title>
+<meta name="description" content="bricks-css color tokens: every --bb-color-* token with light/dark swatches, a live Customize panel that writes :root overrides, and a four-skin preview row.">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="../../bricks-css/base/base.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="../../bricks-css/themes/material.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="../../bricks-css/components/button.css">
+<link rel="stylesheet" href="../../bricks-css/components/badge.css">
+<link rel="stylesheet" href="../../bricks-css/components/field.css">
+<link rel="stylesheet" href="../../bricks-css/components/input.css">
+<link rel="stylesheet" href="../../bricks-css/components/select.css">
+<link rel="stylesheet" href="../../bricks-css/components/panel.css">
+<link rel="stylesheet" href="../../bricks-css/components/notice.css">
+<link rel="stylesheet" href="../../bricks-css/components/progress.css">
+<link rel="stylesheet" href="../../bricks-css/components/switch.css">
+<link rel="stylesheet" href="../../assets/skins-preview.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs navigation">
+      <div class="nav-group">
+        <div class="group">overview</div>
+        <a href="../index.html">Getting started</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">foundations</div>
+        <a class="active" aria-current="page" href="index.html">Color</a>
+        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../typography/index.html">Typography</a>
+        <a href="../spacing/index.html">Spacing &amp; effects</a>
+        <a href="../base/index.html">Base reset</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">assets</div>
+        <a href="../components/index.html">Components</a>
+        <a href="../icons/index.html">Icons</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">guides</div>
+        <a href="../customize/index.html">Customize a skin</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">sites</div>
+        <a class="ext" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="ext" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+        <a class="ext" href="https://github.com/brickbay/bricks-css">GitHub</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / color</nav>
+      <h1>Color</h1>
+      <p class="lead">
+        Every color in bricks-css is a semantic token on <code>:root</code>. Defaults are
+        declared with <code>light-dark()</code>, so the same token resolves to a light or dark
+        value depending on <code>color-scheme</code>; skins replace the whole palette by
+        redefining the tokens under <code>:root[data-bb-skin]</code>.
+      </p>
+      <p>
+        Each swatch below shows the bricks-default light and dark values and copies
+        <code>var(--bb-*)</code> when clicked. The two halves of each swatch pair render the
+        live token under <code>color-scheme: light</code> and <code>color-scheme: dark</code>.
+      </p>
+
+      <h2 id="surface">Surfaces &amp; background</h2>
+    </div>
+
+    <div class="swatch-grid">
+      <button type="button" class="swatch" data-copy-var="--bb-color-bg" title="Copy var(--bb-color-bg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-bg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-bg)"></span></span>
+        <span class="name">--bb-color-bg</span>
+        <span class="val"><em>light</em> #f8f5f2</span>
+        <span class="val"><em>dark</em> #14181c</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-surface" title="Copy var(--bb-color-surface)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-surface)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-surface)"></span></span>
+        <span class="name">--bb-color-surface</span>
+        <span class="val"><em>light</em> #ffffff</span>
+        <span class="val"><em>dark</em> #1c2228</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-surface-muted" title="Copy var(--bb-color-surface-muted)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-surface-muted)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-surface-muted)"></span></span>
+        <span class="name">--bb-color-surface-muted</span>
+        <span class="val"><em>light</em> #f1ece7</span>
+        <span class="val"><em>dark</em> #252c33</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-popover" title="Copy var(--bb-color-popover)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-popover)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-popover)"></span></span>
+        <span class="name">--bb-color-popover</span>
+        <span class="val"><em>light</em> #ffffff</span>
+        <span class="val"><em>dark</em> #1c2228</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-overlay" title="Copy var(--bb-color-overlay)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-overlay)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-overlay)"></span></span>
+        <span class="name">--bb-color-overlay</span>
+        <span class="val"><em>both</em> rgb(0 0 0 / 0.45)</span>
+        <span class="sw-state">copy var</span>
+      </button>
+    </div>
+
+    <div class="prose">
+      <h2 id="text">Text</h2>
+    </div>
+
+    <div class="swatch-grid">
+      <button type="button" class="swatch" data-copy-var="--bb-color-fg" title="Copy var(--bb-color-fg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-fg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-fg)"></span></span>
+        <span class="name">--bb-color-fg</span>
+        <span class="val"><em>light</em> #1f2328</span>
+        <span class="val"><em>dark</em> #e6edf3</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-fg-muted" title="Copy var(--bb-color-fg-muted)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-fg-muted)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-fg-muted)"></span></span>
+        <span class="name">--bb-color-fg-muted</span>
+        <span class="val"><em>light</em> #57606a</span>
+        <span class="val"><em>dark</em> #9aa7b2</span>
+        <span class="sw-state">copy var</span>
+      </button>
+    </div>
+
+    <div class="prose">
+      <h2 id="borders">Borders &amp; focus</h2>
+    </div>
+
+    <div class="swatch-grid">
+      <button type="button" class="swatch" data-copy-var="--bb-color-border" title="Copy var(--bb-color-border)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-border)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-border)"></span></span>
+        <span class="name">--bb-color-border</span>
+        <span class="val"><em>light</em> #d0d7de</span>
+        <span class="val"><em>dark</em> #3a444e</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-border-strong" title="Copy var(--bb-color-border-strong)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-border-strong)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-border-strong)"></span></span>
+        <span class="name">--bb-color-border-strong</span>
+        <span class="val"><em>light</em> #8c959f</span>
+        <span class="val"><em>dark</em> #5a6672</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-input" title="Copy var(--bb-color-input)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-input)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-input)"></span></span>
+        <span class="name">--bb-color-input</span>
+        <span class="val"><em>light</em> #d0d7de</span>
+        <span class="val"><em>dark</em> #3a444e</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-focus" title="Copy var(--bb-color-focus)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-focus)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-focus)"></span></span>
+        <span class="name">--bb-color-focus</span>
+        <span class="val"><em>light</em> #2f81f7</span>
+        <span class="val"><em>dark</em> #6cb6ff</span>
+        <span class="sw-state">copy var</span>
+      </button>
+    </div>
+
+    <div class="prose">
+      <h2 id="accent">Accent &amp; brand</h2>
+    </div>
+
+    <div class="swatch-grid">
+      <button type="button" class="swatch" data-copy-var="--bb-color-primary" title="Copy var(--bb-color-primary)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-primary)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-primary)"></span></span>
+        <span class="name">--bb-color-primary</span>
+        <span class="val"><em>light</em> #b4532a</span>
+        <span class="val"><em>dark</em> #e8855f</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-primary-hover" title="Copy var(--bb-color-primary-hover)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-primary-hover)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-primary-hover)"></span></span>
+        <span class="name">--bb-color-primary-hover</span>
+        <span class="val"><em>light</em> #9a4421</span>
+        <span class="val"><em>dark</em> #f2a478</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-on-accent" title="Copy var(--bb-color-on-accent)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-on-accent)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-on-accent)"></span></span>
+        <span class="name">--bb-color-on-accent</span>
+        <span class="val"><em>both</em> #ffffff</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-accent" title="Copy var(--bb-color-accent)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-accent)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-accent)"></span></span>
+        <span class="name">--bb-color-accent</span>
+        <span class="val"><em>light</em> #ece5de</span>
+        <span class="val"><em>dark</em> #2c353d</span>
+        <span class="sw-state">copy var</span>
+      </button>
+    </div>
+
+    <div class="prose">
+      <h2 id="status">Status</h2>
+      <p>Each status family has a foreground color and a tinted background; badges, notices, toasts, and avatars use them.</p>
+    </div>
+
+    <div class="swatch-grid">
+      <button type="button" class="swatch" data-copy-var="--bb-color-danger" title="Copy var(--bb-color-danger)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-danger)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-danger)"></span></span>
+        <span class="name">--bb-color-danger</span>
+        <span class="val"><em>light</em> #b42318</span>
+        <span class="val"><em>dark</em> #ff7b72</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-danger-bg" title="Copy var(--bb-color-danger-bg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-danger-bg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-danger-bg)"></span></span>
+        <span class="name">--bb-color-danger-bg</span>
+        <span class="val"><em>light</em> #fef3f2</span>
+        <span class="val"><em>dark</em> #3a1d1a</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-danger-fg" title="Copy var(--bb-color-danger-fg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-danger-fg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-danger-fg)"></span></span>
+        <span class="name">--bb-color-danger-fg</span>
+        <span class="val"><em>light</em> #7a271a</span>
+        <span class="val"><em>dark</em> #ffb4ab</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-success" title="Copy var(--bb-color-success)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-success)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-success)"></span></span>
+        <span class="name">--bb-color-success</span>
+        <span class="val"><em>light</em> #1a7f37</span>
+        <span class="val"><em>dark</em> #56d364</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-success-bg" title="Copy var(--bb-color-success-bg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-success-bg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-success-bg)"></span></span>
+        <span class="name">--bb-color-success-bg</span>
+        <span class="val"><em>light</em> #effaf2</span>
+        <span class="val"><em>dark</em> #17301f</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-success-fg" title="Copy var(--bb-color-success-fg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-success-fg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-success-fg)"></span></span>
+        <span class="name">--bb-color-success-fg</span>
+        <span class="val"><em>light</em> #0f5323</span>
+        <span class="val"><em>dark</em> #7ee787</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-warning" title="Copy var(--bb-color-warning)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-warning)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-warning)"></span></span>
+        <span class="name">--bb-color-warning</span>
+        <span class="val"><em>light</em> #9a6700</span>
+        <span class="val"><em>dark</em> #e3b341</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-warning-bg" title="Copy var(--bb-color-warning-bg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-warning-bg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-warning-bg)"></span></span>
+        <span class="name">--bb-color-warning-bg</span>
+        <span class="val"><em>light</em> #fff8e1</span>
+        <span class="val"><em>dark</em> #33290f</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-warning-fg" title="Copy var(--bb-color-warning-fg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-warning-fg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-warning-fg)"></span></span>
+        <span class="name">--bb-color-warning-fg</span>
+        <span class="val"><em>light</em> #6b4a00</span>
+        <span class="val"><em>dark</em> #f2cc60</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-info" title="Copy var(--bb-color-info)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-info)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-info)"></span></span>
+        <span class="name">--bb-color-info</span>
+        <span class="val"><em>light</em> #0969da</span>
+        <span class="val"><em>dark</em> #79c0ff</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-info-bg" title="Copy var(--bb-color-info-bg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-info-bg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-info-bg)"></span></span>
+        <span class="name">--bb-color-info-bg</span>
+        <span class="val"><em>light</em> #eef6ff</span>
+        <span class="val"><em>dark</em> #0f2740</span>
+        <span class="sw-state">copy var</span>
+      </button>
+      <button type="button" class="swatch" data-copy-var="--bb-color-info-fg" title="Copy var(--bb-color-info-fg)">
+        <span class="sw-pair" aria-hidden="true"><span class="sw-l" style="color-scheme: light; background: var(--bb-color-info-fg)"></span><span class="sw-d" style="color-scheme: dark; background: var(--bb-color-info-fg)"></span></span>
+        <span class="name">--bb-color-info-fg</span>
+        <span class="val"><em>light</em> #0a4a99</span>
+        <span class="val"><em>dark</em> #a5d6ff</span>
+        <span class="sw-state">copy var</span>
+      </button>
+    </div>
+
+    <div class="prose">
+      <h2 id="customize">Customize</h2>
+      <p>
+        Change any token below and the live preview updates immediately: the panel writes inline
+        CSS variables on <code>:root</code> (so they win over every skin) and generates the
+        matching <code>:root { … }</code> block. Copy the CSS into your app, then press
+        <strong>reset</strong> to return to the stylesheet values.
+      </p>
+      <div class="callout">
+        <b>Light values</b>
+        <p>Color pickers edit a single hex value; the defaults prefilled here are the light-scheme bricks values. For dual light/dark overrides use <code>light-dark(light, dark)</code> in your own stylesheet, as shown in <a href="../customize/index.html">Customize a skin</a>.</p>
+      </div>
+    </div>
+
+    <div class="customizer" data-customizer>
+      <div class="custom-controls" aria-label="Customize tokens">
+        <label class="ctl"><code>--bb-color-primary</code><input type="color" data-css-var="--bb-color-primary" data-default="#b4532a" value="#b4532a"></label>
+        <label class="ctl"><code>--bb-color-primary-hover</code><input type="color" data-css-var="--bb-color-primary-hover" data-default="#9a4421" value="#9a4421"></label>
+        <label class="ctl"><code>--bb-color-on-accent</code><input type="color" data-css-var="--bb-color-on-accent" data-default="#ffffff" value="#ffffff"></label>
+        <label class="ctl"><code>--bb-color-bg</code><input type="color" data-css-var="--bb-color-bg" data-default="#f8f5f2" value="#f8f5f2"></label>
+        <label class="ctl"><code>--bb-color-surface</code><input type="color" data-css-var="--bb-color-surface" data-default="#ffffff" value="#ffffff"></label>
+        <label class="ctl"><code>--bb-color-surface-muted</code><input type="color" data-css-var="--bb-color-surface-muted" data-default="#f1ece7" value="#f1ece7"></label>
+        <label class="ctl"><code>--bb-color-fg</code><input type="color" data-css-var="--bb-color-fg" data-default="#1f2328" value="#1f2328"></label>
+        <label class="ctl"><code>--bb-color-fg-muted</code><input type="color" data-css-var="--bb-color-fg-muted" data-default="#57606a" value="#57606a"></label>
+        <label class="ctl"><code>--bb-color-border</code><input type="color" data-css-var="--bb-color-border" data-default="#d0d7de" value="#d0d7de"></label>
+        <label class="ctl"><code>--bb-color-border-strong</code><input type="color" data-css-var="--bb-color-border-strong" data-default="#8c959f" value="#8c959f"></label>
+        <label class="ctl"><code>--bb-color-focus</code><input type="color" data-css-var="--bb-color-focus" data-default="#2f81f7" value="#2f81f7"></label>
+        <label class="ctl"><code>--bb-radius-md</code><input type="range" min="0" max="1.25" step="0.0625" data-css-var="--bb-radius-md" data-default="0.5" data-unit="rem" value="0.5"><output data-out-for="--bb-radius-md">0.5rem</output></label>
+        <label class="ctl"><code>--bb-font-sans</code>
+          <select data-css-var="--bb-font-sans" data-default='system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' aria-label="Font stack">
+            <option value='system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' selected>system-ui (bricks)</option>
+            <option value='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif'>ui-sans-serif (shadcn)</option>
+            <option value='Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>Roboto (material)</option>
+            <option value='system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif'>system-ui wide (bootstrap)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="custom-output">
+        <div class="preview" aria-label="Live preview of customized tokens">
+          <div class="demo-row">
+            <button class="bb-button bb-button--primary" type="button"><span class="bb-button__label">Primary action</span></button>
+            <button class="bb-button" type="button"><span class="bb-button__label">Secondary</span></button>
+            <span class="bb-badge bb-badge--success">Success</span>
+            <span class="bb-badge bb-badge--warning">Warning</span>
+          </div>
+          <div class="demo-grid" style="margin-top: 14px;">
+            <div class="bb-field">
+              <label class="bb-field__label" for="cust-input">Email</label>
+              <input class="bb-input" id="cust-input" type="email" value="ada@example.com">
+            </div>
+            <div class="bb-field">
+              <label class="bb-field__label" for="cust-select">Plan</label>
+              <select class="bb-select" id="cust-select">
+                <option>Starter</option>
+                <option>Team</option>
+                <option>Enterprise</option>
+              </select>
+            </div>
+            <div class="bb-switch">
+              <label class="bb-switch__label" for="cust-switch">
+                <input class="bb-switch__input" id="cust-switch" type="checkbox" role="switch" checked>
+                <span class="bb-switch__track" aria-hidden="true"><span class="bb-switch__thumb"></span></span>
+                <span class="bb-switch__text">Email updates</span>
+              </label>
+            </div>
+            <div class="bb-progress">
+              <div class="bb-progress__header"><span class="bb-progress__label">Storage</span><span class="bb-progress__value">60%</span></div>
+              <progress class="bb-progress__bar" value="60" max="100" aria-label="Storage"></progress>
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: grid; gap: 12px;">
+            <section class="bb-panel" aria-labelledby="cust-panel-title">
+              <header class="bb-panel__header"><h2 class="bb-panel__title" id="cust-panel-title">Panel</h2></header>
+              <div class="bb-panel__body"><p>Panels, inputs, buttons, and notices all read the same tokens.</p></div>
+            </section>
+            <div class="bb-notice bb-notice--info" role="status">
+              <svg class="bb-icon bb-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <div class="bb-notice__content">
+                <p class="bb-notice__title">Live token preview</p>
+                <div class="bb-notice__body">Custom values are set as inline CSS variables on :root.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-head">
+          <span>generated CSS</span>
+          <button type="button" class="copy-btn" data-custom-reset>reset</button>
+        </div>
+        <div class="code"><span class="lang">css</span><button class="copy" type="button">copy</button><pre><code data-custom-css>/* Change a control to generate :root overrides. */</code></pre></div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2 id="skins-preview">Skins preview</h2>
+      <p>
+        The same component sample under all four skins. Each card is a nested wrapper carrying
+        <code>data-bb-skin</code>; <code>site/assets/skins-preview.css</code> mirrors the
+        <code>:root[data-bb-skin="…"]</code> selectors from <code>themes/*.css</code> onto plain
+        <code>[data-bb-skin="…"]</code> wrappers so scoped cards work. In an app, set
+        <code>data-bb-skin</code> on <code>&lt;html&gt;</code> instead — that preview mirror is
+        not part of bricks-css.
+      </p>
+    </div>
+
+    <div class="skins-row">
+      <div class="skin-card">
+        <div class="skin-head"><b>bricks</b><code>data-bb-skin="bricks"</code></div>
+        <div class="skin-demo bb-base" data-bb-skin="bricks">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="bricks input" aria-label="bricks input sample">
+        </div>
+      </div>
+      <div class="skin-card">
+        <div class="skin-head"><b>shadcn</b><code>data-bb-skin="shadcn"</code></div>
+        <div class="skin-demo bb-base" data-bb-skin="shadcn">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="shadcn input" aria-label="shadcn input sample">
+        </div>
+      </div>
+      <div class="skin-card">
+        <div class="skin-head"><b>material</b><code>data-bb-skin="material"</code></div>
+        <div class="skin-demo bb-base" data-bb-skin="material">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="material input" aria-label="material input sample">
+        </div>
+      </div>
+      <div class="skin-card">
+        <div class="skin-head"><b>bootstrap</b><code>data-bb-skin="bootstrap"</code></div>
+        <div class="skin-demo bb-base" data-bb-skin="bootstrap">
+          <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Primary</span></button>
+          <span class="bb-badge bb-badge--success">Ready</span>
+          <input class="bb-input" type="text" value="bootstrap input" aria-label="bootstrap input sample">
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>See <a href="../themes/index.html">Themes &amp; skins</a> for the full per-skin token tables and switcher controls, or <a href="../customize/index.html">Customize a skin</a> to ship your own palette.</p>
+      <div class="pager"><a class="next" href="../themes/index.html"><span class="dir">next</span> Themes &amp; skins</a></div>
+    </div>
+  </main>
+
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <div class="group">on this page</div>
+      <a href="#surface">Surfaces &amp; background</a>
+      <a href="#text">Text</a>
+      <a href="#borders">Borders &amp; focus</a>
+      <a href="#accent">Accent &amp; brand</a>
+      <a href="#status">Status</a>
+      <a href="#customize">Customize</a>
+      <a href="#skins-preview">Skins preview</a>
+    </nav>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="../../index.html">home</a>
+      <a href="../index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

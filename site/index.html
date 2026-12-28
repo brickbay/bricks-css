@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bricks-css · shared CSS for Brickbay bricks</title>
+<meta name="description" content="bricks-css is the shared CSS layer for Brickbay UI: 49 semantic --bb-* tokens, an opt-in base reset, four theme skins, scoped component stylesheets for 36 bricks, and 18 SVG icons.">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="bricks-css/base/base.css">
+<link rel="stylesheet" href="bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="bricks-css/themes/material.css">
+<link rel="stylesheet" href="bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="bricks-css/components/button.css">
+<link rel="stylesheet" href="bricks-css/components/badge.css">
+<link rel="stylesheet" href="bricks-css/components/panel.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="home">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="docs/index.html">docs</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="content">
+    <section class="hero">
+      <p class="eyebrow">brickbay · css foundation</p>
+      <h1>Shared CSS for every <span class="hl">Brickbay brick</span></h1>
+      <p class="lede">
+        <code>bricks-css</code> is the styling floor under <code>bricks-html</code> and
+        <code>bricks-react</code>: 49 semantic <code>--bb-*</code> tokens, an opt-in
+        <code>.bb-base</code> reset, four theme skins, scoped component CSS for all 36 bricks,
+        and 18 raw SVG icons. Copy it, pin it, and the same <code>.bb-*</code> classes style
+        every brick.
+      </p>
+      <div class="cta">
+        <a class="bb-button bb-button--primary bb-button--lg" href="docs/index.html">Get started</a>
+        <a class="bb-button bb-button--lg" href="docs/components/index.html">Components gallery</a>
+        <a class="bb-button bb-button--ghost bb-button--lg" href="https://github.com/brickbay/bricks-css">View source</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>49</b> tokens</span>
+        <span class="chip"><b>4</b> skins</span>
+        <span class="chip"><b>36</b> component stylesheets</span>
+        <span class="chip"><b>18</b> icons</span>
+        <span class="chip"><b>light-dark()</b> native</span>
+        <span class="chip"><b>0</b> runtime JS</span>
+      </div>
+    </section>
+
+    <section class="prose section">
+      <h2>What it is</h2>
+      <p>
+        <code>bricks-css</code> is a plain CSS and SVG asset repo — <strong>not a brick</strong>:
+        it has no <code>brick.json</code>, no manifest, and no runtime code. Every brick in
+        <code>bricks-html</code> and <code>bricks-react</code> emits the same
+        <code>.bb-*</code> class names, so any markup from either repo works with these
+        stylesheets.
+      </p>
+      <div class="cards two">
+        <div class="card">
+          <b>Semantic tokens first</b>
+          <span>One <code>--bb-*</code> token set for color, type, spacing, radii, shadows, and motion. Component CSS never hardcodes colors and never defines tokens.</span>
+        </div>
+        <div class="card">
+          <b>Light/dark built in</b>
+          <span>Tokens use <code>color-scheme: light dark</code> and <code>light-dark()</code>, so UIs follow the OS by default and <code>data-bb-theme</code> forces a scheme.</span>
+        </div>
+        <div class="card">
+          <b>Four skins, one contract</b>
+          <span><code>bricks</code>, <code>shadcn</code>, <code>material</code>, and <code>bootstrap</code> each redefine the full 49-token set under <code>:root[data-bb-skin]</code>.</span>
+        </div>
+        <div class="card">
+          <b>Scoped component CSS</b>
+          <span>One stylesheet per brick under <code>components/</code>; load only the ones you render. Selectors are <code>.bb-*</code> only, plus <code>@keyframes</code> and media queries.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose section">
+      <h2>Quick start</h2>
+      <p>Copy or pin the repo, load tokens and base, add at most one theme, then load the component CSS you use.</p>
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;!doctype html&gt;
+&lt;html class="bb-base" data-bb-skin="shadcn" data-bb-theme="dark"&gt;
+  &lt;head&gt;
+    &lt;link rel="stylesheet" href="bricks-css/tokens/tokens.css"&gt;
+    &lt;link rel="stylesheet" href="bricks-css/base/base.css"&gt;
+    &lt;link rel="stylesheet" href="bricks-css/themes/shadcn.css"&gt;
+    &lt;link rel="stylesheet" href="bricks-css/components/button.css"&gt;
+    &lt;link rel="stylesheet" href="bricks-css/components/panel.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;button class="bb-button bb-button--primary" type="button"&gt;
+      &lt;span class="bb-button__label"&gt;Save changes&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+      <p>Omit <code>data-bb-skin</code> to keep the <code>tokens.css</code> defaults (the bricks skin); omit <code>data-bb-theme</code> to follow the operating system.</p>
+      <div class="cta">
+        <a class="bb-button bb-button--primary" href="docs/index.html">Read getting started</a>
+        <a class="bb-button" href="docs/customize/index.html">Customize a skin</a>
+      </div>
+    </section>
+
+    <section class="prose section">
+      <h2>Start here</h2>
+      <div class="cards two">
+        <a class="card" href="docs/index.html">
+          <b>Getting started</b>
+          <span>File layout, how to load CSS, how <code>data-bb-skin</code> and <code>data-bb-theme</code> work, and example markup.</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="card" href="docs/color/index.html">
+          <b>Color</b>
+          <span>Every color token with light/dark swatches, a live Customize panel, generated CSS, and a four-skin preview row.</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="card" href="docs/themes/index.html">
+          <b>Themes &amp; skins</b>
+          <span>Live skin and light/dark switcher, per-skin token tables, and snippets for loading theme CSS.</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="card" href="docs/components/index.html">
+          <b>Components gallery</b>
+          <span>Live, interactive examples of all 36 components with canonical <code>.bb-*</code> markup and class summaries.</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="card" href="docs/typography/index.html">
+          <b>Typography &amp; spacing</b>
+          <span>Font stacks, text scale, spacing steps, radii, shadows, and transition tokens with visual samples.</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="card" href="docs/icons/index.html">
+          <b>Icons</b>
+          <span>All 18 raw 24×24 stroke icons with copy-name buttons, plus sprite usage with <code>&lt;use href&gt;</code>.</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="prose section">
+      <h2>Repos and sites</h2>
+      <div class="cards two">
+        <a class="card" href="https://github.com/brickbay/bricks-css">
+          <b>bricks-css ↗</b>
+          <span>This repo: tokens, base reset, four themes, 36 component stylesheets, 18 icons, and tests.</span>
+          <span class="arrow">github.com/brickbay/bricks-css</span>
+        </a>
+        <a class="card" href="https://brickbay.github.io/bricks-html/">
+          <b>bricks-html ↗</b>
+          <span>Pure HTML render functions with canonical <code>.bb-*</code> markup, ARIA, and demo behavior. Source: <code>brickbay/bricks-html</code>.</span>
+          <span class="arrow">brickbay.github.io/bricks-html</span>
+        </a>
+        <a class="card" href="https://brickbay.github.io/bricks-react/">
+          <b>bricks-react ↗</b>
+          <span>Native React components styled by these skins. Source: <code>brickbay/bricks-react</code>.</span>
+          <span class="arrow">brickbay.github.io/bricks-react</span>
+        </a>
+        <a class="card" href="https://github.com/brickbay/bricks-css/tree/main/components">
+          <b>Component CSS source ↗</b>
+          <span>Read the 36 stylesheets and the four theme files directly in the repository.</span>
+          <span class="arrow">components/ &amp; themes/</span>
+        </a>
+      </div>
+      <p>
+        Repositories:
+        <a href="https://github.com/brickbay/bricks-css">brickbay/bricks-css</a> ·
+        <a href="https://github.com/brickbay/bricks-html">brickbay/bricks-html</a> ·
+        <a href="https://github.com/brickbay/bricks-react">brickbay/bricks-react</a>.
+        Sites:
+        <a href="https://brickbay.github.io/bricks-css/">bricks-css</a> ·
+        <a href="https://brickbay.github.io/bricks-html/">bricks-html</a> ·
+        <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>.
+      </p>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="index.html">home</a>
+      <a href="docs/index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

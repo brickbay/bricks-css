@@ -24,7 +24,8 @@ Shared styling layer for the Brickbay UI bricks: semantic `--bb-*` tokens, an op
 | [`themes/bootstrap.css`](themes/bootstrap.css) | Bootstrap 5 skin (`#0d6efd` primary, `#ffffff` background, `#212529` foreground, `#dee2e6` border, radius `0.375rem`) |
 | [`components/<brick>.css`](components/) | One scoped stylesheet per brick for all 36 bricks |
 | [`icons/<name>.svg`](icons/) + [`icons/icons.svg`](icons/icons.svg) | 18 raw 24x24 stroke icons and an SVG sprite with `<symbol id="bb-icon-<name>">` |
-| [`tests/`](tests/) | Node test suite asserting token, theme, component, and icon coverage |
+| [`site/`](site/) + [`scripts/build-site.mjs`](scripts/build-site.mjs) | Static docs site source and the zero-dependency build script that assembles `_site/` |
+| [`tests/`](tests/) | Node test suite asserting token, theme, component, icon, and docs-site coverage |
 
 ## Usage
 
@@ -198,6 +199,23 @@ Or reference the sprite (each `<symbol id="bb-icon-<name>" viewBox="0 0 24 24">`
 - `bricks-html` (`bricks/<brick>/`) and `bricks-react` (`packages/<brick>/`) copy or pin `bricks-css` and keep identical component names, `.bb-*` classes, and token names, so markup from either repo works with the same stylesheets.
 - Bricks never ship CSS files themselves; apps load `tokens/tokens.css`, `base/base.css`, one optional theme from `themes/`, and the component CSS files they use.
 
+## Site
+
+Docs site: **https://brickbay.github.io/bricks-css/**
+
+The static docs live in [`site/`](site/) (plain multi-page HTML, shared `site/assets/site.css` and `site/assets/site.js`, no external requests). `scripts/build-site.mjs` (Node ESM, no dependencies) builds the deployable output into `_site/`: it copies `site/`, copies `tokens/`, `base/`, `themes/`, `components/`, and `icons/` into `_site/bricks-css/` so the pages dogfood and link to the real stylesheets, copies `assets/logo.svg` to `_site/assets/logo.svg`, and generates `_site/assets/theme-data.js` from the theme files for the themes page token tables.
+
+```sh
+npm run build:site          # build _site/
+node scripts/build-site.mjs --out /tmp/bricks-css-site   # build into another directory
+make site-build             # same as npm run build:site
+make site-serve             # build, then serve _site/ on http://localhost:8080
+```
+
+Pages: landing (`index.html`), getting started (`docs/index.html`), color swatches + live Customize panel (`docs/color/`), themes & skins with live switcher and per-skin token tables (`docs/themes/`), typography (`docs/typography/`), spacing/radii/shadows (`docs/spacing/`), the 36-component gallery with live demos (`docs/components/`), base reset (`docs/base/`), icons (`docs/icons/`), and a custom-skin guide (`docs/customize/`).
+
+`.github/workflows/pages.yml` builds with Node 24 (`npm install`, `npm run build:site`) and deploys `_site/` to GitHub Pages on pushes to `main` touching the site, the workflow, `scripts/`, `Makefile`, or `package.json`, plus manual dispatch.
+
 ## Development
 
 Requirements: Node 24+ (CI uses Node 24) and npm.
@@ -214,8 +232,9 @@ Test coverage (`tests/`):
 
 - `tests/css.test.ts` — every token from the shared contract is defined once in `tokens/tokens.css`; `color-scheme: light dark`, `light-dark()` values, and `data-bb-theme` rules exist; each theme defines the full token set under `:root[data-bb-skin="<name>"]` with `light-dark()`; the bricks theme matches `tokens.css` exactly; theme palette anchors match the contract; every `var(--bb-*)` reference resolves against `tokens.css`; only `tokens.css` and theme presets define tokens; all 36 component CSS files exist and use only `.bb-*` selectors; `base/base.css` uses only `.bb-*`; the 7 new components cover every contract class and state hook and hardcode no colors; no `brick.json` exists.
 - `tests/icons.test.ts` — 18 raw SVGs plus the sprite exist, raw SVGs are 24x24 `currentColor` stroke icons, existing path data matches `bricks-ui`, and the sprite has a `bb-icon-<name>` symbol for every icon.
+- `tests/site.test.ts` — runs `scripts/build-site.mjs --out <temp dir>` and checks the built pages and copied CSS/icons/assets exist, the generated theme data has all 4 skins × 49 tokens, every component has a gallery section and stylesheet, every internal link/asset/anchor resolves, `site/assets/skins-preview.css` mirrors the theme files token-for-token, and the docs pages make no external `http(s)` asset requests.
 
-CI (`.github/workflows/ci.yml`) runs on Node 24: `npm install`, `npm run typecheck`, and `node --test` on Ubuntu, macOS, and Windows.
+CI (`.github/workflows/ci.yml`) runs on Node 24: `npm install`, `npm run typecheck`, and `node --test` on Ubuntu, macOS, and Windows. The Pages workflow (`.github/workflows/pages.yml`) builds and deploys the docs site.
 
 ## Repository layout
 
@@ -228,9 +247,11 @@ bricks-css/
   icons/<name>.svg              # 18 raw icons
   icons/icons.svg               # sprite with <symbol id="bb-icon-<name>">
   assets/                       # logo and badges
-  tests/{css,icons}.test.ts, tests/helpers.ts
+  site/                         # static docs site source
+  scripts/build-site.mjs        # assembles _site/ (copies site/, CSS/icons, theme data)
+  tests/{css,icons,site}.test.ts, tests/helpers.ts
   package.json, tsconfig.json, Makefile, .gitignore
-  .github/workflows/ci.yml
+  .github/workflows/{ci,pages}.yml
   README.md
 ```
 

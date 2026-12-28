@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · bricks-css</title>
+<meta name="description" content="Live examples of all 36 bricks-css components using canonical .bb-* markup, class summaries, and working dialog, drawer, tabs, accordion, dropdown, popover, tooltip, and toast demos.">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="../../bricks-css/base/base.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="../../bricks-css/themes/material.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="../../bricks-css/components/accordion.css">
+<link rel="stylesheet" href="../../bricks-css/components/avatar.css">
+<link rel="stylesheet" href="../../bricks-css/components/badge.css">
+<link rel="stylesheet" href="../../bricks-css/components/breadcrumb.css">
+<link rel="stylesheet" href="../../bricks-css/components/button.css">
+<link rel="stylesheet" href="../../bricks-css/components/checkbox.css">
+<link rel="stylesheet" href="../../bricks-css/components/description-list.css">
+<link rel="stylesheet" href="../../bricks-css/components/dialog.css">
+<link rel="stylesheet" href="../../bricks-css/components/divider.css">
+<link rel="stylesheet" href="../../bricks-css/components/drawer.css">
+<link rel="stylesheet" href="../../bricks-css/components/dropdown-menu.css">
+<link rel="stylesheet" href="../../bricks-css/components/empty-state.css">
+<link rel="stylesheet" href="../../bricks-css/components/field.css">
+<link rel="stylesheet" href="../../bricks-css/components/icon-button.css">
+<link rel="stylesheet" href="../../bricks-css/components/input.css">
+<link rel="stylesheet" href="../../bricks-css/components/kbd.css">
+<link rel="stylesheet" href="../../bricks-css/components/list.css">
+<link rel="stylesheet" href="../../bricks-css/components/notice.css">
+<link rel="stylesheet" href="../../bricks-css/components/page-intro.css">
+<link rel="stylesheet" href="../../bricks-css/components/pagination.css">
+<link rel="stylesheet" href="../../bricks-css/components/panel.css">
+<link rel="stylesheet" href="../../bricks-css/components/popover.css">
+<link rel="stylesheet" href="../../bricks-css/components/progress.css">
+<link rel="stylesheet" href="../../bricks-css/components/radio.css">
+<link rel="stylesheet" href="../../bricks-css/components/section-heading.css">
+<link rel="stylesheet" href="../../bricks-css/components/select.css">
+<link rel="stylesheet" href="../../bricks-css/components/skeleton.css">
+<link rel="stylesheet" href="../../bricks-css/components/skip-link.css">
+<link rel="stylesheet" href="../../bricks-css/components/spinner.css">
+<link rel="stylesheet" href="../../bricks-css/components/switch.css">
+<link rel="stylesheet" href="../../bricks-css/components/table.css">
+<link rel="stylesheet" href="../../bricks-css/components/tabs.css">
+<link rel="stylesheet" href="../../bricks-css/components/text-link.css">
+<link rel="stylesheet" href="../../bricks-css/components/textarea.css">
+<link rel="stylesheet" href="../../bricks-css/components/toast.css">
+<link rel="stylesheet" href="../../bricks-css/components/tooltip.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs navigation">
+      <div class="nav-group">
+        <div class="group">overview</div>
+        <a href="../index.html">Getting started</a>
+        <a href="../color/index.html">Color</a>
+        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../typography/index.html">Typography</a>
+        <a href="../spacing/index.html">Spacing &amp; effects</a>
+        <a href="../base/index.html">Base reset</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">assets</div>
+        <a class="active" aria-current="page" href="index.html">Components</a>
+        <a href="../icons/index.html">Icons</a>
+      </div>
+      <div class="filter">
+        <input class="filter-input" type="search" data-component-filter placeholder="Filter 36 components" aria-label="Filter components">
+      </div>
+      <p class="filter-empty" data-filter-empty hidden>No components match.</p>
+      <div class="nav-group">
+        <div class="group">actions &amp; links</div>
+        <a href="#button" data-comp="button">Button</a>
+        <a href="#icon-button" data-comp="icon-button">Icon button</a>
+        <a href="#text-link" data-comp="text-link">Text link</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">forms</div>
+        <a href="#input" data-comp="input">Input</a>
+        <a href="#textarea" data-comp="textarea">Textarea</a>
+        <a href="#select" data-comp="select">Select</a>
+        <a href="#checkbox" data-comp="checkbox">Checkbox</a>
+        <a href="#radio" data-comp="radio">Radio</a>
+        <a href="#switch" data-comp="switch">Switch</a>
+        <a href="#field" data-comp="field">Field</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">display &amp; content</div>
+        <a href="#badge" data-comp="badge">Badge</a>
+        <a href="#avatar" data-comp="avatar">Avatar</a>
+        <a href="#kbd" data-comp="kbd">Kbd</a>
+        <a href="#description-list" data-comp="description-list">Description list</a>
+        <a href="#list" data-comp="list">List</a>
+        <a href="#table" data-comp="table">Table</a>
+        <a href="#divider" data-comp="divider">Divider</a>
+        <a href="#skeleton" data-comp="skeleton">Skeleton</a>
+        <a href="#spinner" data-comp="spinner">Spinner</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">navigation</div>
+        <a href="#breadcrumb" data-comp="breadcrumb">Breadcrumb</a>
+        <a href="#pagination" data-comp="pagination">Pagination</a>
+        <a href="#tabs" data-comp="tabs">Tabs</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">feedback</div>
+        <a href="#notice" data-comp="notice">Notice</a>
+        <a href="#toast" data-comp="toast">Toast</a>
+        <a href="#progress" data-comp="progress">Progress</a>
+        <a href="#empty-state" data-comp="empty-state">Empty state</a>
+        <a href="#skip-link" data-comp="skip-link">Skip link</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">overlay &amp; disclosure</div>
+        <a href="#dialog" data-comp="dialog">Dialog</a>
+        <a href="#drawer" data-comp="drawer">Drawer</a>
+        <a href="#dropdown-menu" data-comp="dropdown-menu">Dropdown menu</a>
+        <a href="#popover" data-comp="popover">Popover</a>
+        <a href="#tooltip" data-comp="tooltip">Tooltip</a>
+        <a href="#accordion" data-comp="accordion">Accordion</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">layout &amp; structure</div>
+        <a href="#panel" data-comp="panel">Panel</a>
+        <a href="#page-intro" data-comp="page-intro">Page intro</a>
+        <a href="#section-heading" data-comp="section-heading">Section heading</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">guides</div>
+        <a href="../customize/index.html">Customize a skin</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">sites</div>
+        <a class="ext" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="ext" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+        <a class="ext" href="https://github.com/brickbay/bricks-css">GitHub</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / components</nav>
+      <h1>Components</h1>
+      <p class="lead">
+        Live examples of all 36 bricks-css components. Every demo uses the real component
+        stylesheets from <code>bricks-css/components/</code> and canonical <code>.bb-*</code>
+        markup matching what <code>bricks-html</code> and <code>bricks-react</code> render.
+      </p>
+      <p>
+        Use the filter in the sidebar to find a component, switch skins and light/dark in the top
+        bar to re-tokenize every preview, and try the interactive demos: dialog, drawer, dropdown
+        menu, popover, tabs, accordion, tooltip, and toast. The component CSS is cosmetic only —
+        the behavior you see here is demo JavaScript in <code>site/assets/site.js</code> bound to
+        the <code>data-bb-*</code> hooks.
+      </p>
+    </div>
+
+    <div class="prose">
+      <h2 id="g-actions">Actions &amp; Links</h2>
+    </div>
+
+    <section class="comp" id="button" data-comp="button">
+      <div class="prose">
+        <h3>Button</h3>
+        <p>Action button with variants, sizes, disabled/loading states, and an optional spinner. Renders a <code>&lt;button&gt;</code> with <code>.bb-button__label</code> wrapping the text.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-button</code> <code>.bb-button--default</code> <code>.bb-button--primary</code> <code>.bb-button--danger</code> <code>.bb-button--ghost</code> <code>.bb-button--sm</code> <code>.bb-button--md</code> <code>.bb-button--lg</code> <code>.bb-button__spinner</code> <code>.bb-button__label</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row">
+    <button class="bb-button bb-button--default bb-button--md" type="button"><span class="bb-button__label">Default</span></button>
+    <button class="bb-button bb-button--primary bb-button--md" type="button"><span class="bb-button__label">Primary</span></button>
+    <button class="bb-button bb-button--danger bb-button--md" type="button"><span class="bb-button__label">Delete</span></button>
+    <button class="bb-button bb-button--ghost bb-button--md" type="button"><span class="bb-button__label">Ghost</span></button>
+  </div>
+  <div class="demo-row" style="margin-top: 12px;">
+    <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Small</span></button>
+    <button class="bb-button bb-button--primary bb-button--lg" type="button"><span class="bb-button__label">Large</span></button>
+    <button class="bb-button bb-button--primary bb-button--md" type="button" disabled><span class="bb-button__label">Disabled</span></button>
+    <button class="bb-button bb-button--primary bb-button--md" type="button" disabled aria-busy="true"><span class="bb-button__spinner" aria-hidden="true"></span><span class="bb-button__label">Saving…</span></button>
+    <button class="bb-button bb-button--md" type="button" aria-label="Search"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="bb-button__label">With icon</span></button>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="icon-button" data-comp="icon-button">
+      <div class="prose">
+        <h3>Icon button</h3>
+        <p>Icon-only button with variants and sizes; the accessible name comes from <code>aria-label</code>. Adds <code>aria-pressed</code> for toggles and a spinner while loading.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-icon-button</code> <code>.bb-icon-button--default</code> <code>.bb-icon-button--primary</code> <code>.bb-icon-button--danger</code> <code>.bb-icon-button--ghost</code> <code>.bb-icon-button--sm</code> <code>.bb-icon-button--md</code> <code>.bb-icon-button--lg</code> <code>.bb-icon-button__spinner</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row">
+    <button class="bb-icon-button bb-icon-button--default bb-icon-button--md" type="button" aria-label="Search"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button class="bb-icon-button bb-icon-button--primary bb-icon-button--md" type="button" aria-label="Add item"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="bb-icon-button bb-icon-button--danger bb-icon-button--md" type="button" aria-label="Delete item"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="bb-icon-button bb-icon-button--ghost bb-icon-button--md" type="button" aria-label="More actions"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+    <button class="bb-icon-button bb-icon-button--default bb-icon-button--sm" type="button" aria-label="Menu"><svg class="bb-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button class="bb-icon-button bb-icon-button--default bb-icon-button--lg" type="button" aria-label="Account"><svg class="bb-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+    <button class="bb-icon-button bb-icon-button--default bb-icon-button--md" type="button" aria-label="Toggle light mode" aria-pressed="true"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+    <button class="bb-icon-button bb-icon-button--primary bb-icon-button--md" type="button" aria-label="Saving" aria-busy="true" disabled><span class="bb-icon-button__spinner" aria-hidden="true"></span></button>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="text-link" data-comp="text-link">
+      <div class="prose">
+        <h3>Text link</h3>
+        <p>Inline link with a default primary style, a <code>--subtle</code> muted variant, external-link attributes, and <code>aria-current="page"</code>.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-text-link</code> <code>.bb-text-link--subtle</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row">
+    <a class="bb-text-link" href="#text-link">Read the docs</a>
+    <a class="bb-text-link bb-text-link--subtle" href="#text-link">Subtle link</a>
+    <a class="bb-text-link" href="#text-link" aria-current="page">Current page</a>
+    <a class="bb-text-link" href="https://brickbay.github.io/bricks-css/" target="_blank" rel="noopener noreferrer">External link ↗</a>
+  </div>
+</div>
+    </section>
+
+    <div class="prose">
+      <h2 id="g-forms">Forms</h2>
+    </div>
+
+    <section class="comp" id="input" data-comp="input">
+      <div class="prose">
+        <h3>Input</h3>
+        <p>Text input styled by the shared control rules; <code>--invalid</code> flips the border to danger and pairs with <code>aria-invalid</code>.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-input</code> <code>.bb-input--invalid</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-grid">
+    <div class="bb-field">
+      <label class="bb-field__label" for="demo-input-name">Full name</label>
+      <input class="bb-input" id="demo-input-name" name="name" type="text" placeholder="Ada Lovelace">
+    </div>
+    <div class="bb-field bb-field--invalid">
+      <label class="bb-field__label" for="demo-input-email">Email<span class="bb-field__required" aria-hidden="true"> *</span></label>
+      <input class="bb-input bb-input--invalid" id="demo-input-email" name="email" type="email" value="not-an-email" required aria-invalid="true" aria-describedby="demo-input-email-hint">
+      <p class="bb-field__hint" id="demo-input-email-hint">We only use this for receipts.</p>
+    </div>
+    <div class="bb-field">
+      <label class="bb-field__label" for="demo-input-disabled">Disabled</label>
+      <input class="bb-input" id="demo-input-disabled" type="text" value="Locked value" disabled>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="textarea" data-comp="textarea">
+      <div class="prose">
+        <h3>Textarea</h3>
+        <p>Multi-line text control built on the shared input base with resize enabled and a <code>--invalid</code> modifier.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-textarea</code> <code>.bb-textarea--invalid</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-grid">
+    <div class="bb-field">
+      <label class="bb-field__label" for="demo-textarea-notes">Notes</label>
+      <textarea class="bb-textarea" id="demo-textarea-notes" name="notes" rows="3" placeholder="Add a note for your team">Resize me vertically; the textarea keeps the shared control styling.</textarea>
+    </div>
+    <div class="bb-field bb-field--invalid">
+      <label class="bb-field__label" for="demo-textarea-error">Summary<span class="bb-field__required" aria-hidden="true"> *</span></label>
+      <textarea class="bb-textarea bb-textarea--invalid" id="demo-textarea-error" rows="3" required aria-invalid="true" aria-describedby="demo-textarea-error-msg">Too short</textarea>
+      <p class="bb-field__error" id="demo-textarea-error-msg" role="alert">Summary must be at least 20 characters.</p>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="select" data-comp="select">
+      <div class="prose">
+        <h3>Select</h3>
+        <p>Native <code>&lt;select&gt;</code> with a CSS-drawn chevron, optional disabled placeholder, and a <code>--invalid</code> modifier.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-select</code> <code>.bb-select--invalid</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-grid">
+    <div class="bb-field">
+      <label class="bb-field__label" for="demo-select-plan">Plan</label>
+      <select class="bb-select" id="demo-select-plan" name="plan">
+        <option value="" disabled>Choose a plan…</option>
+        <option value="starter">Starter</option>
+        <option value="team" selected>Team</option>
+        <option value="enterprise">Enterprise</option>
+      </select>
+    </div>
+    <div class="bb-field bb-field--invalid">
+      <label class="bb-field__label" for="demo-select-invalid">Region<span class="bb-field__required" aria-hidden="true"> *</span></label>
+      <select class="bb-select bb-select--invalid" id="demo-select-invalid" required aria-invalid="true" aria-describedby="demo-select-invalid-err">
+        <option value="" disabled selected>Choose a region…</option>
+        <option value="eu">Europe</option>
+        <option value="us">United States</option>
+      </select>
+      <p class="bb-field__error" id="demo-select-invalid-err" role="alert">Select a region to continue.</p>
+    </div>
+    <div class="bb-field">
+      <label class="bb-field__label" for="demo-select-disabled">Disabled</label>
+      <select class="bb-select" id="demo-select-disabled" disabled>
+        <option selected>Not available</option>
+      </select>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="checkbox" data-comp="checkbox">
+      <div class="prose">
+        <h3>Checkbox</h3>
+        <p>Checkbox plus label text in a flex label row, with <code>--invalid</code> and native disabled/required support.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-checkbox</code> <code>.bb-checkbox__label</code> <code>.bb-checkbox__input</code> <code>.bb-checkbox__text</code> <code>.bb-checkbox--invalid</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row" style="align-items: flex-start; gap: 22px;">
+    <div class="bb-checkbox">
+      <label class="bb-checkbox__label" for="demo-checkbox-terms"><input class="bb-checkbox__input" id="demo-checkbox-terms" name="terms" type="checkbox" value="on" checked><span class="bb-checkbox__text">Email me product updates</span></label>
+    </div>
+    <div class="bb-checkbox">
+      <label class="bb-checkbox__label" for="demo-checkbox-news"><input class="bb-checkbox__input" id="demo-checkbox-news" name="news" type="checkbox" value="on"><span class="bb-checkbox__text">Weekly digest</span></label>
+    </div>
+    <div class="bb-checkbox bb-checkbox--invalid">
+      <label class="bb-checkbox__label" for="demo-checkbox-invalid"><input class="bb-checkbox__input" id="demo-checkbox-invalid" name="agree" type="checkbox" value="on" required aria-invalid="true" aria-describedby="demo-checkbox-invalid-err"><span class="bb-checkbox__text">I accept the terms</span></label>
+      <p class="bb-field__error" id="demo-checkbox-invalid-err" role="alert">Required to continue.</p>
+    </div>
+    <div class="bb-checkbox">
+      <label class="bb-checkbox__label" for="demo-checkbox-disabled"><input class="bb-checkbox__input" id="demo-checkbox-disabled" type="checkbox" value="on" disabled><span class="bb-checkbox__text">Disabled option</span></label>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="radio" data-comp="radio">
+      <div class="prose">
+        <h3>Radio</h3>
+        <p>Radio control plus label, grouped by <code>name</code>, with <code>--invalid</code> and native disabled support.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-radio</code> <code>.bb-radio__label</code> <code>.bb-radio__input</code> <code>.bb-radio__text</code> <code>.bb-radio--invalid</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row" style="align-items: flex-start; gap: 22px;">
+    <div class="bb-radio">
+      <label class="bb-radio__label" for="demo-radio-starter"><input class="bb-radio__input" id="demo-radio-starter" name="demo-radio-plan" type="radio" value="starter" checked><span class="bb-radio__text">Starter</span></label>
+    </div>
+    <div class="bb-radio">
+      <label class="bb-radio__label" for="demo-radio-team"><input class="bb-radio__input" id="demo-radio-team" name="demo-radio-plan" type="radio" value="team"><span class="bb-radio__text">Team</span></label>
+    </div>
+    <div class="bb-radio">
+      <label class="bb-radio__label" for="demo-radio-enterprise"><input class="bb-radio__input" id="demo-radio-enterprise" name="demo-radio-plan" type="radio" value="enterprise" disabled><span class="bb-radio__text">Enterprise (disabled)</span></label>
+    </div>
+    <div class="bb-radio bb-radio--invalid">
+      <label class="bb-radio__label" for="demo-radio-invalid"><input class="bb-radio__input" id="demo-radio-invalid" name="demo-radio-billing" type="radio" value="manual" required aria-invalid="true" aria-describedby="demo-radio-invalid-err"><span class="bb-radio__text">Manual billing</span></label>
+      <p class="bb-field__error" id="demo-radio-invalid-err" role="alert">Pick a billing method.</p>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="switch" data-comp="switch">
+      <div class="prose">
+        <h3>Switch</h3>
+        <p>Native checkbox with <code>role="switch"</code> drawn as a track and thumb; supports <code>--invalid</code> and disabled.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-switch</code> <code>.bb-switch__label</code> <code>.bb-switch__input</code> <code>.bb-switch__track</code> <code>.bb-switch__thumb</code> <code>.bb-switch__text</code> <code>.bb-switch--invalid</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row" style="align-items: flex-start; gap: 22px;">
+    <div class="bb-switch">
+      <label class="bb-switch__label" for="demo-switch-updates"><input class="bb-switch__input" id="demo-switch-updates" name="updates" type="checkbox" role="switch" value="on" checked><span class="bb-switch__track" aria-hidden="true"><span class="bb-switch__thumb"></span></span><span class="bb-switch__text">Email updates</span></label>
+    </div>
+    <div class="bb-switch">
+      <label class="bb-switch__label" for="demo-switch-beta"><input class="bb-switch__input" id="demo-switch-beta" name="beta" type="checkbox" role="switch" value="on"><span class="bb-switch__track" aria-hidden="true"><span class="bb-switch__thumb"></span></span><span class="bb-switch__text">Beta features</span></label>
+    </div>
+    <div class="bb-switch bb-switch--invalid">
+      <label class="bb-switch__label" for="demo-switch-invalid"><input class="bb-switch__input" id="demo-switch-invalid" name="consent" type="checkbox" role="switch" value="on" required aria-invalid="true" aria-describedby="demo-switch-invalid-err"><span class="bb-switch__track" aria-hidden="true"><span class="bb-switch__thumb"></span></span><span class="bb-switch__text">Analytics consent</span></label>
+      <p class="bb-field__error" id="demo-switch-invalid-err" role="alert">Consent is required.</p>
+    </div>
+    <div class="bb-switch">
+      <label class="bb-switch__label" for="demo-switch-disabled"><input class="bb-switch__input" id="demo-switch-disabled" type="checkbox" role="switch" value="on" disabled><span class="bb-switch__track" aria-hidden="true"><span class="bb-switch__thumb"></span></span><span class="bb-switch__text">Disabled</span></label>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="field" data-comp="field">
+      <div class="prose">
+        <h3>Field</h3>
+        <p>Form-field wrapper: label, optional required mark, hint, control, and error message with <code>role="alert"</code>; <code>--invalid</code> follows the error.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-field</code> <code>.bb-field__label</code> <code>.bb-field__required</code> <code>.bb-field__hint</code> <code>.bb-field__error</code> <code>.bb-field--invalid</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-grid">
+    <div class="bb-field">
+      <label class="bb-field__label" for="demo-field-workspace">Workspace name<span class="bb-field__required" aria-hidden="true"> *</span></label>
+      <p class="bb-field__hint" id="demo-field-workspace-hint">Shown in the sidebar and invites.</p>
+      <input class="bb-input" id="demo-field-workspace" type="text" value="Brickbay" required aria-describedby="demo-field-workspace-hint">
+    </div>
+    <div class="bb-field bb-field--invalid">
+      <label class="bb-field__label" for="demo-field-slug">Workspace URL<span class="bb-field__required" aria-hidden="true"> *</span></label>
+      <input class="bb-input bb-input--invalid" id="demo-field-slug" type="text" value="My Workspace!" required aria-invalid="true" aria-describedby="demo-field-slug-hint demo-field-slug-error">
+      <p class="bb-field__hint" id="demo-field-slug-hint">Lowercase letters, numbers, and hyphens only.</p>
+      <p class="bb-field__error" id="demo-field-slug-error" role="alert">Only lowercase letters, numbers, and hyphens are allowed.</p>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <div class="prose">
+      <h2 id="g-display">Display &amp; Content</h2>
+    </div>
+
+    <section class="comp" id="badge" data-comp="badge">
+      <div class="prose">
+        <h3>Badge</h3>
+        <p>Compact status label with neutral plus info, success, warning, and danger tones.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-badge</code> <code>.bb-badge--neutral</code> <code>.bb-badge--info</code> <code>.bb-badge--success</code> <code>.bb-badge--warning</code> <code>.bb-badge--danger</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row">
+    <span class="bb-badge bb-badge--neutral">Neutral</span>
+    <span class="bb-badge bb-badge--info">Info</span>
+    <span class="bb-badge bb-badge--success">Success</span>
+    <span class="bb-badge bb-badge--warning">Warning</span>
+    <span class="bb-badge bb-badge--danger">Danger</span>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="avatar" data-comp="avatar">
+      <div class="prose">
+        <h3>Avatar</h3>
+        <p>Circular avatar with a fallback initials span or an image, three sizes, and an optional status dot (online, offline, busy, away).</p>
+        <p class="classes"><span>Classes</span> <code>.bb-avatar</code> <code>.bb-avatar--sm</code> <code>.bb-avatar--md</code> <code>.bb-avatar--lg</code> <code>.bb-avatar__image</code> <code>.bb-avatar__fallback</code> <code>.bb-avatar__status</code> <code>.bb-avatar__status--online</code> <code>.bb-avatar__status--offline</code> <code>.bb-avatar__status--busy</code> <code>.bb-avatar__status--away</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row" style="gap: 18px;">
+    <span class="bb-avatar bb-avatar--sm" data-bb-status="online"><span class="bb-avatar__fallback" role="img" aria-label="Ada Lovelace">AL</span><span class="bb-avatar__status bb-avatar__status--online" aria-label="online"></span></span>
+    <span class="bb-avatar bb-avatar--md" data-bb-status="away"><span class="bb-avatar__fallback" role="img" aria-label="Grace Hopper">GH</span><span class="bb-avatar__status bb-avatar__status--away" aria-label="away"></span></span>
+    <span class="bb-avatar bb-avatar--lg" data-bb-status="busy"><span class="bb-avatar__fallback" role="img" aria-label="Margaret Hamilton">MH</span><span class="bb-avatar__status bb-avatar__status--busy" aria-label="busy"></span></span>
+    <span class="bb-avatar bb-avatar--lg" data-bb-status="offline"><img class="bb-avatar__image" src="../../assets/mark.svg" alt="Brickbay"><span class="bb-avatar__status bb-avatar__status--offline" aria-label="offline"></span></span>
+    <span class="bb-avatar bb-avatar--md"><span class="bb-avatar__fallback" role="img" aria-label="No status">NS</span></span>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="kbd" data-comp="kbd">
+      <div class="prose">
+        <h3>Kbd</h3>
+        <p>Keyboard key caps joined by a <code>+</code> separator; the separator is hidden from assistive tech.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-kbd-group</code> <code>.bb-kbd</code> <code>.bb-kbd__plus</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row" style="gap: 20px;">
+    <span class="bb-kbd-group"><kbd class="bb-kbd">Ctrl</kbd><span class="bb-kbd__plus" aria-hidden="true">+</span><kbd class="bb-kbd">K</kbd></span>
+    <span class="bb-kbd-group"><kbd class="bb-kbd">⌘</kbd><span class="bb-kbd__plus" aria-hidden="true">+</span><kbd class="bb-kbd">Enter</kbd></span>
+    <span class="bb-kbd-group"><kbd class="bb-kbd">Shift</kbd><span class="bb-kbd__plus" aria-hidden="true">+</span><kbd class="bb-kbd">?</kbd></span>
+    <span class="bb-kbd-group"><kbd class="bb-kbd">Esc</kbd></span>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="description-list" data-comp="description-list">
+      <div class="prose">
+        <h3>Description list</h3>
+        <p>Term/description grid in a <code>&lt;dl&gt;</code>; each item wraps a <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code> in <code>.bb-description-list__item</code> and stacks under 40rem.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-description-list</code> <code>.bb-description-list__item</code> <code>.bb-description-list__term</code> <code>.bb-description-list__description</code></p>
+      </div>
+      <div class="preview">
+  <dl class="bb-description-list">
+    <div class="bb-description-list__item"><dt class="bb-description-list__term">Plan</dt><dd class="bb-description-list__description">Team — 10 seats</dd></div>
+    <div class="bb-description-list__item"><dt class="bb-description-list__term">Billing email</dt><dd class="bb-description-list__description">billing@example.com</dd></div>
+    <div class="bb-description-list__item"><dt class="bb-description-list__term">Renews</dt><dd class="bb-description-list__description">March 14, 2027</dd></div>
+  </dl>
+</div>
+    </section>
+
+    <section class="comp" id="list" data-comp="list">
+      <div class="prose">
+        <h3>List</h3>
+        <p>Plain or ordered list with tokenized markers and a standalone <code>.bb-list__empty</code> message for empty data.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-list</code> <code>.bb-list--ordered</code> <code>.bb-list__item</code> <code>.bb-list__empty</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-grid">
+    <ul class="bb-list">
+      <li class="bb-list__item">Tokens</li>
+      <li class="bb-list__item">Base reset</li>
+      <li class="bb-list__item">Component CSS</li>
+    </ul>
+    <ol class="bb-list bb-list--ordered">
+      <li class="bb-list__item">Load tokens.css</li>
+      <li class="bb-list__item">Load base.css</li>
+      <li class="bb-list__item">Load component CSS</li>
+    </ol>
+    <p class="bb-list__empty">No items match this filter.</p>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="table" data-comp="table">
+      <div class="prose">
+        <h3>Table</h3>
+        <p>Scrollable table wrapper (focusable region) around a semantic table with caption, head, rows, numeric cells, and an empty cell.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-table-wrap</code> <code>.bb-table</code> <code>.bb-table__caption</code> <code>.bb-table__head</code> <code>.bb-table__body</code> <code>.bb-table__row</code> <code>.bb-table__cell</code> <code>.bb-table__cell--numeric</code> <code>.bb-table__empty</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-col" style="align-items: stretch; gap: 14px;">
+    <div class="bb-table-wrap" role="region" tabindex="0" aria-label="Team members">
+      <table class="bb-table">
+        <caption class="bb-table__caption">Team members</caption>
+        <thead class="bb-table__head"><tr><th scope="col" class="bb-table__cell">Name</th><th scope="col" class="bb-table__cell">Role</th><th scope="col" class="bb-table__cell bb-table__cell--numeric">Seats</th></tr></thead>
+        <tbody class="bb-table__body">
+          <tr class="bb-table__row"><td class="bb-table__cell">Ada Lovelace</td><td class="bb-table__cell">Engineering</td><td class="bb-table__cell bb-table__cell--numeric">3</td></tr>
+          <tr class="bb-table__row"><td class="bb-table__cell">Grace Hopper</td><td class="bb-table__cell">Platform</td><td class="bb-table__cell bb-table__cell--numeric">5</td></tr>
+          <tr class="bb-table__row"><td class="bb-table__cell">Margaret Hamilton</td><td class="bb-table__cell">Reliability</td><td class="bb-table__cell bb-table__cell--numeric">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bb-table-wrap" role="region" tabindex="0" aria-label="Archived projects">
+      <table class="bb-table">
+        <caption class="bb-table__caption">Archived projects</caption>
+        <thead class="bb-table__head"><tr><th scope="col" class="bb-table__cell">Project</th><th scope="col" class="bb-table__cell bb-table__cell--numeric">Seats</th></tr></thead>
+        <tbody class="bb-table__body"><tr class="bb-table__row"><td class="bb-table__empty" colspan="2">No archived projects</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="divider" data-comp="divider">
+      <div class="prose">
+        <h3>Divider</h3>
+        <p>Horizontal rule, or a labelled separator with a centred label and lines drawn on both sides.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-divider</code> <code>.bb-divider--labelled</code> <code>.bb-divider__label</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-col" style="align-items: stretch; width: 100%;">
+    <p style="margin: 0;">Content above a plain rule</p>
+    <hr class="bb-divider">
+    <div class="bb-divider bb-divider--labelled" role="separator" aria-label="or"><span class="bb-divider__label" aria-hidden="true">or continue with</span></div>
+    <p style="margin: 0;">Content below the labelled divider</p>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="skeleton" data-comp="skeleton">
+      <div class="prose">
+        <h3>Skeleton</h3>
+        <p>Loading placeholder bars, blocks, and circles with a shimmer animation that stops under reduced motion.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-skeleton-group</code> <code>.bb-skeleton</code> <code>.bb-skeleton--text</code> <code>.bb-skeleton--block</code> <code>.bb-skeleton--circle</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row" style="align-items: flex-start; gap: 28px;">
+    <div class="bb-skeleton-group" aria-hidden="true" style="width: 14rem;">
+      <span class="bb-skeleton bb-skeleton--text"></span>
+      <span class="bb-skeleton bb-skeleton--text"></span>
+      <span class="bb-skeleton bb-skeleton--text" style="width:60%"></span>
+    </div>
+    <div class="bb-skeleton-group" aria-hidden="true" style="width: 10rem;">
+      <span class="bb-skeleton bb-skeleton--block"></span>
+    </div>
+    <div class="bb-skeleton-group" aria-hidden="true">
+      <span class="bb-skeleton bb-skeleton--circle"></span>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="spinner" data-comp="spinner">
+      <div class="prose">
+        <h3>Spinner</h3>
+        <p>CSS-only loading ring in three sizes, with a visually hidden label when it needs a status role.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-spinner</code> <code>.bb-spinner--sm</code> <code>.bb-spinner--md</code> <code>.bb-spinner--lg</code> <code>.bb-spinner__ring</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-row" style="gap: 18px;">
+    <span class="bb-spinner bb-spinner--sm" aria-hidden="true"><span class="bb-spinner__ring" aria-hidden="true"></span></span>
+    <span class="bb-spinner bb-spinner--md" aria-hidden="true"><span class="bb-spinner__ring" aria-hidden="true"></span></span>
+    <span class="bb-spinner bb-spinner--lg" aria-hidden="true"><span class="bb-spinner__ring" aria-hidden="true"></span></span>
+    <span class="bb-spinner bb-spinner--md" role="status"><span class="bb-spinner__ring" aria-hidden="true"></span><span class="bb-visually-hidden">Loading</span></span>
+    <span class="demo-note" style="margin: 0;">decorative · labelled</span>
+  </div>
+</div>
+    </section>
+
+    <div class="prose">
+      <h2 id="g-nav">Navigation</h2>
+    </div>
+
+    <section class="comp" id="breadcrumb" data-comp="breadcrumb">
+      <div class="prose">
+        <h3>Breadcrumb</h3>
+        <p>Semantic breadcrumb navigation with an ordered list, separators hidden from assistive tech, and <code>aria-current="page"</code> on the last item.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-breadcrumb</code> <code>.bb-breadcrumb__list</code> <code>.bb-breadcrumb__item</code> <code>.bb-breadcrumb__separator</code> <code>.bb-breadcrumb__link</code> <code>.bb-breadcrumb__current</code></p>
+      </div>
+      <div class="preview">
+  <nav class="bb-breadcrumb" aria-label="Breadcrumb">
+    <ol class="bb-breadcrumb__list">
+      <li class="bb-breadcrumb__item"><a class="bb-breadcrumb__link" href="#breadcrumb">Home</a></li>
+      <li class="bb-breadcrumb__item"><span class="bb-breadcrumb__separator" aria-hidden="true">/</span><a class="bb-breadcrumb__link" href="#breadcrumb">Projects</a></li>
+      <li class="bb-breadcrumb__item"><span class="bb-breadcrumb__separator" aria-hidden="true">/</span><a class="bb-breadcrumb__link" href="#breadcrumb">Brickbay</a></li>
+      <li class="bb-breadcrumb__item"><span class="bb-breadcrumb__separator" aria-hidden="true">/</span><span class="bb-breadcrumb__current" aria-current="page">Components</span></li>
+    </ol>
+  </nav>
+</div>
+    </section>
+
+    <section class="comp" id="pagination" data-comp="pagination">
+      <div class="prose">
+        <h3>Pagination</h3>
+        <p>Page navigation list with Previous/Next edges, current page, and gap ellipses; controls are buttons or links when you pass <code>hrefFor</code>.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-pagination</code> <code>.bb-pagination__list</code> <code>.bb-pagination__item</code> <code>.bb-pagination__item--gap</code> <code>.bb-pagination__page</code> <code>.bb-pagination__edge</code> <code>.bb-pagination__current</code> <code>.bb-pagination__ellipsis</code></p>
+      </div>
+      <div class="preview">
+  <nav class="bb-pagination" aria-label="Pagination">
+    <ul class="bb-pagination__list">
+      <li class="bb-pagination__item"><button class="bb-pagination__page bb-pagination__edge" type="button" data-page="2" aria-label="Previous">Previous</button></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page" type="button" data-page="1">1</button></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page" type="button" data-page="2">2</button></li>
+      <li class="bb-pagination__item"><span class="bb-pagination__page bb-pagination__current" aria-current="page">3</span></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page" type="button" data-page="4">4</button></li>
+      <li class="bb-pagination__item bb-pagination__item--gap" aria-hidden="true"><span class="bb-pagination__ellipsis">...</span></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page" type="button" data-page="8">8</button></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page bb-pagination__edge" type="button" data-page="4" aria-label="Next">Next</button></li>
+    </ul>
+  </nav>
+  <nav class="bb-pagination" aria-label="Pagination (first page)" style="margin-top: 12px;">
+    <ul class="bb-pagination__list">
+      <li class="bb-pagination__item"><span class="bb-pagination__page bb-pagination__edge" aria-disabled="true">Previous</span></li>
+      <li class="bb-pagination__item"><span class="bb-pagination__page bb-pagination__current" aria-current="page">1</span></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page" type="button" data-page="2">2</button></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page" type="button" data-page="3">3</button></li>
+      <li class="bb-pagination__item"><button class="bb-pagination__page bb-pagination__edge" type="button" data-page="2" aria-label="Next">Next</button></li>
+    </ul>
+  </nav>
+</div>
+    </section>
+
+    <section class="comp" id="tabs" data-comp="tabs">
+      <div class="prose">
+        <h3>Tabs</h3>
+        <p>ARIA tablist with triggers and panels, roving tabindex, disabled tabs, and a vertical layout via <code>data-bb-orientation="vertical"</code>. The demo below is wired by site JS.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-tabs</code> <code>.bb-tabs__list</code> <code>.bb-tabs__trigger</code> <code>.bb-tabs__trigger--active</code> <code>.bb-tabs__trigger--disabled</code> <code>.bb-tabs__panel</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-col" style="align-items: stretch; gap: 20px;">
+    <div class="bb-tabs" id="demo-tabs" data-bb-tabs data-bb-activation="automatic" data-bb-orientation="horizontal">
+      <div class="bb-tabs__list" role="tablist" aria-orientation="horizontal">
+        <button type="button" class="bb-tabs__trigger bb-tabs__trigger--active" role="tab" id="demo-tabs-tab-overview" aria-controls="demo-tabs-panel-overview" aria-selected="true" tabindex="0" data-bb-tab="overview">Overview</button>
+        <button type="button" class="bb-tabs__trigger" role="tab" id="demo-tabs-tab-usage" aria-controls="demo-tabs-panel-usage" aria-selected="false" tabindex="-1" data-bb-tab="usage">Usage</button>
+        <button type="button" class="bb-tabs__trigger" role="tab" id="demo-tabs-tab-api" aria-controls="demo-tabs-panel-api" aria-selected="false" tabindex="-1" data-bb-tab="api">API</button>
+        <button type="button" class="bb-tabs__trigger bb-tabs__trigger--disabled" role="tab" id="demo-tabs-tab-disabled" aria-controls="demo-tabs-panel-disabled" aria-selected="false" tabindex="-1" data-bb-tab="disabled" disabled aria-disabled="true">Disabled</button>
+      </div>
+      <div class="bb-tabs__panel" role="tabpanel" id="demo-tabs-panel-overview" aria-labelledby="demo-tabs-tab-overview" tabindex="0" data-bb-tab-panel="overview">Overview panel. Click or use ← → Home End to switch tabs.</div>
+      <div class="bb-tabs__panel" role="tabpanel" id="demo-tabs-panel-usage" aria-labelledby="demo-tabs-tab-usage" tabindex="0" data-bb-tab-panel="usage" hidden>Usage panel. Selected state moves the <code>--active</code> class, <code>aria-selected</code>, tabindex, and the hidden panel.</div>
+      <div class="bb-tabs__panel" role="tabpanel" id="demo-tabs-panel-api" aria-labelledby="demo-tabs-tab-api" tabindex="0" data-bb-tab-panel="api" hidden>API panel. Each trigger has <code>data-bb-tab</code> and each panel <code>data-bb-tab-panel</code>.</div>
+      <div class="bb-tabs__panel" role="tabpanel" id="demo-tabs-panel-disabled" aria-labelledby="demo-tabs-tab-disabled" tabindex="0" data-bb-tab-panel="disabled" hidden>Disabled panel.</div>
+    </div>
+
+    <div class="bb-tabs" id="demo-tabs-vertical" data-bb-tabs data-bb-activation="automatic" data-bb-orientation="vertical">
+      <div class="bb-tabs__list" role="tablist" aria-orientation="vertical">
+        <button type="button" class="bb-tabs__trigger bb-tabs__trigger--active" role="tab" id="demo-tabs-v-tab-account" aria-controls="demo-tabs-v-panel-account" aria-selected="true" tabindex="0" data-bb-tab="account">Account</button>
+        <button type="button" class="bb-tabs__trigger" role="tab" id="demo-tabs-v-tab-security" aria-controls="demo-tabs-v-panel-security" aria-selected="false" tabindex="-1" data-bb-tab="security">Security</button>
+      </div>
+      <div class="bb-tabs__panel" role="tabpanel" id="demo-tabs-v-panel-account" aria-labelledby="demo-tabs-v-tab-account" tabindex="0" data-bb-tab-panel="account">Vertical layout: <code>data-bb-orientation="vertical"</code>.</div>
+      <div class="bb-tabs__panel" role="tabpanel" id="demo-tabs-v-panel-security" aria-labelledby="demo-tabs-v-tab-security" tabindex="0" data-bb-tab-panel="security" hidden>Use ↑ ↓ Home End to move between vertical tabs.</div>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <div class="prose">
+      <h2 id="g-feedback">Feedback</h2>
+    </div>
+
+    <section class="comp" id="notice" data-comp="notice">
+      <div class="prose">
+        <h3>Notice</h3>
+        <p>Inline status block with an icon, title, and body in four tones; warning and danger use <code>role="alert"</code>, info and success use <code>role="status"</code>.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-notice</code> <code>.bb-notice--info</code> <code>.bb-notice--success</code> <code>.bb-notice--warning</code> <code>.bb-notice--danger</code> <code>.bb-notice__icon</code> <code>.bb-notice__content</code> <code>.bb-notice__title</code> <code>.bb-notice__body</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-col" style="align-items: stretch;">
+    <div class="bb-notice bb-notice--info" role="status"><svg class="bb-icon bb-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="bb-notice__content"><p class="bb-notice__title">Heads up</p><div class="bb-notice__body">A new version of bricks-css is available.</div></div></div>
+    <div class="bb-notice bb-notice--success" role="status"><svg class="bb-icon bb-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div class="bb-notice__content"><p class="bb-notice__title">Saved</p><div class="bb-notice__body">Your workspace settings were updated.</div></div></div>
+    <div class="bb-notice bb-notice--warning" role="alert"><svg class="bb-icon bb-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div class="bb-notice__content"><p class="bb-notice__title">Storage nearly full</p><div class="bb-notice__body">You are using 92% of your plan's storage.</div></div></div>
+    <div class="bb-notice bb-notice--danger" role="alert"><svg class="bb-icon bb-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div class="bb-notice__content"><p class="bb-notice__title">Payment failed</p><div class="bb-notice__body">Update your billing details to keep the workspace active.</div></div></div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="toast" data-comp="toast">
+      <div class="prose">
+        <h3>Toast</h3>
+        <p>Compact feedback card with the same four tones, a dismiss button hook (<code>data-bb-toast-dismiss</code>), and the demo below dismisses on click.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-toast</code> <code>.bb-toast--info</code> <code>.bb-toast--success</code> <code>.bb-toast--warning</code> <code>.bb-toast--danger</code> <code>.bb-toast__icon</code> <code>.bb-toast__content</code> <code>.bb-toast__title</code> <code>.bb-toast__body</code> <code>.bb-toast__close</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-col" style="align-items: stretch;">
+    <div class="bb-toast bb-toast--success" role="status"><svg class="bb-icon bb-toast__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div class="bb-toast__content"><p class="bb-toast__title">Saved</p><div class="bb-toast__body">Your changes were saved.</div></div><button type="button" class="bb-toast__close" data-bb-toast-dismiss aria-label="Dismiss"><svg class="bb-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="bb-toast bb-toast--danger" role="alert"><svg class="bb-icon bb-toast__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div class="bb-toast__content"><p class="bb-toast__title">Upload failed</p><div class="bb-toast__body">The file is larger than 10 MB.</div></div><button type="button" class="bb-toast__close" data-bb-toast-dismiss aria-label="Dismiss"><svg class="bb-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="bb-toast bb-toast--info" role="status"><svg class="bb-icon bb-toast__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="bb-toast__content"><p class="bb-toast__title">Sync complete</p><div class="bb-toast__body">Not dismissible: notice no close button.</div></div></div>
+  </div>
+  <p class="demo-note">Click a close button to dismiss the toast (site JS listens for <code>data-bb-toast-dismiss</code>).</p>
+</div>
+    </section>
+
+    <section class="comp" id="progress" data-comp="progress">
+      <div class="prose">
+        <h3>Progress</h3>
+        <p>Progress bar with a label/value header and native <code>&lt;progress&gt;</code>; an indeterminate modifier is available for unknown totals.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-progress</code> <code>.bb-progress__header</code> <code>.bb-progress__label</code> <code>.bb-progress__value</code> <code>.bb-progress__bar</code> <code>.bb-progress__bar--indeterminate</code></p>
+      </div>
+      <div class="preview">
+  <div class="demo-col" style="align-items: stretch; gap: 16px;">
+    <div class="bb-progress">
+      <div class="bb-progress__header"><span class="bb-progress__label">Uploading files</span><span class="bb-progress__value">60%</span></div>
+      <progress class="bb-progress__bar" value="60" max="100" aria-label="Uploading files"></progress>
+    </div>
+    <div class="bb-progress">
+      <div class="bb-progress__header"><span class="bb-progress__label">Storage</span></div>
+      <progress class="bb-progress__bar" value="92" max="100" aria-label="Storage"></progress>
+    </div>
+    <div class="bb-progress">
+      <div class="bb-progress__header"><span class="bb-progress__label">Preparing export</span></div>
+      <progress class="bb-progress__bar bb-progress__bar--indeterminate" aria-label="Preparing export"></progress>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="empty-state" data-comp="empty-state">
+      <div class="prose">
+        <h3>Empty state</h3>
+        <p>Dashed placeholder with an icon, title, description, and action row for empty collections.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-empty-state</code> <code>.bb-empty-state__icon</code> <code>.bb-empty-state__title</code> <code>.bb-empty-state__description</code> <code>.bb-empty-state__actions</code></p>
+      </div>
+      <div class="preview">
+  <div class="bb-empty-state">
+    <div class="bb-empty-state__icon"><svg class="bb-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+    <p class="bb-empty-state__title">No projects found</p>
+    <p class="bb-empty-state__description">Try a different search term, or clear the filters to see everything in this workspace.</p>
+    <div class="bb-empty-state__actions">
+      <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">New project</span></button>
+      <button class="bb-button bb-button--sm" type="button"><span class="bb-button__label">Clear filters</span></button>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="comp" id="skip-link" data-comp="skip-link">
+      <div class="prose">
+        <h3>Skip link</h3>
+        <p>Focus-revealed skip link: fixed at the top-left, hidden with a transform until <code>:focus</code>. The card below traps it in a preview containing block so Tab reveals it in place.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-skip-link</code></p>
+      </div>
+      <div class="preview preview-skip">
+  <p class="demo-note" style="margin: 0;">Press <kbd>Tab</kbd> to focus the skip link; inside this preview it is contained by the card, so it slides in at the top-left. In a normal page it is fixed to the viewport top-left.</p>
+  <a class="bb-skip-link" href="#skip-link">Skip to content</a>
+</div>
+    </section>
+
+    <div class="prose">
+      <h2 id="g-overlay">Overlay &amp; Disclosure</h2>
+    </div>
+
+    <section class="comp" id="dialog" data-comp="dialog">
+      <div class="prose">
+        <h3>Dialog</h3>
+        <p>Native <code>&lt;dialog&gt;</code> with a panel, header, close form, body, footer, and three sizes. The demo button calls <code>showModal()</code> and the close form / Escape / backdrop close it.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-dialog</code> <code>.bb-dialog--sm</code> <code>.bb-dialog--md</code> <code>.bb-dialog--lg</code> <code>.bb-dialog__panel</code> <code>.bb-dialog__header</code> <code>.bb-dialog__title</code> <code>.bb-dialog__close-form</code> <code>.bb-dialog__close</code> <code>.bb-dialog__body</code> <code>.bb-dialog__footer</code></p>
+      </div>
+      <div class="preview">
+  <button class="bb-button bb-button--primary" type="button" id="demo-dialog-open" data-bb-dialog-open="demo-dialog"><span class="bb-button__label">Open dialog</span></button>
+  <p class="demo-note">Calls <code>showModal()</code>; close with the × button, Cancel/Delete (form <code>method="dialog"</code>), Escape, or a backdrop click.</p>
+  <dialog class="bb-dialog bb-dialog--md" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="bb-dialog__panel">
+      <header class="bb-dialog__header">
+        <h2 class="bb-dialog__title" id="demo-dialog-title">Delete workspace</h2>
+        <form method="dialog" class="bb-dialog__close-form"><button type="submit" class="bb-dialog__close" aria-label="Close"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></form>
+      </header>
+      <div class="bb-dialog__body">
+        <p>This permanently deletes the workspace, its projects, and all API keys. This action cannot be undone.</p>
+      </div>
+      <footer class="bb-dialog__footer">
+        <form method="dialog"><button class="bb-button bb-button--md" type="submit"><span class="bb-button__label">Cancel</span></button></form>
+        <form method="dialog"><button class="bb-button bb-button--danger bb-button--md" type="submit"><span class="bb-button__label">Delete workspace</span></button></form>
+      </footer>
+    </div>
+  </dialog>
+</div>
+    </section>
+
+    <section class="comp" id="drawer" data-comp="drawer">
+      <div class="prose">
+        <h3>Drawer</h3>
+        <p>Native <code>&lt;dialog&gt;</code> fixed to the viewport with a sliding panel on the left, right, top, or bottom edge. The demo opens a right-side drawer with <code>showModal()</code>.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-drawer</code> <code>.bb-drawer--left</code> <code>.bb-drawer--right</code> <code>.bb-drawer--top</code> <code>.bb-drawer--bottom</code> <code>.bb-drawer__panel</code> <code>.bb-drawer__header</code> <code>.bb-drawer__title</code> <code>.bb-drawer__close-form</code> <code>.bb-drawer__close</code> <code>.bb-drawer__body</code> <code>.bb-drawer__footer</code></p>
+      </div>
+      <div class="preview">
+  <button class="bb-button bb-button--primary" type="button" id="demo-drawer-open" data-bb-drawer-open="demo-drawer"><span class="bb-button__label">Open drawer</span></button>
+  <p class="demo-note">Right-side <code>.bb-drawer--right</code>; swap the modifier for <code>--left</code>, <code>--top</code>, or <code>--bottom</code>. Closes via the × form, Escape, or the backdrop.</p>
+  <dialog class="bb-drawer bb-drawer--right" id="demo-drawer" aria-labelledby="demo-drawer-title">
+    <div class="bb-drawer__panel">
+      <header class="bb-drawer__header">
+        <h2 class="bb-drawer__title" id="demo-drawer-title">Filters</h2>
+        <form method="dialog" class="bb-drawer__close-form"><button type="submit" class="bb-drawer__close" aria-label="Close"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></form>
+      </header>
+      <div class="bb-drawer__body">
+        <p>Narrow results by status and owner. Drawer bodies scroll independently of the page.</p>
+        <div class="bb-switch" style="margin-top: 12px;">
+          <label class="bb-switch__label" for="demo-drawer-active"><input class="bb-switch__input" id="demo-drawer-active" type="checkbox" role="switch" checked><span class="bb-switch__track" aria-hidden="true"><span class="bb-switch__thumb"></span></span><span class="bb-switch__text">Only active projects</span></label>
+        </div>
+      </div>
+      <footer class="bb-drawer__footer">
+        <form method="dialog"><button class="bb-button bb-button--md" type="submit"><span class="bb-button__label">Reset</span></button></form>
+        <form method="dialog"><button class="bb-button bb-button--primary bb-button--md" type="submit"><span class="bb-button__label">Apply filters</span></button></form>
+      </footer>
+    </div>
+  </dialog>
+</div>
+    </section>
+
+    <section class="comp" id="dropdown-menu" data-comp="dropdown-menu">
+      <div class="prose">
+        <h3>Dropdown menu</h3>
+        <p>Menu button pattern: trigger with a CSS chevron and an absolutely positioned menu with items, separators, danger items, and alignment modifiers. Site JS handles open/close and arrow keys.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-dropdown</code> <code>.bb-dropdown__trigger</code> <code>.bb-dropdown__menu</code> <code>.bb-dropdown__menu--start</code> <code>.bb-dropdown__menu--end</code> <code>.bb-dropdown__separator</code> <code>.bb-dropdown__item</code> <code>.bb-dropdown__item--danger</code></p>
+      </div>
+      <div class="preview" style="min-height: 210px;">
+  <div class="bb-dropdown" id="demo-dropdown" data-bb-dropdown>
+    <button type="button" class="bb-dropdown__trigger" id="demo-dropdown-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="demo-dropdown-menu" data-bb-dropdown-trigger>Actions</button>
+    <div class="bb-dropdown__menu bb-dropdown__menu--start" id="demo-dropdown-menu" role="menu" aria-labelledby="demo-dropdown-trigger" data-bb-dropdown-menu hidden>
+      <button type="button" class="bb-dropdown__item" role="menuitem" id="demo-dropdown-item-edit" tabindex="-1" data-bb-dropdown-item="edit">Edit project</button>
+      <button type="button" class="bb-dropdown__item" role="menuitem" id="demo-dropdown-item-duplicate" tabindex="-1" data-bb-dropdown-item="duplicate">Duplicate</button>
+      <div class="bb-dropdown__separator" role="separator"></div>
+      <button type="button" class="bb-dropdown__item bb-dropdown__item--danger" role="menuitem" id="demo-dropdown-item-delete" tabindex="-1" data-bb-dropdown-item="delete">Delete</button>
+      <button type="button" class="bb-dropdown__item" role="menuitem" id="demo-dropdown-item-archived" tabindex="-1" data-bb-dropdown-item="archived" disabled aria-disabled="true">Archived</button>
+    </div>
+  </div>
+  <p class="demo-note">Site JS toggles the menu, supports ↓ ↑ Home End Escape, and closes on outside click or item selection.</p>
+</div>
+    </section>
+
+    <section class="comp" id="popover" data-comp="popover">
+      <div class="prose">
+        <h3>Popover</h3>
+        <p>Trigger plus an absolutely positioned dialog surface with side and align modifiers. Site JS toggles it, closes outside clicks and Escape, and moves focus into the content.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-popover</code> <code>.bb-popover__trigger</code> <code>.bb-popover__content</code> <code>.bb-popover__content--top</code> <code>.bb-popover__content--bottom</code> <code>.bb-popover__content--left</code> <code>.bb-popover__content--right</code> <code>.bb-popover__content--start</code> <code>.bb-popover__content--center</code> <code>.bb-popover__content--end</code></p>
+      </div>
+      <div class="preview" style="min-height: 200px;">
+  <div class="bb-popover" id="demo-popover" data-bb-popover>
+    <button type="button" class="bb-popover__trigger" id="demo-popover-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-popover-content" data-bb-popover-trigger>Share</button>
+    <div class="bb-popover__content bb-popover__content--bottom bb-popover__content--start" id="demo-popover-content" role="dialog" aria-labelledby="demo-popover-trigger" data-bb-popover-content hidden>
+      <p style="margin: 0 0 8px; font-weight: 650;">Share this page</p>
+      <div class="demo-row">
+        <input class="bb-input" type="text" value="https://brickbay.github.io/bricks-css/" aria-label="Share link" style="width: 11rem;">
+        <button class="bb-button bb-button--primary bb-button--sm" type="button"><span class="bb-button__label">Copy</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="demo-note">Site JS opens the popover, moves focus into it, and closes on Escape or outside click.</p>
+</div>
+    </section>
+
+    <section class="comp" id="tooltip" data-comp="tooltip">
+      <div class="prose">
+        <h3>Tooltip</h3>
+        <p>CSS-only hint shown on trigger hover or <code>:focus-visible</code> (and when the wrapper is hovered), linked to its trigger with <code>aria-describedby</code>. No JS is required.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-tooltip</code> <code>.bb-tooltip__trigger</code> <code>.bb-tooltip__content</code> <code>.bb-tooltip__content--top</code> <code>.bb-tooltip__content--bottom</code> <code>.bb-tooltip__content--left</code> <code>.bb-tooltip__content--right</code></p>
+      </div>
+      <div class="preview" style="min-height: 190px; padding-top: 40px;">
+  <div class="demo-row" style="gap: 24px; padding-top: 20px;">
+    <span class="bb-tooltip" id="demo-tooltip-top" data-bb-tooltip>
+      <span class="bb-tooltip__trigger" tabindex="0" aria-describedby="demo-tooltip-top-content" data-bb-tooltip-trigger><button type="button" class="bb-icon-button bb-icon-button--ghost bb-icon-button--md" aria-label="Copy link"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span>
+      <span class="bb-tooltip__content bb-tooltip__content--top" role="tooltip" id="demo-tooltip-top-content" data-bb-tooltip-content>Copy link</span>
+    </span>
+    <span class="bb-tooltip" id="demo-tooltip-bottom" data-bb-tooltip>
+      <span class="bb-tooltip__trigger" tabindex="0" aria-describedby="demo-tooltip-bottom-content" data-bb-tooltip-trigger><button type="button" class="bb-icon-button bb-icon-button--ghost bb-icon-button--md" aria-label="Settings"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></span>
+      <span class="bb-tooltip__content bb-tooltip__content--bottom" role="tooltip" id="demo-tooltip-bottom-content" data-bb-tooltip-content>Settings</span>
+    </span>
+    <span class="bb-tooltip" id="demo-tooltip-right" data-bb-tooltip>
+      <span class="bb-tooltip__trigger" tabindex="0" aria-describedby="demo-tooltip-right-content" data-bb-tooltip-trigger><button type="button" class="bb-icon-button bb-icon-button--ghost bb-icon-button--md" aria-label="More actions"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></span>
+      <span class="bb-tooltip__content bb-tooltip__content--right" role="tooltip" id="demo-tooltip-right-content" data-bb-tooltip-content>More actions</span>
+    </span>
+    <span class="bb-tooltip" id="demo-tooltip-left" data-bb-tooltip>
+      <span class="bb-tooltip__trigger" tabindex="0" aria-describedby="demo-tooltip-left-content" data-bb-tooltip-trigger><button type="button" class="bb-icon-button bb-icon-button--ghost bb-icon-button--md" aria-label="Account"><svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button></span>
+      <span class="bb-tooltip__content bb-tooltip__content--left" role="tooltip" id="demo-tooltip-left-content" data-bb-tooltip-content>Account</span>
+    </span>
+  </div>
+  <p class="demo-note">Hover or focus a trigger. Visibility is CSS-only; side modifiers place the tooltip top, bottom, left, or right.</p>
+</div>
+    </section>
+
+    <section class="comp" id="accordion" data-comp="accordion">
+      <div class="prose">
+        <h3>Accordion</h3>
+        <p>Stacked disclosure items: heading-wrapped trigger buttons with a CSS chevron and labelled region panels. Site JS toggles panels; this demo is single-open and collapsible.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-accordion</code> <code>.bb-accordion__item</code> <code>.bb-accordion__item--open</code> <code>.bb-accordion__item--disabled</code> <code>.bb-accordion__heading</code> <code>.bb-accordion__trigger</code> <code>.bb-accordion__panel</code></p>
+      </div>
+      <div class="preview">
+  <div class="bb-accordion" id="demo-accordion" data-bb-accordion data-bb-multiple="false" data-bb-collapsible="true">
+    <div class="bb-accordion__item bb-accordion__item--open">
+      <h3 class="bb-accordion__heading"><button type="button" class="bb-accordion__trigger" id="demo-accordion-trigger-shipping" aria-expanded="true" aria-controls="demo-accordion-panel-shipping" data-bb-accordion-toggle="shipping">How fast is shipping?</button></h3>
+      <div class="bb-accordion__panel" id="demo-accordion-panel-shipping" role="region" aria-labelledby="demo-accordion-trigger-shipping" data-bb-accordion-panel="shipping">Orders placed before 3pm ship the same business day. Tracking arrives by email as soon as the label is printed.</div>
+    </div>
+    <div class="bb-accordion__item">
+      <h3 class="bb-accordion__heading"><button type="button" class="bb-accordion__trigger" id="demo-accordion-trigger-returns" aria-expanded="false" aria-controls="demo-accordion-panel-returns" data-bb-accordion-toggle="returns">What is the return policy?</button></h3>
+      <div class="bb-accordion__panel" id="demo-accordion-panel-returns" role="region" aria-labelledby="demo-accordion-trigger-returns" data-bb-accordion-panel="returns" hidden>Unused items can be returned within 30 days. Refunds land on the original payment method within five business days.</div>
+    </div>
+    <div class="bb-accordion__item bb-accordion__item--disabled">
+      <h3 class="bb-accordion__heading"><button type="button" class="bb-accordion__trigger" id="demo-accordion-trigger-warranty" aria-expanded="false" aria-controls="demo-accordion-panel-warranty" data-bb-accordion-toggle="warranty" disabled>Warranty details (disabled)</button></h3>
+      <div class="bb-accordion__panel" id="demo-accordion-panel-warranty" role="region" aria-labelledby="demo-accordion-trigger-warranty" data-bb-accordion-panel="warranty" hidden>Disabled items do not toggle.</div>
+    </div>
+  </div>
+  <p class="demo-note">Single-open and collapsible (<code>data-bb-multiple="false" data-bb-collapsible="true"</code>); site JS toggles <code>aria-expanded</code>, the panel <code>hidden</code> attribute, and <code>--open</code>.</p>
+</div>
+    </section>
+
+    <div class="prose">
+      <h2 id="g-layout">Layout &amp; Structure</h2>
+    </div>
+
+    <section class="comp" id="panel" data-comp="panel">
+      <div class="prose">
+        <h3>Panel</h3>
+        <p>Surface with an optional header/title, body, and footer for grouping related content and actions.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-panel</code> <code>.bb-panel__header</code> <code>.bb-panel__title</code> <code>.bb-panel__body</code> <code>.bb-panel__footer</code></p>
+      </div>
+      <div class="preview">
+  <section class="bb-panel" aria-labelledby="demo-panel-title">
+    <header class="bb-panel__header"><h2 class="bb-panel__title" id="demo-panel-title">Billing</h2></header>
+    <div class="bb-panel__body">
+      <p>You are on the Team plan with 10 seats. The next invoice is due on March 14, 2027.</p>
+      <p>Change the plan or update the billing email any time.</p>
+    </div>
+    <footer class="bb-panel__footer">
+      <button class="bb-button bb-button--md" type="button"><span class="bb-button__label">Cancel</span></button>
+      <button class="bb-button bb-button--primary bb-button--md" type="button"><span class="bb-button__label">Save changes</span></button>
+    </footer>
+  </section>
+</div>
+    </section>
+
+    <section class="comp" id="page-intro" data-comp="page-intro">
+      <div class="prose">
+        <h3>Page intro</h3>
+        <p>Page header with title, description, and an action row aligned to the right.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-page-intro</code> <code>.bb-page-intro__text</code> <code>.bb-page-intro__title</code> <code>.bb-page-intro__description</code> <code>.bb-page-intro__actions</code></p>
+      </div>
+      <div class="preview">
+  <header class="bb-page-intro">
+    <div class="bb-page-intro__text">
+      <h1 class="bb-page-intro__title">Projects</h1>
+      <p class="bb-page-intro__description">Everything your team is building, in one place.</p>
+    </div>
+    <div class="bb-page-intro__actions">
+      <button class="bb-button bb-button--primary bb-button--md" type="button"><span class="bb-button__label">New project</span></button>
+    </div>
+  </header>
+</div>
+    </section>
+
+    <section class="comp" id="section-heading" data-comp="section-heading">
+      <div class="prose">
+        <h3>Section heading</h3>
+        <p>Section header with eyebrow, title, description, and actions; supports heading levels 2–4.</p>
+        <p class="classes"><span>Classes</span> <code>.bb-section-heading</code> <code>.bb-section-heading__main</code> <code>.bb-section-heading__eyebrow</code> <code>.bb-section-heading__title</code> <code>.bb-section-heading__description</code> <code>.bb-section-heading__actions</code></p>
+      </div>
+      <div class="preview">
+  <div class="bb-section-heading">
+    <div class="bb-section-heading__main">
+      <p class="bb-section-heading__eyebrow">Usage</p>
+      <h2 class="bb-section-heading__title" id="demo-section-heading-title">Team activity</h2>
+      <p class="bb-section-heading__description">Latest events from your workspace.</p>
+    </div>
+    <div class="bb-section-heading__actions">
+      <button class="bb-button bb-button--sm" type="button"><span class="bb-button__label">Export</span></button>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <div class="prose">
+      <div class="cta">
+        <a class="bb-button bb-button--primary" href="../color/index.html">Tune the palette</a>
+        <a class="bb-button" href="../customize/index.html">Build a skin</a>
+        <a class="bb-button bb-button--ghost" href="../index.html#loading">How to load CSS</a>
+      </div>
+    </div>
+  </main>
+
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <div class="group">on this page</div>
+      <a href="#g-actions">Actions &amp; links</a>
+      <a href="#g-forms">Forms</a>
+      <a href="#g-display">Display &amp; content</a>
+      <a href="#g-nav">Navigation</a>
+      <a href="#g-feedback">Feedback</a>
+      <a href="#g-overlay">Overlay &amp; disclosure</a>
+      <a href="#g-layout">Layout &amp; structure</a>
+      <div class="group">actions &amp; links</div>
+      <a href="#button">Button</a>
+      <a href="#icon-button">Icon button</a>
+      <a href="#text-link">Text link</a>
+            <div class="group">forms</div>
+      <a href="#input">Input</a>
+      <a href="#textarea">Textarea</a>
+      <a href="#select">Select</a>
+      <a href="#checkbox">Checkbox</a>
+      <a href="#radio">Radio</a>
+      <a href="#switch">Switch</a>
+      <a href="#field">Field</a>
+            <div class="group">display &amp; content</div>
+      <a href="#badge">Badge</a>
+      <a href="#avatar">Avatar</a>
+      <a href="#kbd">Kbd</a>
+      <a href="#description-list">Description list</a>
+      <a href="#list">List</a>
+      <a href="#table">Table</a>
+      <a href="#divider">Divider</a>
+      <a href="#skeleton">Skeleton</a>
+      <a href="#spinner">Spinner</a>
+            <div class="group">navigation</div>
+      <a href="#breadcrumb">Breadcrumb</a>
+      <a href="#pagination">Pagination</a>
+      <a href="#tabs">Tabs</a>
+            <div class="group">feedback</div>
+      <a href="#notice">Notice</a>
+      <a href="#toast">Toast</a>
+      <a href="#progress">Progress</a>
+      <a href="#empty-state">Empty state</a>
+      <a href="#skip-link">Skip link</a>
+            <div class="group">overlay &amp; disclosure</div>
+      <a href="#dialog">Dialog</a>
+      <a href="#drawer">Drawer</a>
+      <a href="#dropdown-menu">Dropdown menu</a>
+      <a href="#popover">Popover</a>
+      <a href="#tooltip">Tooltip</a>
+      <a href="#accordion">Accordion</a>
+            <div class="group">layout &amp; structure</div>
+      <a href="#panel">Panel</a>
+      <a href="#page-intro">Page intro</a>
+      <a href="#section-heading">Section heading</a>
+    </nav>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="../../index.html">home</a>
+      <a href="../index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

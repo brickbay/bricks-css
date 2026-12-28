@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icons · bricks-css</title>
+<meta name="description" content="bricks-css icons: 18 raw 24x24 currentColor stroke icons with copy-name buttons, plus the icons.svg sprite with bb-icon-<name> symbols.">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="../../bricks-css/base/base.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="../../bricks-css/themes/material.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs navigation">
+      <div class="nav-group">
+        <div class="group">overview</div>
+        <a href="../index.html">Getting started</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">foundations</div>
+        <a href="../color/index.html">Color</a>
+        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../typography/index.html">Typography</a>
+        <a href="../spacing/index.html">Spacing &amp; effects</a>
+        <a href="../base/index.html">Base reset</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">assets</div>
+        <a href="../components/index.html">Components</a>
+        <a class="active" aria-current="page" href="index.html">Icons</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">guides</div>
+        <a href="../customize/index.html">Customize a skin</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">sites</div>
+        <a class="ext" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="ext" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+        <a class="ext" href="https://github.com/brickbay/bricks-css">GitHub</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / icons</nav>
+      <h1>Icons</h1>
+      <p class="lead">
+        18 raw 24×24 icons plus one sprite. Every icon is
+        <code>fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"</code>,
+        so it tints with text color when inlined or referenced through the sprite.
+      </p>
+      <p>
+        Names: <code>check</code>, <code>x</code>, <code>plus</code>, <code>minus</code>,
+        <code>search</code>, <code>menu</code>, <code>chevron-down</code>,
+        <code>chevron-right</code>, <code>chevron-left</code>, <code>chevron-up</code>,
+        <code>info</code>, <code>alert</code>, <code>loader</code>, <code>more-horizontal</code>,
+        <code>user</code>, <code>sun</code>, <code>moon</code>, <code>monitor</code>.
+      </p>
+
+      <h2 id="grid">Icon grid</h2>
+      <p>Each card previews the raw file from <code>bricks-css/icons/&lt;name&gt;.svg</code> and copies the icon name for use with the sprite. Raw files opened via <code>&lt;img&gt;</code> resolve <code>currentColor</code> to black, so the previews sit on a neutral light tile; the sprite section shows <code>currentColor</code> tinting.</p>
+    </div>
+
+    <div class="icons-grid">
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/check.svg" width="24" height="24" alt=""></span><code>check</code><button type="button" class="copy-btn" data-copy="check" aria-label="Copy icon name check">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/x.svg" width="24" height="24" alt=""></span><code>x</code><button type="button" class="copy-btn" data-copy="x" aria-label="Copy icon name x">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/plus.svg" width="24" height="24" alt=""></span><code>plus</code><button type="button" class="copy-btn" data-copy="plus" aria-label="Copy icon name plus">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/minus.svg" width="24" height="24" alt=""></span><code>minus</code><button type="button" class="copy-btn" data-copy="minus" aria-label="Copy icon name minus">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/search.svg" width="24" height="24" alt=""></span><code>search</code><button type="button" class="copy-btn" data-copy="search" aria-label="Copy icon name search">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/menu.svg" width="24" height="24" alt=""></span><code>menu</code><button type="button" class="copy-btn" data-copy="menu" aria-label="Copy icon name menu">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/chevron-down.svg" width="24" height="24" alt=""></span><code>chevron-down</code><button type="button" class="copy-btn" data-copy="chevron-down" aria-label="Copy icon name chevron-down">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/chevron-right.svg" width="24" height="24" alt=""></span><code>chevron-right</code><button type="button" class="copy-btn" data-copy="chevron-right" aria-label="Copy icon name chevron-right">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/chevron-left.svg" width="24" height="24" alt=""></span><code>chevron-left</code><button type="button" class="copy-btn" data-copy="chevron-left" aria-label="Copy icon name chevron-left">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/chevron-up.svg" width="24" height="24" alt=""></span><code>chevron-up</code><button type="button" class="copy-btn" data-copy="chevron-up" aria-label="Copy icon name chevron-up">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/info.svg" width="24" height="24" alt=""></span><code>info</code><button type="button" class="copy-btn" data-copy="info" aria-label="Copy icon name info">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/alert.svg" width="24" height="24" alt=""></span><code>alert</code><button type="button" class="copy-btn" data-copy="alert" aria-label="Copy icon name alert">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/loader.svg" width="24" height="24" alt=""></span><code>loader</code><button type="button" class="copy-btn" data-copy="loader" aria-label="Copy icon name loader">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/more-horizontal.svg" width="24" height="24" alt=""></span><code>more-horizontal</code><button type="button" class="copy-btn" data-copy="more-horizontal" aria-label="Copy icon name more-horizontal">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/user.svg" width="24" height="24" alt=""></span><code>user</code><button type="button" class="copy-btn" data-copy="user" aria-label="Copy icon name user">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/sun.svg" width="24" height="24" alt=""></span><code>sun</code><button type="button" class="copy-btn" data-copy="sun" aria-label="Copy icon name sun">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/moon.svg" width="24" height="24" alt=""></span><code>moon</code><button type="button" class="copy-btn" data-copy="moon" aria-label="Copy icon name moon">copy name</button></div>
+      <div class="icon-card"><span class="icon-raw"><img src="../../bricks-css/icons/monitor.svg" width="24" height="24" alt=""></span><code>monitor</code><button type="button" class="copy-btn" data-copy="monitor" aria-label="Copy icon name monitor">copy name</button></div>
+    </div>
+
+    <div class="prose">
+      <h2 id="sprite">Sprite usage</h2>
+      <p>
+        <code>icons/icons.svg</code> is a hidden SVG sprite with one
+        <code>&lt;symbol id="bb-icon-&lt;name&gt;" viewBox="0 0 24 24"&gt;</code> per icon. Reference a
+        symbol with <code>&lt;use href="…/icons.svg#bb-icon-&lt;name&gt;"&gt;</code>; the icons below
+        inherit the current text color.
+      </p>
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;!-- Sprite: inherits currentColor, tint with CSS color --&gt;
+&lt;svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true"&gt;
+  &lt;use href="bricks-css/icons/icons.svg#bb-icon-check"&gt;&lt;/use&gt;
+&lt;/svg&gt;
+
+&lt;!-- Raw file (no tinting; currentColor resolves to black) --&gt;
+&lt;img src="bricks-css/icons/check.svg" width="16" height="16" alt="" /&gt;</code></pre></div>
+      <div class="callout tip">
+        <b>Accessibility</b>
+        <p>Icons that decorate adjacent text get <code>aria-hidden="true"</code>. Standalone icon buttons give the <em>button</em> an accessible label (for example <code>aria-label="Search"</code> or a visually hidden span).</p>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="icon-sprite-row" aria-label="All 18 icons from the sprite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-check"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-x"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-plus"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-minus"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-search"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-menu"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-chevron-down"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-chevron-right"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-chevron-left"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-chevron-up"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-info"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-alert"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-loader"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-more-horizontal"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-user"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-sun"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-moon"></use></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="../../bricks-css/icons/icons.svg#bb-icon-monitor"></use></svg>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>Each raw preview above loads <code>bricks-css/icons/&lt;name&gt;.svg</code> directly; grab the sprite here: <a href="../../bricks-css/icons/icons.svg">icons.svg</a>.</p>
+      <div class="pager"><a class="next" href="../customize/index.html"><span class="dir">next</span> Customize a skin</a></div>
+    </div>
+  </main>
+
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <div class="group">on this page</div>
+      <a href="#grid">Icon grid</a>
+      <a href="#sprite">Sprite usage</a>
+    </nav>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="../../index.html">home</a>
+      <a href="../index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

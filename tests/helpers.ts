@@ -10,7 +10,10 @@ export function read(...segments: string[]): string {
 
 export function walk(dir: string, files: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
-    if (entry === "node_modules" || entry === ".git") continue;
+    // _site is the built docs site output; site/ holds docs shell assets
+    // (site.css, skins-preview.css) that are not part of the bricks-css
+    // contract and may mirror theme tokens for scoped previews.
+    if (entry === "node_modules" || entry === ".git" || entry === "_site" || entry === "site") continue;
     const current = path.join(dir, entry);
     if (statSync(current).isDirectory()) walk(current, files);
     else files.push(current);

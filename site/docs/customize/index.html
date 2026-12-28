@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize a skin · bricks-css</title>
+<meta name="description" content="Customize bricks-css: override --bb-* tokens in your app, write a minimal theme file under :root[data-bb-skin], and use the live color panel to generate CSS.">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="../../bricks-css/base/base.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="../../bricks-css/themes/material.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="../../bricks-css/components/button.css">
+<link rel="stylesheet" href="../../bricks-css/components/badge.css">
+<link rel="stylesheet" href="../../bricks-css/components/panel.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs navigation">
+      <div class="nav-group">
+        <div class="group">overview</div>
+        <a href="../index.html">Getting started</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">foundations</div>
+        <a href="../color/index.html">Color</a>
+        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../typography/index.html">Typography</a>
+        <a href="../spacing/index.html">Spacing &amp; effects</a>
+        <a href="../base/index.html">Base reset</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">assets</div>
+        <a href="../components/index.html">Components</a>
+        <a href="../icons/index.html">Icons</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">guides</div>
+        <a class="active" aria-current="page" href="index.html">Customize a skin</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">sites</div>
+        <a class="ext" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="ext" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+        <a class="ext" href="https://github.com/brickbay/bricks-css">GitHub</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / customize</nav>
+      <h1>Customizing / building your own skin</h1>
+      <p class="lead">
+        Component CSS only reads <code>var(--bb-*)</code>; it never defines tokens. That means
+        you can restyle every brick by overriding tokens, either for a single app or as a new
+        named skin that plugs into the same <code>data-bb-skin</code> contract.
+      </p>
+
+      <h2 id="override">Override tokens in your app</h2>
+      <p>
+        Load your own stylesheet after <code>tokens/tokens.css</code> (and after a theme file if
+        you use one), then set the tokens you want on <code>:root</code>. Use
+        <code>light-dark(light, dark)</code> so both schemes keep working with
+        <code>data-bb-theme</code>.
+      </p>
+      <div class="code"><span class="lang">css</span><button class="copy" type="button">copy</button><pre><code>/* app.css — loaded after bricks-css/tokens/tokens.css (and any theme) */
+:root {
+  --bb-color-primary: light-dark(#2563eb, #7aa2ff);
+  --bb-color-primary-hover: light-dark(#1d4ed8, #9db8ff);
+  --bb-color-on-accent: light-dark(#ffffff, #0b1020);
+  --bb-color-focus: light-dark(#2563eb, #7aa2ff);
+  --bb-radius-md: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}</code></pre></div>
+      <div class="callout">
+        <b>Inline vs stylesheet</b>
+        <p>The <a href="../color/index.html#customize">Color panel</a> sets inline variables on <code>:root</code> for instant preview; the generated <code>:root { … }</code> block lists exactly those declarations so you can paste them into your own stylesheet.</p>
+      </div>
+      <p>
+        Prefer a named skin over app-wide overrides when you want to switch palettes at runtime:
+        a skin is selected by attribute, so switching is one <code>dataset</code> write.
+      </p>
+
+      <h2 id="skin">Minimal skin template</h2>
+      <p>
+        A skin is one CSS file scoped to <code>:root[data-bb-skin="&lt;name&gt;"]</code> that
+        redefines the <strong>full 49-token set</strong>. Start by copying
+        <a href="../../bricks-css/themes/bricks.css">themes/bricks.css</a>, rename the attribute
+        value, and change the values you care about. Keep these rules:
+      </p>
+      <ul>
+        <li>Scope every declaration to <code>:root[data-bb-skin="acme"]</code> — never plain <code>:root</code>.</li>
+        <li>Define all 49 tokens (fonts, type scale, spacing, radii, colors, shadows, transition) so no value leaks from another skin.</li>
+        <li>Write color tokens with <code>light-dark(light, dark)</code>; keep <code>--bb-color-on-accent</code> and <code>--bb-color-overlay</code> as plain values only if you need a single value.</li>
+        <li>Never set <code>color-scheme</code> in a theme file: <code>tokens.css</code> and <code>data-bb-theme</code> own it.</li>
+        <li>Only <code>tokens.css</code> and theme files may declare <code>--bb-*</code> tokens; component CSS and base CSS never do.</li>
+      </ul>
+      <div class="code"><span class="lang">css</span><button class="copy" type="button">copy</button><pre><code>/* themes/acme.css — a minimal skin; copy themes/bricks.css for the full list */
+:root[data-bb-skin="acme"] {
+  --bb-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.5;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0.25rem;
+  --bb-radius-md: 0.75rem;
+  --bb-radius-lg: 1rem;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#f7f9fc, #0b1020);
+  --bb-color-surface: light-dark(#ffffff, #141a2e);
+  --bb-color-surface-muted: light-dark(#eef2f9, #1c2440);
+  --bb-color-fg: light-dark(#101828, #e6ecf8);
+  --bb-color-fg-muted: light-dark(#5a6478, #9aa7c2);
+  --bb-color-border: light-dark(#d5dce8, #2c3554);
+  --bb-color-border-strong: light-dark(#8d98ae, #4a567c);
+  --bb-color-focus: light-dark(#2563eb, #7aa2ff);
+  --bb-color-accent: light-dark(#e4eaf5, #232c4a);
+  --bb-color-popover: light-dark(#ffffff, #141a2e);
+  --bb-color-input: light-dark(#c3cde0, #36416a);
+  --bb-color-overlay: rgb(4 8 20 / 0.55);
+  --bb-color-primary: light-dark(#2563eb, #7aa2ff);
+  --bb-color-primary-hover: light-dark(#1d4ed8, #9db8ff);
+  --bb-color-on-accent: light-dark(#ffffff, #0b1020);
+  /* status families: danger / success / warning / info — each with -bg and -fg */
+  --bb-color-danger: light-dark(#c81e1e, #ff8a8a);
+  --bb-color-danger-bg: light-dark(#fdf0f0, #3a1618);
+  --bb-color-danger-fg: light-dark(#7f1d1d, #ffb3b3);
+  --bb-color-success: light-dark(#15803d, #5ee08a);
+  --bb-color-success-bg: light-dark(#eefaf1, #12301f);
+  --bb-color-success-fg: light-dark(#14532d, #86efac);
+  --bb-color-warning: light-dark(#a16207, #f3c04f);
+  --bb-color-warning-bg: light-dark(#fff7e0, #33280d);
+  --bb-color-warning-fg: light-dark(#713f12, #f7d47a);
+  --bb-color-info: light-dark(#1d4ed8, #8ab4ff);
+  --bb-color-info-bg: light-dark(#eef3ff, #14264a);
+  --bb-color-info-fg: light-dark(#1e3a8a, #b7ceff);
+
+  --bb-shadow-sm: 0 1px 2px rgb(10 20 40 / 0.07);
+  --bb-shadow-md: 0 6px 16px rgb(10 20 40 / 0.12);
+  --bb-shadow-lg: 0 16px 38px rgb(10 20 40 / 0.2);
+  --bb-transition: 140ms ease;
+}</code></pre></div>
+      <p>Then load the file after <code>tokens.css</code> and select the skin:</p>
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;link rel="stylesheet" href="bricks-css/tokens/tokens.css"&gt;
+&lt;link rel="stylesheet" href="themes/acme.css"&gt;
+&lt;link rel="stylesheet" href="bricks-css/base/base.css"&gt;
+
+&lt;html class="bb-base" data-bb-skin="acme"&gt;</code></pre></div>
+
+      <h2 id="panel">Use the color panel</h2>
+      <p>
+        For quick experiments, open the <a href="../color/index.html">Color</a> page: the
+        <a href="../color/index.html#customize">Customize panel</a> writes inline variables on
+        <code>:root</code>, previews a full component sample, and generates matching CSS. Change
+        a few colors, copy the generated block, paste it into your skin or app stylesheet, and
+        refine light/dark pairs with <code>light-dark()</code>.
+      </p>
+      <div class="cta">
+        <a class="bb-button bb-button--primary" href="../color/index.html#customize">Open the Customize panel</a>
+        <a class="bb-button" href="../themes/index.html">Compare skins</a>
+      </div>
+      <div class="code"><span class="lang">css</span><button class="copy" type="button">copy</button><pre><code>/* What the color panel generates while you tune tokens */
+:root {
+  --bb-color-primary: #2563eb;
+  --bb-color-bg: #f4f7fb;
+  --bb-radius-md: 0.75rem;
+}</code></pre></div>
+
+      <h2 id="checklist">Checklist</h2>
+      <ul>
+        <li>Load order: <code>tokens.css</code> → one theme → <code>base.css</code> → component CSS → your overrides.</li>
+        <li>Test all four combinations: light and dark (<code>data-bb-theme</code>) with the OS default.</li>
+        <li>Check contrast for <code>--bb-color-on-accent</code> on primary and danger fills.</li>
+        <li>Run the bricks-css test suite if you fork it: it enforces the token contract, <code>.bb-*</code> selectors, and full-skin coverage.</li>
+      </ul>
+      <div class="pager"><a class="next" href="../components/index.html"><span class="dir">next</span> Components gallery</a></div>
+    </div>
+  </main>
+
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <div class="group">on this page</div>
+      <a href="#override">Override tokens</a>
+      <a href="#skin">Minimal skin template</a>
+      <a href="#panel">Use the color panel</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="../../index.html">home</a>
+      <a href="../index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

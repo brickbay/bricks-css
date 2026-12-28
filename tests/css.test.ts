@@ -421,5 +421,5 @@ test("brick.json does not exist anywhere in bricks-css (this repo is not a brick
   const pkg = JSON.parse(read("package.json")) as { private?: boolean; type?: string; scripts?: Record<string, string> };
   assert.equal(pkg.private, true);
   assert.equal(pkg.type, "module");
-  assert.deepEqual(Object.keys(pkg.scripts ?? {}).sort(), ["check", "test", "typecheck"]);
+  assert.deepEqual(Object.keys(pkg.scripts ?? {}).sort(), ["build:site", "check", "test", "typecheck"]);
 });

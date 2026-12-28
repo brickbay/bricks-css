@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacing &amp; effects · bricks-css</title>
+<meta name="description" content="bricks-css spacing, radius, shadow, and transition tokens with visual samples: --bb-space-*, --bb-radius-*, --bb-shadow-*, and --bb-transition.">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="../../bricks-css/base/base.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="../../bricks-css/themes/material.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs navigation">
+      <div class="nav-group">
+        <div class="group">overview</div>
+        <a href="../index.html">Getting started</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">foundations</div>
+        <a href="../color/index.html">Color</a>
+        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../typography/index.html">Typography</a>
+        <a class="active" aria-current="page" href="index.html">Spacing &amp; effects</a>
+        <a href="../base/index.html">Base reset</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">assets</div>
+        <a href="../components/index.html">Components</a>
+        <a href="../icons/index.html">Icons</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">guides</div>
+        <a href="../customize/index.html">Customize a skin</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">sites</div>
+        <a class="ext" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="ext" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+        <a class="ext" href="https://github.com/brickbay/bricks-css">GitHub</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / spacing</nav>
+      <h1>Spacing &amp; effects</h1>
+      <p class="lead">
+        Spacing, corner radii, elevation, and motion are tokens too. These are the defaults
+        from <code>tokens/tokens.css</code>; skins such as <code>material</code> and
+        <code>bootstrap</code> override them (for example radius <code>0.75rem</code> and
+        <code>0.375rem</code> for <code>--bb-radius-md</code>), and the samples update when
+        you switch skins.
+      </p>
+
+      <h2 id="spacing">Spacing scale</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Token</th><th>Default</th><th>Typical use</th></tr>
+          <tr><td><code>--bb-space-1</code></td><td><code>0.25rem</code></td><td>Icon gaps, separators, tight padding</td></tr>
+          <tr><td><code>--bb-space-2</code></td><td><code>0.5rem</code></td><td>Inline gaps between controls</td></tr>
+          <tr><td><code>--bb-space-3</code></td><td><code>0.75rem</code></td><td>Notice padding, table cells, dialog footer</td></tr>
+          <tr><td><code>--bb-space-4</code></td><td><code>1rem</code></td><td>Component padding (buttons, fields, headers)</td></tr>
+          <tr><td><code>--bb-space-5</code></td><td><code>1.5rem</code></td><td>Panel body padding, section gaps</td></tr>
+          <tr><td><code>--bb-space-6</code></td><td><code>2rem</code></td><td>Empty-state padding, large separation</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="viz-row">
+      <div class="viz-item"><span class="viz-box" style="width: var(--bb-space-1); height: 28px;"></span><code>--bb-space-1</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: var(--bb-space-2); height: 28px;"></span><code>--bb-space-2</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: var(--bb-space-3); height: 28px;"></span><code>--bb-space-3</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: var(--bb-space-4); height: 28px;"></span><code>--bb-space-4</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: var(--bb-space-5); height: 28px;"></span><code>--bb-space-5</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: var(--bb-space-6); height: 28px;"></span><code>--bb-space-6</code></div>
+    </div>
+
+    <div class="prose">
+      <h2 id="radius">Radius scale</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Token</th><th>Default</th><th>Typical use</th></tr>
+          <tr><td><code>--bb-radius-sm</code></td><td><code>0.25rem</code></td><td>Menu items, tab triggers, kbd keys</td></tr>
+          <tr><td><code>--bb-radius-md</code></td><td><code>0.5rem</code></td><td>Buttons, inputs, notices, panels, accordions</td></tr>
+          <tr><td><code>--bb-radius-lg</code></td><td><code>0.75rem</code></td><td>Dialogs, panels, tables</td></tr>
+          <tr><td><code>--bb-radius-full</code></td><td><code>9999px</code></td><td>Badges, avatars, switches, progress bars</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="viz-row">
+      <div class="viz-item"><span class="viz-box" style="width: 72px; height: 48px; border-radius: var(--bb-radius-sm);"></span><code>--bb-radius-sm</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: 72px; height: 48px; border-radius: var(--bb-radius-md);"></span><code>--bb-radius-md</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: 72px; height: 48px; border-radius: var(--bb-radius-lg);"></span><code>--bb-radius-lg</code></div>
+      <div class="viz-item"><span class="viz-box" style="width: 72px; height: 48px; border-radius: var(--bb-radius-full);"></span><code>--bb-radius-full</code></div>
+    </div>
+
+    <div class="prose">
+      <h2 id="shadows">Shadows</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Token</th><th>Default</th><th>Used by</th></tr>
+          <tr><td><code>--bb-shadow-sm</code></td><td><code>0 1px 2px rgb(0 0 0 / 0.06)</code></td><td>Panels, cards, switch thumbs</td></tr>
+          <tr><td><code>--bb-shadow-md</code></td><td><code>0 4px 12px rgb(0 0 0 / 0.1)</code></td><td>Dialogs, toasts, tooltips</td></tr>
+          <tr><td><code>--bb-shadow-lg</code></td><td><code>0 12px 32px rgb(0 0 0 / 0.18)</code></td><td>Floating layers: popovers, dropdown menus, drawers</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="viz-row">
+      <div class="viz-item"><span class="viz-shadow" style="box-shadow: var(--bb-shadow-sm);"></span><code>--bb-shadow-sm</code></div>
+      <div class="viz-item"><span class="viz-shadow" style="box-shadow: var(--bb-shadow-md);"></span><code>--bb-shadow-md</code></div>
+      <div class="viz-item"><span class="viz-shadow" style="box-shadow: var(--bb-shadow-lg);"></span><code>--bb-shadow-lg</code></div>
+    </div>
+
+    <div class="prose">
+      <h2 id="transition">Transition</h2>
+      <p>
+        <code>--bb-transition</code> defaults to <code>120ms ease</code> and is used for hover,
+        focus, chevron rotation, and thumb movement. Every component also disables transitions
+        and animations under <code>prefers-reduced-motion: reduce</code>.
+      </p>
+    </div>
+
+    <div class="viz-row">
+      <div class="viz-item"><span class="viz-move" aria-hidden="true"></span><code>hover me · --bb-transition</code></div>
+    </div>
+
+    <div class="prose">
+      <div class="code"><span class="lang">css</span><button class="copy" type="button">copy</button><pre><code>:root {
+  --bb-space-4: 1.125rem;        /* loosen default padding */
+  --bb-radius-md: 0.75rem;       /* rounder controls */
+  --bb-shadow-md: 0 6px 18px rgb(0 0 0 / 0.14);
+  --bb-transition: 160ms ease-out;
+}</code></pre></div>
+      <div class="pager"><a class="next" href="../base/index.html"><span class="dir">next</span> Base reset</a></div>
+    </div>
+  </main>
+
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <div class="group">on this page</div>
+      <a href="#spacing">Spacing scale</a>
+      <a href="#radius">Radius scale</a>
+      <a href="#shadows">Shadows</a>
+      <a href="#transition">Transition</a>
+    </nav>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="../../index.html">home</a>
+      <a href="../index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" class="bb-base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base reset · bricks-css</title>
+<meta name="description" content="The opt-in .bb-base reset in bricks-css: box-sizing, tokenized background and type, zeroed margins, focus-visible ring, .bb-visually-hidden, and reduced-motion handling.">
+<link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../../bricks-css/tokens/tokens.css">
+<link rel="stylesheet" href="../../bricks-css/base/base.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bricks.css">
+<link rel="stylesheet" href="../../bricks-css/themes/shadcn.css">
+<link rel="stylesheet" href="../../bricks-css/themes/material.css">
+<link rel="stylesheet" href="../../bricks-css/themes/bootstrap.css">
+<link rel="stylesheet" href="../../bricks-css/components/button.css">
+<link rel="stylesheet" href="../../bricks-css/components/input.css">
+<link rel="stylesheet" href="../../bricks-css/components/text-link.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="" width="22" height="22"><span>bricks-css</span></a>
+    <nav class="topnav" aria-label="Sites">
+      <a class="cross" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="cross" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="cross" href="https://github.com/brickbay/bricks-css">GitHub</a>
+    </nav>
+    <div class="tools">
+      <label class="skin-picker"><span>skin</span>
+        <select data-skin-select aria-label="Skin">
+          <option value="bricks">bricks</option>
+          <option value="shadcn">shadcn</option>
+          <option value="material">material</option>
+          <option value="bootstrap">bootstrap</option>
+        </select>
+      </label>
+      <div class="theme-toggle" role="group" aria-label="Color scheme">
+        <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" aria-label="Follow system color scheme" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Light color scheme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Dark color scheme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+</header>
+
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs navigation">
+      <div class="nav-group">
+        <div class="group">overview</div>
+        <a href="../index.html">Getting started</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">foundations</div>
+        <a href="../color/index.html">Color</a>
+        <a href="../themes/index.html">Themes &amp; skins</a>
+        <a href="../typography/index.html">Typography</a>
+        <a href="../spacing/index.html">Spacing &amp; effects</a>
+        <a class="active" aria-current="page" href="index.html">Base reset</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">assets</div>
+        <a href="../components/index.html">Components</a>
+        <a href="../icons/index.html">Icons</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">guides</div>
+        <a href="../customize/index.html">Customize a skin</a>
+      </div>
+      <div class="nav-group">
+        <div class="group">sites</div>
+        <a class="ext" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+        <a class="ext" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+        <a class="ext" href="https://github.com/brickbay/bricks-css">GitHub</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">home</a> / <a href="../index.html">docs</a> / base</nav>
+      <h1>Base reset</h1>
+      <p class="lead">
+        <code>base/base.css</code> is opt-in: nothing is styled until the <code>.bb-base</code>
+        class is on <code>&lt;html&gt;</code> or a wrapper. Every selector is scoped to
+        <code>.bb-base</code> and every value comes from a token.
+      </p>
+
+      <h2 id="about">What <code>.bb-base</code> does</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Rule</th><th>Effect</th></tr>
+          <tr><td><code>box-sizing: border-box</code></td><td>Applied to the root element and inherited by all descendants.</td></tr>
+          <tr><td><code>background</code> / <code>color</code></td><td>Set from <code>--bb-color-bg</code> and <code>--bb-color-fg</code>.</td></tr>
+          <tr><td><code>font-family</code> / <code>font-size</code> / <code>line-height</code></td><td>Set from <code>--bb-font-sans</code>, <code>--bb-text-md</code>, and <code>--bb-leading</code>; smoothing enabled.</td></tr>
+          <tr><td>Margin reset</td><td>Zeroes default margins on <code>h1</code>–<code>h6</code>, <code>p</code>, <code>ul</code>, <code>ol</code>, <code>dl</code>, <code>figure</code>, and <code>blockquote</code>.</td></tr>
+          <tr><td>Form controls</td><td><code>button</code>, <code>input</code>, <code>select</code>, and <code>textarea</code> inherit font and color.</td></tr>
+          <tr><td><code>:focus-visible</code></td><td>2px outline in <code>--bb-color-focus</code>, offset 2px.</td></tr>
+          <tr><td><code>.bb-visually-hidden</code></td><td>Screen-reader-only utility (1px clipped box).</td></tr>
+          <tr><td><code>prefers-reduced-motion: reduce</code></td><td>Caps animation and transition durations to 0.01ms and disables smooth scrolling inside <code>.bb-base</code>.</td></tr>
+        </table>
+      </div>
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;html class="bb-base"&gt;
+  &lt;!-- or scope it to a region --&gt;
+  &lt;section class="bb-base"&gt;…&lt;/section&gt;
+&lt;/html&gt;</code></pre></div>
+      <p>The reset below is live. Margins on the heading, paragraph, and list are zeroed by <code>.bb-base</code>, and the text colors follow the current skin and scheme.</p>
+    </div>
+
+    <div class="preview">
+      <div class="bb-base" style="padding: 16px; border: 1px solid var(--bb-color-border); border-radius: 10px;">
+        <h3>Reset heading (margin 0)</h3>
+        <p>Paragraph with its default margin removed and token colors applied.</p>
+        <ul>
+          <li>List item one</li>
+          <li>List item two</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2 id="focus">Focus ring</h2>
+      <p>
+        <code>.bb-base :focus-visible</code> draws a 2px ring with a 2px offset in
+        <code>--bb-color-focus</code>. Press <kbd>Tab</kbd> in the preview to move focus through
+        the controls; the input overrides the outline with a tokenized border color of its own.
+      </p>
+    </div>
+
+    <div class="preview">
+      <div class="demo-row">
+        <button class="bb-button bb-button--primary" type="button"><span class="bb-button__label">Focusable button</span></button>
+        <input class="bb-input" style="width: 12rem;" type="text" value="Focusable input" aria-label="Focusable input">
+        <a class="bb-text-link" href="#focus">Focusable link</a>
+      </div>
+    </div>
+
+    <div class="prose">
+      <div class="code"><span class="lang">css</span><button class="copy" type="button">copy</button><pre><code>.bb-base :focus-visible {
+  outline: 2px solid var(--bb-color-focus);
+  outline-offset: 2px;
+}</code></pre></div>
+
+      <h2 id="visually-hidden">Visually hidden</h2>
+      <p>
+        <code>.bb-visually-hidden</code> keeps text available to assistive technology while
+        removing it from the visual layout — useful for icon-only buttons, spinner status text,
+        and skip links.
+      </p>
+      <div class="code"><span class="lang">html</span><button class="copy" type="button">copy</button><pre><code>&lt;button class="bb-button" type="button"&gt;
+  &lt;svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true"&gt;
+    &lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m21 21-4.3-4.3"/&gt;
+  &lt;/svg&gt;
+  &lt;span class="bb-visually-hidden"&gt;Search&lt;/span&gt;
+&lt;/button&gt;</code></pre></div>
+      <p>The button below looks icon-only, but its accessible name is “Search” from the visually hidden label.</p>
+    </div>
+
+    <div class="preview">
+      <div class="demo-row">
+        <button class="bb-button" type="button">
+          <svg class="bb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="bb-visually-hidden">Search</span>
+        </button>
+        <span class="bb-visually-hidden">Only screen readers hear this sentence.</span>
+        <span class="demo-note">Visually hidden text is exposed to assistive tech only.</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2 id="reduced-motion">Reduced motion</h2>
+      <p>
+        Under <code>prefers-reduced-motion: reduce</code>, <code>.bb-base</code> shortens every
+        animation and transition inside it and turns off smooth scrolling. Components also
+        individually remove or dampen their own motion: skeleton shimmer, drawer slide
+        animations, and tooltip/popover transitions stop, while spinner rotation slows down.
+      </p>
+      <div class="code"><span class="lang">css</span><button class="copy" type="button">copy</button><pre><code>@media (prefers-reduced-motion: reduce) {
+  .bb-base *,
+  .bb-base *::before,
+  .bb-base *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}</code></pre></div>
+      <div class="callout tip">
+        <b>Dogfooding</b>
+        <p>Every page of this docs site loads <code>base.css</code> and puts <code>.bb-base</code> on <code>&lt;html&gt;</code>; the shell's own CSS then uses bricks-css tokens for its layout.</p>
+      </div>
+      <div class="pager"><a class="next" href="../components/index.html"><span class="dir">next</span> Components gallery</a></div>
+    </div>
+  </main>
+
+  <aside class="toc">
+    <nav aria-label="On this page">
+      <div class="group">on this page</div>
+      <a href="#about">What .bb-base does</a>
+      <a href="#focus">Focus ring</a>
+      <a href="#visually-hidden">Visually hidden</a>
+      <a href="#reduced-motion">Reduced motion</a>
+    </nav>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>bricks-css · brickbay</span>
+    <span class="right">
+      <a href="../../index.html">home</a>
+      <a href="../index.html">docs</a>
+      <a href="https://github.com/brickbay/bricks-css">source</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+    </span>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

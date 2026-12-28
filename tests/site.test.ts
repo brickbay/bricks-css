@@ -1,0 +1,325 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { after, before, test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+const PAGES = [
+  "index.html",
+  "docs/index.html",
+  "docs/color/index.html",
+  "docs/themes/index.html",
+  "docs/typography/index.html",
+  "docs/spacing/index.html",
+  "docs/components/index.html",
+  "docs/base/index.html",
+  "docs/icons/index.html",
+  "docs/customize/index.html",
+] as const;
+
+const COMPONENTS = [
+  "accordion",
+  "avatar",
+  "badge",
+  "breadcrumb",
+  "button",
+  "checkbox",
+  "description-list",
+  "dialog",
+  "divider",
+  "drawer",
+  "dropdown-menu",
+  "empty-state",
+  "field",
+  "icon-button",
+  "input",
+  "kbd",
+  "list",
+  "notice",
+  "page-intro",
+  "pagination",
+  "panel",
+  "popover",
+  "progress",
+  "radio",
+  "section-heading",
+  "select",
+  "skeleton",
+  "skip-link",
+  "spinner",
+  "switch",
+  "table",
+  "tabs",
+  "text-link",
+  "textarea",
+  "toast",
+  "tooltip",
+] as const;
+
+const THEMES = ["bricks", "shadcn", "material", "bootstrap"] as const;
+
+const ICONS = [
+  "check",
+  "x",
+  "plus",
+  "minus",
+  "search",
+  "menu",
+  "chevron-down",
+  "chevron-right",
+  "chevron-left",
+  "chevron-up",
+  "info",
+  "alert",
+  "loader",
+  "more-horizontal",
+  "user",
+  "sun",
+  "moon",
+  "monitor",
+] as const;
+
+const CROSS_SITE_LINKS = [
+  "https://brickbay.github.io/bricks-css/",
+  "https://brickbay.github.io/bricks-html/",
+  "https://brickbay.github.io/bricks-react/",
+  "https://github.com/brickbay/bricks-css",
+] as const;
+
+let tmpDir = "";
+let outDir = "";
+
+function out(relativePath: string): string {
+  return path.join(outDir, ...relativePath.split("/"));
+}
+
+function readOut(relativePath: string): string {
+  return readFileSync(out(relativePath), "utf8");
+}
+
+function walkFiles(dir: string, files: string[] = []): string[] {
+  for (const entry of readdirSync(dir)) {
+    const current = path.join(dir, entry);
+    if (statSync(current).isDirectory()) walkFiles(current, files);
+    else files.push(current);
+  }
+  return files;
+}
+
+function outRelative(file: string): string {
+  return path.relative(outDir, file).split(path.sep).join("/");
+}
+
+function tokenMap(css: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const match of stripped.matchAll(/(--bb-[\w-]+)\s*:\s*([^;]+);/g)) {
+    const name = match[1] ?? "";
+    const value = (match[2] ?? "").trim().replace(/\s+/g, " ");
+    result[name] = value;
+  }
+  return result;
+}
+
+before(() => {
+  tmpDir = mkdtempSync(path.join(tmpdir(), "bricks-css-site-"));
+  outDir = path.join(tmpDir, "site");
+  const result = spawnSync(process.execPath, [path.join(REPO_ROOT, "scripts", "build-site.mjs"), "--out", outDir], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, `build-site.mjs failed:\n${result.stderr || result.stdout}`);
+});
+
+after(() => {
+  if (tmpDir) rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test("build-site.mjs writes all docs pages and copies the bricks-css assets", () => {
+  assert.ok(outDir, "build output directory should be set");
+  for (const page of PAGES) {
+    assert.ok(existsSync(out(page)), `missing page ${page}`);
+    assert.ok(readOut(page).length > 500, `${page} looks empty`);
+  }
+
+  for (const file of [
+    "bricks-css/tokens/tokens.css",
+    "bricks-css/base/base.css",
+    "bricks-css/icons/icons.svg",
+    "assets/logo.svg",
+    "assets/mark.svg",
+    "assets/site.css",
+    "assets/site.js",
+    "assets/skins-preview.css",
+    "assets/theme-data.js",
+  ]) {
+    assert.ok(existsSync(out(file)), `missing copied asset ${file}`);
+  }
+
+  for (const theme of THEMES) {
+    assert.ok(existsSync(out(`bricks-css/themes/${theme}.css`)), `missing copied theme ${theme}`);
+    assert.ok(readOut(`bricks-css/themes/${theme}.css`).includes(`:root[data-bb-skin="${theme}"]`));
+  }
+  for (const name of COMPONENTS) {
+    assert.ok(existsSync(out(`bricks-css/components/${name}.css`)), `missing copied component CSS ${name}.css`);
+  }
+  const builtComponents = readdirSync(out("bricks-css/components")).filter((entry) => entry.endsWith(".css")).sort();
+  assert.deepEqual(builtComponents, [...COMPONENTS].map((name) => `${name}.css`).sort());
+
+  for (const icon of ICONS) {
+    assert.ok(existsSync(out(`bricks-css/icons/${icon}.svg`)), `missing copied icon ${icon}.svg`);
+  }
+
+  // Generated theme data: 4 skins × 49 tokens, decoded light/dark values.
+  const themeData = readOut("assets/theme-data.js");
+  assert.match(themeData, /^\/\* Generated by scripts\/build-site\.mjs/);
+  const jsonMatch = /window\.BB_THEME_DATA = (\{[\s\S]*\});\n/.exec(themeData);
+  assert.ok(jsonMatch, "theme-data.js should assign window.BB_THEME_DATA");
+  const data = JSON.parse(jsonMatch[1] ?? "{}") as {
+    skins?: Record<string, Record<string, { value: string; light: string; dark: string; dual: boolean }>>;
+  };
+  assert.deepEqual(Object.keys(data.skins ?? {}), [...THEMES]);
+  for (const theme of THEMES) {
+    assert.equal(Object.keys(data.skins?.[theme] ?? {}).length, 49, `${theme} should expose 49 tokens`);
+  }
+  assert.equal(data.skins?.shadcn?.["--bb-color-bg"]?.light, "#ffffff");
+  assert.equal(data.skins?.shadcn?.["--bb-color-bg"]?.dark, "#09090b");
+  assert.equal(data.skins?.material?.["--bb-color-primary"]?.dark, "#d0bcff");
+  assert.equal(data.skins?.bootstrap?.["--bb-color-primary"]?.light, "#0d6efd");
+  assert.equal(data.skins?.bricks?.["--bb-radius-md"]?.value, "0.5rem");
+});
+
+test("every page links the cross-site nav and the local bricks-css stylesheets", () => {
+  for (const page of PAGES) {
+    const html = readOut(page);
+    for (const link of CROSS_SITE_LINKS) {
+      assert.ok(html.includes(`href="${link}"`), `${page} should link ${link}`);
+    }
+    assert.ok(html.includes("bricks-css/tokens/tokens.css"), `${page} should load bricks-css tokens`);
+    assert.ok(html.includes("bricks-css/base/base.css"), `${page} should load bricks-css base`);
+    assert.ok(html.includes("assets/site.css"), `${page} should load the shared site stylesheet`);
+    assert.ok(html.includes("assets/site.js"), `${page} should load the shared site script`);
+    assert.ok(html.includes('class="skip"'), `${page} should include a skip link`);
+  }
+});
+
+test("all 36 components have a gallery section, class summary, and CSS file", () => {
+  const html = readOut("docs/components/index.html");
+  for (const name of COMPONENTS) {
+    assert.ok(existsSync(out(`bricks-css/components/${name}.css`)), `missing component CSS for ${name}`);
+    assert.ok(
+      html.includes(`<section class="comp" id="${name}" data-comp="${name}">`),
+      `docs/components/index.html missing gallery section for ${name}`,
+    );
+    assert.ok(html.includes(`href="#${name}"`), `docs/components/index.html missing sidebar/TOC anchor for ${name}`);
+    assert.ok(
+      html.includes(`href="../../bricks-css/components/${name}.css"`),
+      `docs/components/index.html should load components/${name}.css`,
+    );
+    assert.ok(html.includes(`data-component-filter`), "components page should include the sidebar filter");
+  }
+  assert.equal((html.match(/<section class="comp"/g) ?? []).length, COMPONENTS.length);
+  assert.equal((html.match(/<p class="classes">/g) ?? []).length, COMPONENTS.length);
+
+  assert.ok(html.includes('data-bb-dialog-open="demo-dialog"'), "dialog demo should have a showModal opener");
+  assert.ok(html.includes('data-bb-drawer-open="demo-drawer"'), "drawer demo should have a showModal opener");
+  assert.ok(html.includes('data-bb-tabs'), "tabs demo hooks missing");
+  assert.ok(html.includes('data-bb-accordion'), "accordion demo hooks missing");
+  assert.ok(html.includes('data-bb-dropdown'), "dropdown demo hooks missing");
+  assert.ok(html.includes('data-bb-popover'), "popover demo hooks missing");
+});
+
+test("every internal link, asset reference, and in-page anchor resolves in the built site", () => {
+  const htmlFiles = walkFiles(outDir).filter((file) => file.endsWith(".html") && !outRelative(file).startsWith("bricks-css/"));
+  assert.ok(htmlFiles.length >= PAGES.length, "expected at least the docs pages");
+
+  const idCache = new Map<string, Set<string>>();
+  function idsFor(file: string): Set<string> {
+    const cached = idCache.get(file);
+    if (cached) return cached;
+    const html = readFileSync(file, "utf8");
+    const ids = new Set<string>();
+    for (const match of html.matchAll(/\bid="([^"]+)"/g)) {
+      if (match[1]) ids.add(match[1]);
+    }
+    idCache.set(file, ids);
+    return ids;
+  }
+
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, "utf8");
+    const rel = outRelative(file);
+    const base = path.dirname(file);
+    const ids = idsFor(file);
+    // Escaped markup inside code samples is documentation, not real links.
+    const scan = html.replace(/<pre[\s\S]*?<\/pre>/g, "").replace(/<code[\s\S]*?<\/code>/g, "");
+
+    for (const match of scan.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = match[1] ?? "";
+      if (!target) continue;
+      if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(target)) continue;
+      if (target.startsWith("#")) {
+        const anchor = decodeURIComponent(target.slice(1));
+        assert.ok(anchor.length > 0, `${rel}: empty anchor href`);
+        assert.ok(ids.has(anchor), `${rel}: unresolved in-page anchor #${anchor}`);
+        continue;
+      }
+      const hashIndex = target.indexOf("#");
+      const rawPath = (hashIndex >= 0 ? target.slice(0, hashIndex) : target).split("?")[0] ?? "";
+      const fragment = hashIndex >= 0 ? decodeURIComponent(target.slice(hashIndex + 1)) : "";
+      assert.ok(rawPath.length > 0, `${rel}: link with empty path and unexpected fragment ${target}`);
+      let candidate = path.resolve(base, rawPath);
+      if (rawPath.endsWith("/")) candidate = path.join(candidate, "index.html");
+      else if (existsSync(candidate) && statSync(candidate).isDirectory()) candidate = path.join(candidate, "index.html");
+      assert.ok(existsSync(candidate), `${rel}: unresolved link target ${target}`);
+      if (fragment && candidate.endsWith(".html")) {
+        assert.ok(idsFor(candidate).has(fragment), `${rel}: unresolved anchor #${fragment} in ${outRelative(candidate)}`);
+      }
+    }
+  }
+});
+
+test("docs pages make no external http(s) asset requests", () => {
+  const htmlFiles = walkFiles(outDir).filter((file) => file.endsWith(".html") && !outRelative(file).startsWith("bricks-css/"));
+  const assetFiles = walkFiles(out("assets")).filter((file) => /\.(?:css|js)$/.test(file));
+  assert.ok(assetFiles.length >= 4, "expected site CSS/JS assets");
+
+  const htmlRules: Array<[RegExp, string]> = [
+    [/\b(?:src|poster|srcset)\s*=\s*["']\s*https?:\/\//i, "external src attribute"],
+    [/<link\b[^>]*\bhref\s*=\s*["']\s*https?:\/\//i, "external <link> href"],
+    [/url\(\s*["']?\s*https?:\/\//i, "external CSS url()"],
+    [/@import\s+(?:url\()?\s*["']?\s*https?:\/\//i, "external @import"],
+  ];
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, "utf8");
+    for (const [pattern, label] of htmlRules) {
+      assert.ok(!pattern.test(html), `${outRelative(file)}: ${label}`);
+    }
+  }
+  for (const file of assetFiles) {
+    const text = readFileSync(file, "utf8");
+    const rel = outRelative(file);
+    if (file.endsWith(".css")) {
+      assert.ok(!/url\(\s*["']?\s*https?:\/\//i.test(text), `${rel}: external CSS url()`);
+      assert.ok(!/@import\s+(?:url\()?\s*["']?\s*https?:\/\//i.test(text), `${rel}: external @import`);
+    } else {
+      assert.ok(!/https?:\/\//i.test(text), `${rel}: external URL in site script`);
+    }
+  }
+});
+
+test("skins-preview.css mirrors every theme file token-for-token", () => {
+  const mirrorCss = readOut("assets/skins-preview.css");
+  for (const theme of THEMES) {
+    const block = new RegExp(`\\[data-bb-skin="${theme}"\\]\\s*\\{([^}]*)\\}`).exec(mirrorCss);
+    assert.ok(block, `skins-preview.css missing mirror block for ${theme}`);
+    const mirrored = tokenMap(block[1] ?? "");
+    const source = tokenMap(readOut(`bricks-css/themes/${theme}.css`));
+    assert.deepEqual(mirrored, source, `skins-preview.css ${theme} block drifted from themes/${theme}.css`);
+  }
+  assert.match(mirrorCss, /Preview-only skin mirror/, "skins-preview.css should document the preview-only trick");
+});
