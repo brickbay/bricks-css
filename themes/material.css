@@ -1,0 +1,64 @@
+/* Material 3 baseline skin: purple primary #6750a4 (dark #d0bcff),
+   surface #fef7ff, dark background #141218.
+   Select with <html data-bb-skin="material" data-bb-theme="light|dark">. */
+:root[data-bb-skin="material"] {
+  --bb-font-sans: Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.375rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.5;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0.5rem;
+  --bb-radius-md: 0.75rem;
+  --bb-radius-lg: 1rem;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#fef7ff, #141218);
+  --bb-color-surface: light-dark(#fef7ff, #1d1b20);
+  --bb-color-surface-muted: light-dark(#e7e0ec, #2b2930);
+  --bb-color-fg: light-dark(#1d1b20, #e6e0e9);
+  --bb-color-fg-muted: light-dark(#49454f, #cac4d0);
+  --bb-color-border: light-dark(#cac4d0, #49454f);
+  --bb-color-border-strong: light-dark(#79747e, #938f99);
+  --bb-color-focus: light-dark(#6750a4, #d0bcff);
+  --bb-color-accent: light-dark(#e8def8, #4a4458);
+  --bb-color-popover: light-dark(#fef7ff, #2b2930);
+  --bb-color-input: light-dark(#79747e, #938f99);
+  --bb-color-overlay: light-dark(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.5));
+
+  --bb-color-primary: light-dark(#6750a4, #d0bcff);
+  --bb-color-primary-hover: light-dark(#4f378b, #eaddff);
+  --bb-color-on-accent: light-dark(#ffffff, #381e72);
+
+  --bb-color-danger: light-dark(#b3261e, #f2b8b5);
+  --bb-color-danger-bg: light-dark(#f9dedc, #8c1d18);
+  --bb-color-danger-fg: light-dark(#410e0b, #f9dedc);
+
+  --bb-color-success: light-dark(#386a20, #a6d388);
+  --bb-color-success-bg: light-dark(#b7f397, #1f3a10);
+  --bb-color-success-fg: light-dark(#042100, #c6f0b4);
+
+  --bb-color-warning: light-dark(#7d5700, #f0bd5c);
+  --bb-color-warning-bg: light-dark(#ffdea6, #4a3600);
+  --bb-color-warning-fg: light-dark(#271900, #ffe0a3);
+
+  --bb-color-info: light-dark(#0061a4, #9ecaff);
+  --bb-color-info-bg: light-dark(#cde5ff, #00497d);
+  --bb-color-info-fg: light-dark(#001d35, #d1e4ff);
+
+  --bb-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.15), 0 1px 3px 1px rgb(0 0 0 / 0.06);
+  --bb-shadow-md: 0 1px 2px rgb(0 0 0 / 0.15), 0 2px 6px 2px rgb(0 0 0 / 0.08);
+  --bb-shadow-lg: 0 4px 8px 3px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.15);
+  --bb-transition: 150ms ease;
+}

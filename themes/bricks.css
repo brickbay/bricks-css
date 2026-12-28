@@ -1,0 +1,63 @@
+/* bricks skin: the default theme from tokens/tokens.css, selected explicitly
+   with <html data-bb-skin="bricks">. */
+:root[data-bb-skin="bricks"] {
+  --bb-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bb-text-sm: 0.875rem;
+  --bb-text-md: 1rem;
+  --bb-text-lg: 1.25rem;
+  --bb-text-xl: 1.5rem;
+  --bb-text-2xl: 2rem;
+  --bb-leading: 1.5;
+
+  --bb-space-1: 0.25rem;
+  --bb-space-2: 0.5rem;
+  --bb-space-3: 0.75rem;
+  --bb-space-4: 1rem;
+  --bb-space-5: 1.5rem;
+  --bb-space-6: 2rem;
+
+  --bb-radius-sm: 0.25rem;
+  --bb-radius-md: 0.5rem;
+  --bb-radius-lg: 0.75rem;
+  --bb-radius-full: 9999px;
+
+  --bb-color-bg: light-dark(#f8f5f2, #14181c);
+  --bb-color-surface: light-dark(#ffffff, #1c2228);
+  --bb-color-surface-muted: light-dark(#f1ece7, #252c33);
+  --bb-color-fg: light-dark(#1f2328, #e6edf3);
+  --bb-color-fg-muted: light-dark(#57606a, #9aa7b2);
+  --bb-color-border: light-dark(#d0d7de, #3a444e);
+  --bb-color-border-strong: light-dark(#8c959f, #5a6672);
+  --bb-color-focus: light-dark(#2f81f7, #6cb6ff);
+  --bb-color-accent: light-dark(#ece5de, #2c353d);
+  --bb-color-popover: light-dark(#ffffff, #1c2228);
+  --bb-color-input: light-dark(#d0d7de, #3a444e);
+  --bb-color-overlay: rgb(0 0 0 / 0.45);
+
+  --bb-color-primary: light-dark(#b4532a, #e8855f);
+  --bb-color-primary-hover: light-dark(#9a4421, #f2a478);
+  --bb-color-on-accent: #ffffff;
+
+  --bb-color-danger: light-dark(#b42318, #ff7b72);
+  --bb-color-danger-bg: light-dark(#fef3f2, #3a1d1a);
+  --bb-color-danger-fg: light-dark(#7a271a, #ffb4ab);
+
+  --bb-color-success: light-dark(#1a7f37, #56d364);
+  --bb-color-success-bg: light-dark(#effaf2, #17301f);
+  --bb-color-success-fg: light-dark(#0f5323, #7ee787);
+
+  --bb-color-warning: light-dark(#9a6700, #e3b341);
+  --bb-color-warning-bg: light-dark(#fff8e1, #33290f);
+  --bb-color-warning-fg: light-dark(#6b4a00, #f2cc60);
+
+  --bb-color-info: light-dark(#0969da, #79c0ff);
+  --bb-color-info-bg: light-dark(#eef6ff, #0f2740);
+  --bb-color-info-fg: light-dark(#0a4a99, #a5d6ff);
+
+  --bb-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --bb-shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+  --bb-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.18);
+  --bb-transition: 120ms ease;
+}
