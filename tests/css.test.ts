@@ -427,7 +427,10 @@ test("brick.json does not exist anywhere in bricks-css (this repo is not a brick
   };
   assert.equal(pkg.name, "@brickbay/bricks-css");
   assert.equal(pkg.private, undefined, "bricks-css must be publishable");
-  assert.deepEqual(pkg.publishConfig, { access: "public" });
+  assert.deepEqual(pkg.publishConfig, {
+    access: "public",
+    registry: "https://npm.pkg.github.com",
+  });
   assert.equal(pkg.type, "module");
   assert.deepEqual(Object.keys(pkg.scripts ?? {}).sort(), [
     "build:site",
