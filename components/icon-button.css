@@ -1,0 +1,69 @@
+.bb-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 1px solid var(--bb-color-border-strong);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-color-surface);
+  color: var(--bb-color-fg);
+  line-height: 0;
+  cursor: pointer;
+  transition: background var(--bb-transition), border-color var(--bb-transition);
+}
+
+.bb-icon-button:hover:not(:disabled) {
+  background: var(--bb-color-surface-muted);
+}
+
+.bb-icon-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bb-icon-button--primary {
+  background: var(--bb-color-primary);
+  border-color: var(--bb-color-primary);
+  color: var(--bb-color-on-accent);
+}
+
+.bb-icon-button--primary:hover:not(:disabled) {
+  background: var(--bb-color-primary-hover);
+  border-color: var(--bb-color-primary-hover);
+}
+
+.bb-icon-button--danger {
+  background: var(--bb-color-danger);
+  border-color: var(--bb-color-danger);
+  color: var(--bb-color-on-accent);
+}
+
+.bb-icon-button--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.bb-icon-button--sm {
+  padding: 0.25rem;
+  border-radius: var(--bb-radius-sm);
+}
+
+.bb-icon-button--lg {
+  padding: 0.75rem;
+  border-radius: var(--bb-radius-lg);
+}
+
+.bb-icon-button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--bb-radius-full);
+  animation: bb-icon-button-spin 700ms linear infinite;
+}
+
+@keyframes bb-icon-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

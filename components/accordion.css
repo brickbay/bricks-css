@@ -1,0 +1,88 @@
+.bb-accordion {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bb-color-border);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-color-surface);
+  color: var(--bb-color-fg);
+  overflow: hidden;
+}
+
+.bb-accordion__item + .bb-accordion__item {
+  border-top: 1px solid var(--bb-color-border);
+}
+
+.bb-accordion__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.bb-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-3);
+  width: 100%;
+  margin: 0;
+  padding: var(--bb-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--bb-color-fg);
+  font: inherit;
+  font-size: var(--bb-text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--bb-transition), color var(--bb-transition);
+}
+
+.bb-accordion__trigger::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-start: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--bb-transition);
+}
+
+.bb-accordion__trigger:hover:not(:disabled) {
+  background: var(--bb-color-accent);
+}
+
+.bb-accordion__trigger:focus-visible {
+  outline: 2px solid var(--bb-color-focus);
+  outline-offset: -2px;
+}
+
+.bb-accordion__trigger[aria-expanded="true"]::after,
+.bb-accordion__item--open > .bb-accordion__heading .bb-accordion__trigger::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.bb-accordion__trigger:disabled,
+.bb-accordion__item--disabled .bb-accordion__trigger {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bb-accordion__panel {
+  padding: 0 var(--bb-space-4) var(--bb-space-4);
+  color: var(--bb-color-fg-muted);
+  font-size: var(--bb-text-sm);
+  line-height: var(--bb-leading);
+}
+
+.bb-accordion__panel[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-accordion__trigger,
+  .bb-accordion__trigger::after {
+    transition: none;
+  }
+}

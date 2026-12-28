@@ -1,0 +1,37 @@
+.bb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--bb-radius-full);
+  border: 1px solid var(--bb-color-border);
+  background: var(--bb-color-surface-muted);
+  color: var(--bb-color-fg-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.bb-badge--info {
+  background: var(--bb-color-info-bg);
+  border-color: var(--bb-color-info);
+  color: var(--bb-color-info-fg);
+}
+
+.bb-badge--success {
+  background: var(--bb-color-success-bg);
+  border-color: var(--bb-color-success);
+  color: var(--bb-color-success-fg);
+}
+
+.bb-badge--warning {
+  background: var(--bb-color-warning-bg);
+  border-color: var(--bb-color-warning);
+  color: var(--bb-color-warning-fg);
+}
+
+.bb-badge--danger {
+  background: var(--bb-color-danger-bg);
+  border-color: var(--bb-color-danger);
+  color: var(--bb-color-danger-fg);
+}

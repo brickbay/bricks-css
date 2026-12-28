@@ -1,0 +1,25 @@
+.bb-text-link {
+  color: var(--bb-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border-radius: var(--bb-radius-sm);
+  transition: color var(--bb-transition);
+}
+
+.bb-text-link:hover {
+  color: var(--bb-color-primary-hover);
+}
+
+.bb-text-link--subtle {
+  color: var(--bb-color-fg-muted);
+}
+
+.bb-text-link--subtle:hover {
+  color: var(--bb-color-fg);
+}
+
+.bb-text-link[aria-current="page"] {
+  color: var(--bb-color-fg);
+  font-weight: 650;
+  text-decoration: none;
+}

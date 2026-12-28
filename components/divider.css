@@ -1,0 +1,21 @@
+.bb-divider {
+  border: 0;
+  border-top: 1px solid var(--bb-color-border);
+  margin: var(--bb-space-4) 0;
+}
+
+.bb-divider--labelled {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+  border-top: 0;
+  color: var(--bb-color-fg-muted);
+  font-size: var(--bb-text-sm);
+}
+
+.bb-divider--labelled::before,
+.bb-divider--labelled::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--bb-color-border);
+}

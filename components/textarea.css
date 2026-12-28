@@ -1,0 +1,9 @@
+.bb-textarea {
+  min-height: 6rem;
+  resize: vertical;
+  line-height: var(--bb-leading);
+}
+
+.bb-textarea--invalid {
+  border-color: var(--bb-color-danger);
+}

@@ -1,0 +1,29 @@
+.bb-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-1);
+}
+
+.bb-field__label {
+  font-weight: 650;
+  font-size: var(--bb-text-sm);
+}
+
+.bb-field__required {
+  color: var(--bb-color-danger);
+}
+
+.bb-field__hint {
+  font-size: var(--bb-text-sm);
+  color: var(--bb-color-fg-muted);
+}
+
+.bb-field__error {
+  font-size: var(--bb-text-sm);
+  font-weight: 600;
+  color: var(--bb-color-danger-fg);
+}
+
+.bb-field--invalid .bb-field__label {
+  color: var(--bb-color-danger-fg);
+}

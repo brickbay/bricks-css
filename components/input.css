@@ -1,0 +1,40 @@
+.bb-input,
+.bb-textarea,
+.bb-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bb-color-border-strong);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-color-surface);
+  color: var(--bb-color-fg);
+  font-size: var(--bb-text-md);
+  transition: border-color var(--bb-transition), box-shadow var(--bb-transition);
+}
+
+.bb-input:hover:not(:disabled),
+.bb-textarea:hover:not(:disabled),
+.bb-select:hover:not(:disabled) {
+  border-color: var(--bb-color-border);
+  filter: brightness(0.98);
+}
+
+.bb-input:focus-visible,
+.bb-textarea:focus-visible,
+.bb-select:focus-visible {
+  border-color: var(--bb-color-focus);
+  outline: none;
+}
+
+.bb-input:disabled,
+.bb-textarea:disabled,
+.bb-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--bb-color-surface-muted);
+}
+
+.bb-input--invalid,
+.bb-textarea--invalid,
+.bb-select--invalid {
+  border-color: var(--bb-color-danger);
+}

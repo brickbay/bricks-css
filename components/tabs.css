@@ -1,0 +1,100 @@
+.bb-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-3);
+  color: var(--bb-color-fg);
+}
+
+.bb-tabs__list {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--bb-space-1);
+  padding: var(--bb-space-1);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-color-surface-muted);
+}
+
+.bb-tabs__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bb-space-2);
+  margin: 0;
+  padding: var(--bb-space-1) var(--bb-space-3);
+  border: 0;
+  border-radius: var(--bb-radius-sm);
+  background: transparent;
+  color: var(--bb-color-fg-muted);
+  font: inherit;
+  font-size: var(--bb-text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--bb-transition), color var(--bb-transition), box-shadow var(--bb-transition);
+}
+
+.bb-tabs__trigger:hover:not(:disabled) {
+  color: var(--bb-color-fg);
+}
+
+.bb-tabs__trigger:focus-visible {
+  outline: 2px solid var(--bb-color-focus);
+  outline-offset: 2px;
+}
+
+.bb-tabs__trigger--active,
+.bb-tabs__trigger[aria-selected="true"] {
+  background: var(--bb-color-surface);
+  color: var(--bb-color-fg);
+  box-shadow: var(--bb-shadow-sm);
+}
+
+.bb-tabs__trigger--disabled,
+.bb-tabs__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bb-tabs__panel {
+  font-size: var(--bb-text-sm);
+  line-height: var(--bb-leading);
+  border-radius: var(--bb-radius-sm);
+}
+
+.bb-tabs__panel:focus-visible {
+  outline: 2px solid var(--bb-color-focus);
+  outline-offset: 2px;
+}
+
+.bb-tabs__panel[hidden] {
+  display: none;
+}
+
+.bb-tabs[data-bb-orientation="vertical"] {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--bb-space-4);
+}
+
+.bb-tabs[data-bb-orientation="vertical"] .bb-tabs__list {
+  flex-direction: column;
+  align-items: stretch;
+  align-self: flex-start;
+}
+
+.bb-tabs[data-bb-orientation="vertical"] .bb-tabs__trigger {
+  justify-content: flex-start;
+}
+
+.bb-tabs[data-bb-orientation="vertical"] .bb-tabs__panel {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-tabs__trigger {
+    transition: none;
+  }
+}

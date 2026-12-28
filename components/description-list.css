@@ -1,0 +1,31 @@
+.bb-description-list {
+  display: grid;
+  gap: var(--bb-space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.bb-description-list__item {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--bb-space-3);
+  align-items: baseline;
+}
+
+.bb-description-list__term {
+  font-size: var(--bb-text-sm);
+  font-weight: 650;
+  color: var(--bb-color-fg-muted);
+}
+
+.bb-description-list__description {
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .bb-description-list__item {
+    grid-template-columns: 1fr;
+    gap: var(--bb-space-1);
+  }
+}

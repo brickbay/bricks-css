@@ -1,0 +1,18 @@
+.bb-skip-link {
+  position: fixed;
+  top: var(--bb-space-2);
+  left: var(--bb-space-2);
+  z-index: 1000;
+  padding: var(--bb-space-2) var(--bb-space-3);
+  border: 1px solid var(--bb-color-primary);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-color-surface);
+  color: var(--bb-color-fg);
+  box-shadow: var(--bb-shadow-md);
+  transform: translateY(-200%);
+  transition: transform var(--bb-transition);
+}
+
+.bb-skip-link:focus {
+  transform: translateY(0);
+}

@@ -1,0 +1,30 @@
+.bb-radio {
+  display: flex;
+  flex-direction: column;
+}
+
+.bb-radio__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-2);
+  font-size: var(--bb-text-sm);
+  cursor: pointer;
+}
+
+.bb-radio__input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--bb-color-primary);
+  cursor: pointer;
+}
+
+.bb-radio--invalid .bb-radio__text {
+  color: var(--bb-color-danger-fg);
+}
+
+.bb-radio__input:disabled,
+.bb-radio__input:disabled + .bb-radio__text {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
