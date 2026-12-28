@@ -418,8 +418,24 @@ test("brick.json does not exist anywhere in bricks-css (this repo is not a brick
   const manifests = walk(REPO_ROOT).filter((file) => path.basename(file) === "brick.json");
   assert.deepEqual(manifests, []);
   assert.ok(existsSync(path.join(REPO_ROOT, "package.json")));
-  const pkg = JSON.parse(read("package.json")) as { private?: boolean; type?: string; scripts?: Record<string, string> };
-  assert.equal(pkg.private, true);
+  const pkg = JSON.parse(read("package.json")) as {
+    name?: string;
+    private?: boolean;
+    type?: string;
+    publishConfig?: { access?: string };
+    scripts?: Record<string, string>;
+  };
+  assert.equal(pkg.name, "@brickbay/bricks-css");
+  assert.equal(pkg.private, undefined, "bricks-css must be publishable");
+  assert.deepEqual(pkg.publishConfig, { access: "public" });
   assert.equal(pkg.type, "module");
-  assert.deepEqual(Object.keys(pkg.scripts ?? {}).sort(), ["build:site", "check", "test", "typecheck"]);
+  assert.deepEqual(Object.keys(pkg.scripts ?? {}).sort(), [
+    "build:site",
+    "changeset",
+    "check",
+    "release",
+    "test",
+    "typecheck",
+    "version",
+  ]);
 });

@@ -1,16 +1,38 @@
 {
-  "name": "bricks-css",
+  "name": "@brickbay/bricks-css",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Shared CSS layer for Brickbay UI: semantic --bb-* tokens, base reset, theme presets, component CSS, and raw icons. Copied and pinned by bricks-html and bricks-react.",
+  "exports": {
+    "./tokens/*": "./tokens/*",
+    "./base/*": "./base/*",
+    "./themes/*": "./themes/*",
+    "./components/*": "./components/*",
+    "./icons/*": "./icons/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tokens",
+    "base",
+    "themes",
+    "components",
+    "icons",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "node --test",
     "typecheck": "tsc --noEmit",
     "build:site": "node scripts/build-site.mjs",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0"
   }

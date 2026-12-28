@@ -29,7 +29,7 @@ Shared styling layer for the Brickbay UI bricks: semantic `--bb-*` tokens, an op
 
 ## Usage
 
-Copy (or pin) this repo into your app, load tokens and base, then load only the component stylesheets you use:
+Install from npm (`npm install @brickbay/bricks-css`) and reference the stylesheets through its subpath exports, or copy (or pin) this repo into your app. Load tokens and base, then load only the component stylesheets you use:
 
 ```html
 <html class="bb-base">
@@ -195,7 +195,7 @@ Or reference the sprite (each `<symbol id="bb-icon-<name>" viewBox="0 0 24 24">`
 ## Why this is not a brick
 
 - There is intentionally **no `brick.json`** and no manifest in this repo; the test suite asserts none exists.
-- There is no runtime code, no package entry point, and no `dependencies` — only CSS, SVG, and dev tooling for tests.
+- There is no runtime code and no `dependencies` — only CSS, SVG, and dev tooling for tests. It is published on npm as `@brickbay/bricks-css` with subpath exports (`tokens/*`, `base/*`, `themes/*`, `components/*`, `icons/*`) so apps can install or copy it.
 - `bricks-html` (`bricks/<brick>/`) and `bricks-react` (`packages/<brick>/`) copy or pin `bricks-css` and keep identical component names, `.bb-*` classes, and token names, so markup from either repo works with the same stylesheets.
 - Bricks never ship CSS files themselves; apps load `tokens/tokens.css`, `base/base.css`, one optional theme from `themes/`, and the component CSS files they use.
 
@@ -236,6 +236,16 @@ Test coverage (`tests/`):
 
 CI (`.github/workflows/ci.yml`) runs on Node 24: `npm install`, `npm run typecheck`, and `node --test` on Ubuntu, macOS, and Windows. The Pages workflow (`.github/workflows/pages.yml`) builds and deploys the docs site.
 
+## Publishing
+
+Releases use [Changesets](https://github.com/changesets/changesets). The repo publishes the single npm package `@brickbay/bricks-css` (public access).
+
+1. Run `npx changeset` and pick the semver bump; commit the generated `.changeset/*.md` file.
+2. On push to `main`, `.github/workflows/release.yml` runs `npm run check` and lets `changesets/action` open or update a release PR.
+3. Merging the release PR runs `npm run release` (`changeset publish`), publishing `@brickbay/bricks-css` to npm with provenance.
+
+Publishing uses npm trusted publishing (OIDC, no long-lived token): configure the `@brickbay/bricks-css` package on npmjs.com with the `brickbay/bricks-css` repo and `release.yml` workflow as its trusted publisher (or add an `NPM_TOKEN` secret and set `NODE_AUTH_TOKEN` on the publish step). `files` ships `tokens`, `base`, `themes`, `components`, `icons`, and `README.md`; `exports` exposes each folder as a subpath (`@brickbay/bricks-css/tokens/tokens.css`, `@brickbay/bricks-css/components/button.css`, and so on).
+
 ## Repository layout
 
 ```text
@@ -250,8 +260,9 @@ bricks-css/
   site/                         # static docs site source
   scripts/build-site.mjs        # assembles _site/ (copies site/, CSS/icons, theme data)
   tests/{css,icons,site}.test.ts, tests/helpers.ts
+  .changeset/                   # Changesets config and pending release notes
   package.json, tsconfig.json, Makefile, .gitignore
-  .github/workflows/{ci,pages}.yml
+  .github/workflows/{ci,pages,release}.yml
   README.md
 ```
 
