@@ -1,6 +1,6 @@
 {
   "name": "@brickbay/bricks-css",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Shared CSS layer for Brickbay UI: semantic --bb-* tokens, base reset, theme presets, component CSS, and raw icons. Copied and pinned by bricks-html and bricks-react.",
   "exports": {
